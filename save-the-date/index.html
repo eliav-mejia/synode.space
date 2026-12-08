@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Save the date digital para tu boda · Plantillas Synode</title>
+  <meta name="description" content="Crea tu save the date digital: una sola página con sus nombres, su foto, la fecha y la ciudad. Elige entre cuatro estilos y míralo en vivo.">
+  <link rel="canonical" href="https://synode.space/save-the-date/">
+  <meta name="theme-color" content="#F7F2E8">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="../css/marca.css">
+  <style>
+    .editor { padding: 34px 0 70px; }
+    .pasos { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 22px; padding: 0; list-style: none; color: var(--suave); }
+    .pasos li[aria-current="step"] { color: var(--acento); font-weight: 700; }
+    .estilos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; }
+    .estilo { display: grid; gap: 8px; padding: 8px 8px 12px; text-align: left; border: 1px solid var(--linea); border-radius: 12px; background: var(--claro); color: inherit; font: inherit; cursor: pointer; }
+    .estilo:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+    .estilo:hover { border-color: var(--acento); }
+    .estilo[aria-pressed="true"] { border-color: var(--acento); box-shadow: 0 0 0 2px #EBCDBE; }
+    /* Miniatura en vivo: la página real a 390×700, escalada al ancho de la tarjeta */
+    .mini { position: relative; width: 100%; aspect-ratio: 390 / 700; overflow: hidden; border-radius: 7px; background: var(--sombra); }
+    .mini iframe { position: absolute; top: 0; left: 0; width: 390px; height: 700px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .5)); pointer-events: none; }
+    .estilo b { font-family: var(--display); font-weight: 500; font-size: 1.15rem; padding: 0 4px; }
+    .estilo span { padding: 0 4px; color: var(--suave); line-height: 1.2; }
+    .trabajo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 390px); gap: 24px; align-items: start; }
+    @media (max-width: 900px) { .trabajo { grid-template-columns: 1fr; } }
+    .vista { position: sticky; top: 14px; }
+    @media (max-width: 900px) { .vista { position: static; } }
+    .vista iframe { display: block; width: 100%; height: min(78vh, 720px); border: 1px solid var(--linea); border-radius: 18px; background: var(--claro); }
+    fieldset { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--linea); border-radius: 12px; background: var(--claro); }
+    legend { padding: 0 6px; font-family: var(--display); font-size: 1.15rem; }
+    .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+    @media (max-width: 520px) { .campos { grid-template-columns: 1fr; } }
+    .campo { display: grid; gap: 3px; font-size: 1rem; }
+    .campo.completo { grid-column: 1 / -1; }
+    .campo small { color: var(--suave); }
+    .campo input { width: 100%; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 7px; background: #fff; color: inherit; font: inherit; }
+    .foto-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .foto-fila img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--linea); }
+    .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .premium { margin-top: 18px; padding: 18px; border-radius: 12px; background: var(--tinta); color: #F7F2E8; }
+    .premium h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 500; }
+    .premium p { margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<header class="barra"><div class="ancho">
+  <a class="logo" href="../">Synode</a>
+  <nav aria-label="Principal"><a href="../plantillas/">Invitaciones</a><a href="../#precio">Precio</a></nav>
+</div></header>
+
+<main class="editor"><div class="ancho">
+  <h1 class="titulo">Crea tu save the date</h1>
+  <p class="nota" style="margin-top:-4px">Una sola página, sin menú: sus nombres, su foto, la fecha y la ciudad. Para avisar antes de la invitación formal.</p>
+  <ol class="pasos">
+    <li data-paso="1">1. Elige un estilo</li>
+    <li data-paso="2">2. Escribe sus datos</li>
+    <li data-paso="3">3. Activa y comparte</li>
+  </ol>
+
+  <section id="paso-1" aria-label="Elige un estilo">
+    <div class="estilos" id="estilos"></div>
+    <div class="acciones"><button class="btn" type="button" data-ir="2">Continuar con este estilo</button></div>
+  </section>
+
+  <div class="trabajo" id="trabajo" hidden>
+    <div>
+      <form id="encuesta" autocomplete="off" hidden>
+        <fieldset><legend>Ustedes</legend><div class="campos">
+          <label class="campo"><span>Primer nombre *</span><input name="uno" maxlength="40" required placeholder="Valeria"></label>
+          <label class="campo"><span>Segundo nombre *</span><input name="dos" maxlength="40" required placeholder="Mateo"></label>
+          <div class="campo completo"><span>Foto</span>
+            <div class="foto-fila">
+              <img id="foto-mini" alt="" hidden>
+              <label class="btn sec chico" style="cursor:pointer">Elegir foto<input type="file" id="foto" accept="image/*" hidden></label>
+              <button class="btn sec chico" type="button" id="foto-quitar" hidden>Quitar</button>
+            </div>
+            <small>Se reduce a 900 px y viaja dentro del enlace; no se sube a ningún servidor. Sin foto se muestran sus iniciales.</small>
+          </div>
+        </div></fieldset>
+        <fieldset><legend>Fecha y ciudad</legend><div class="campos">
+          <label class="campo"><span>Fecha de la boda *</span><input name="fecha" type="date" required></label>
+          <label class="campo"><span>Ciudad</span><input name="ciudad" maxlength="60" placeholder="Ciudad de México"></label>
+        </div></fieldset>
+        <p class="nota" id="error" role="alert" hidden></p>
+        <div class="acciones">
+          <button class="btn sec" type="button" data-ir="1">Cambiar estilo</button>
+          <button class="btn" type="button" data-ir="3">Continuar</button>
+        </div>
+      </form>
+
+      <section id="paso-3" hidden aria-label="Activa tu enlace">
+        <div id="sin-premium">
+          <div class="premium">
+            <h3>Tu save the date está listo para activarse</h3>
+            <p>Con Synode Premium, $380 MXN en pago único, obtienes tu save the date, tu invitación con enlaces personales y confirmación, invitados en la nube y acomodo de mesas.</p>
+            <a class="btn claro" id="comprar" href="https://buy.stripe.com/00waEW4Vxgv0gq338Ddby00" rel="noopener">Activar Premium</a>
+            <p class="acepta">Al comprar aceptas los <a href="../terminos/">Términos</a>, la <a href="../reembolsos/">Política de reembolso</a> (7 días) y el <a href="../aviso-de-privacidad/">Aviso de privacidad</a>.</p>
+          </div>
+          <p class="nota">Tus datos y tu foto quedan guardados en este navegador.</p>
+        </div>
+        <div id="con-premium" hidden>
+          <fieldset><legend>Tu save the date</legend>
+            <div class="acciones" style="margin-top:0">
+              <button class="btn" type="button" id="copiar">Copiar enlace</button>
+              <a class="btn sec" id="abrir" target="_blank" rel="noopener">Abrir</a>
+            </div>
+            <p class="nota" id="copiado" role="status"></p>
+          </fieldset>
+        </div>
+        <div class="acciones"><button class="btn sec" type="button" data-ir="2">Editar datos</button></div>
+      </section>
+    </div>
+    <aside class="vista" aria-label="Vista previa"><iframe id="vista" title="Vista previa de tu save the date"></iframe></aside>
+  </div>
+</div></main>
+<footer class="pie-legal"><div class="ancho"><span>© 2026 Synode · México</span><nav aria-label="Legal"><a href="../aviso-de-privacidad/">Aviso de privacidad</a><a href="../terminos/">Términos</a><a href="../reembolsos/">Reembolsos</a></nav></div></footer>
+
+<script src="../js/nube-config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ESTILOS = [
+    { id: "portada", nombre: "Portada", nota: "Su foto a pantalla completa, letras claras encima" },
+    { id: "polaroid", nombre: "Polaroid", nota: "Foto instantánea sobre papel y nombres en caligrafía" },
+    { id: "arco", nombre: "Arco", nota: "Foto en arco, tonos salvia y fecha en números" },
+    { id: "nocturno", nombre: "Nocturno", nota: "Verde profundo, oro y foto en círculo" }
+  ];
+  var CLAVE = "synode-std-borrador", $ = function (s) { return document.querySelector(s); };
+  var form = $("#encuesta"), estado = { estilo: "portada", datos: {} }, temporizador = null, turno = 0;
+  try { var g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.datos) estado = { estilo: ESTILOS.some(function (e) { return e.id === g.estilo; }) ? g.estilo : "portada", datos: g.datos }; } catch (e) {}
+  var pedido = new URLSearchParams(location.search).get("estilo");
+  if (ESTILOS.some(function (e) { return e.id === pedido; })) estado.estilo = pedido;
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(estado)); }
+    catch (e) { $("#error").hidden = false; $("#error").textContent = "No se pudo guardar el borrador en este navegador (la foto puede ser muy grande)."; }
+  }
+  function codificar() {
+    var d = {};
+    ["uno", "dos", "fecha", "ciudad", "foto"].forEach(function (k) { if (estado.datos[k]) d[k] = estado.datos[k]; });
+    var b = new TextEncoder().encode(JSON.stringify(d)), s = "";
+    for (var i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function enlace(extra) {
+    var u = new URL("vista/", location.href);
+    u.search = "?estilo=" + encodeURIComponent(estado.estilo) + (extra || "");
+    u.hash = "d=" + codificar();
+    return u.href;
+  }
+  function pintarEstilos() {
+    $("#estilos").innerHTML = ESTILOS.map(function (e) {
+      return '<div class="estilo" role="button" tabindex="0" data-estilo="' + e.id + '" aria-pressed="' + (e.id === estado.estilo) + '">' +
+        '<div class="mini"><iframe src="vista/?estilo=' + e.id + '&vista=1" title="Muestra del estilo ' + e.nombre + '" tabindex="-1" aria-hidden="true"></iframe></div>' +
+        '<b>' + e.nombre + '</b><span>' + e.nota + '</span></div>';
+    }).join("");
+    escalarMinis();
+  }
+  // Cada miniatura es la página real a 390 px de ancho, escalada al ancho de su tarjeta
+  var ro = "ResizeObserver" in window ? new ResizeObserver(function (es) { es.forEach(function (x) { x.target.style.setProperty("--k", x.contentRect.width / 390); }); }) : null;
+  function escalarMinis() {
+    document.querySelectorAll(".mini").forEach(function (m) { if (ro) ro.observe(m); else m.style.setProperty("--k", m.clientWidth / 390); });
+  }
+  function marcarEstilo() {
+    document.querySelectorAll("[data-estilo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.estilo === estado.estilo)); });
+  }
+  function actualizarVista() {
+    turno++;
+    $("#vista").src = enlace("&vista=1&t=" + turno);
+  }
+  function pintarFoto() {
+    var f = estado.datos.foto;
+    $("#foto-mini").hidden = !f; $("#foto-quitar").hidden = !f;
+    if (f) $("#foto-mini").src = f; else $("#foto-mini").removeAttribute("src");
+  }
+  // La foto se reduce a 900 px de lado mayor en JPEG para que el enlace siga siendo manejable
+  function leerFoto(archivo) {
+    if (!archivo || !/^image\//.test(archivo.type)) return;
+    var url = URL.createObjectURL(archivo), img = new Image();
+    img.onload = function () {
+      var m = 900, k = Math.min(1, m / Math.max(img.naturalWidth, img.naturalHeight));
+      var c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      estado.datos.foto = c.toDataURL("image/jpeg", 0.72);
+      guardar(); pintarFoto(); actualizarVista();
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); $("#error").hidden = false; $("#error").textContent = "No se pudo leer esa imagen. Prueba con una foto JPG o PNG."; };
+    img.src = url;
+  }
+  function validar() {
+    var faltan = ["uno", "dos", "fecha"].filter(function (k) { return !String(estado.datos[k] || "").trim(); });
+    var e = $("#error");
+    e.hidden = !faltan.length;
+    e.textContent = faltan.length ? "Completa los nombres y la fecha." : "";
+    if (faltan.length) { var c = form.elements[faltan[0]]; if (c) c.focus(); return false; }
+    return true;
+  }
+  function pasos(n) {
+    $("#paso-1").hidden = n !== 1; $("#trabajo").hidden = n === 1; form.hidden = n !== 2; $("#paso-3").hidden = n !== 3;
+    document.querySelectorAll(".pasos li").forEach(function (l) { if (+l.dataset.paso === n) l.setAttribute("aria-current", "step"); else l.removeAttribute("aria-current"); });
+    if (n > 1) actualizarVista();
+    if (n === 3) revisarPremium();
+    scrollTo(0, 0);
+  }
+  // El enlace para compartir es parte de Premium (misma validación que las invitaciones)
+  async function revisarPremium() {
+    var c = window.SYNODE_NUBE || {}, activa = !!(c.url && c.anonKey), ok = false;
+    if (activa) {
+      $("#comprar").href = "../planeacion/#invitados";
+      try {
+        var s = JSON.parse(localStorage.getItem("synode-nube-sesion"));
+        if (s && s.id && Date.now() < s.expira) {
+          var r = await fetch(c.url + "/rest/v1/nube_accesos?select=estado&user_id=eq." + encodeURIComponent(s.id), { headers: { apikey: c.anonKey, authorization: "Bearer " + s.access } });
+          if (r.ok) { var f = await r.json(); ok = !!(f[0] && f[0].estado === "pagado"); }
+        }
+      } catch (e) { ok = false; }
+    }
+    $("#sin-premium").hidden = ok; $("#con-premium").hidden = !ok;
+    if (ok) $("#abrir").href = enlace();
+  }
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); $("#copiado").textContent = "Enlace copiado."; }
+    catch (e) { prompt("Copia este enlace:", texto); }
+  }
+
+  ["uno", "dos", "fecha", "ciudad"].forEach(function (k) { if (estado.datos[k]) form.elements[k].value = estado.datos[k]; });
+  pintarEstilos(); pintarFoto();
+  function elegir(b) { if (b) { estado.estilo = b.dataset.estilo; guardar(); marcarEstilo(); } }
+  $("#estilos").addEventListener("click", function (e) { elegir(e.target.closest("[data-estilo]")); });
+  $("#estilos").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(e.target.closest("[data-estilo]")); } });
+  form.addEventListener("input", function (e) {
+    if (!e.target.name) return;
+    estado.datos[e.target.name] = e.target.value; guardar();
+    clearTimeout(temporizador); temporizador = setTimeout(actualizarVista, 400);
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  $("#foto").addEventListener("change", function (e) { leerFoto(e.target.files[0]); e.target.value = ""; });
+  $("#foto-quitar").addEventListener("click", function () { delete estado.datos.foto; guardar(); pintarFoto(); actualizarVista(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ir]");
+    if (b) { var n = +b.dataset.ir; if (n === 3 && !validar()) return; pasos(n); }
+  });
+  $("#copiar").addEventListener("click", function () { copiar(enlace()); });
+  pasos(pedido ? 2 : 1);
+})();
+</script>
+</body>
+</html>

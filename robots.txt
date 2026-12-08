@@ -3,5 +3,6 @@ Allow: /
 Disallow: /bodas/
 Disallow: /planeacion/
 Disallow: /plantillas/vista/
+Disallow: /save-the-date/vista/
 
 Sitemap: https://synode.space/sitemap.xml

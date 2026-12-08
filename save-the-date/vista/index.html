@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Save the date · Synode</title>
+  <meta name="description" content="Save the date creado con Synode.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F2E8">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
+  <style>
+    /* Save the date: una sola pantalla, sin menú. Nombres, foto, fecha y ciudad.
+       El estilo llega en ?estilo= y los datos en el hash (#d=base64url de JSON). */
+    :root {
+      --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+      --texto: "Cormorant Garamond", Garamond, Georgia, serif;
+      --script: "Pinyon Script", "Snell Roundhand", cursive;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { font-family: var(--texto); font-size: 1.15rem; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+    .std { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: max(28px, env(safe-area-inset-top)) 22px max(28px, env(safe-area-inset-bottom)); text-align: center; }
+    .std__caja { width: min(100%, 460px); display: grid; justify-items: center; gap: 14px; }
+    .std__volada { margin: 0; font-size: .82rem; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; }
+    .std__nombres { margin: 0; font-weight: 400; line-height: 1.05; }
+    .std__nombres i { display: block; font-style: normal; }
+    .std__fecha { margin: 0; }
+    .std__ciudad { margin: 0; font-style: italic; }
+    .std__foto { position: relative; overflow: hidden; background: #D9CFBD; }
+    .std__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .std__ciego { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 2.6rem; letter-spacing: .06em; color: rgba(255,255,255,.85); background: linear-gradient(150deg, #CDBFA6, #9C8F78); }
+    .std__ciego i { font-family: var(--script); font-style: normal; padding: 0 .15em; }
+    @media (prefers-reduced-motion: no-preference) {
+      .std__caja > * { animation: sube .9s cubic-bezier(.2,.7,.2,1) both; }
+      .std__caja > :nth-child(2) { animation-delay: .12s; } .std__caja > :nth-child(3) { animation-delay: .24s; }
+      .std__caja > :nth-child(4) { animation-delay: .36s; } .std__caja > :nth-child(5) { animation-delay: .48s; }
+      @keyframes sube { from { opacity: 0; transform: translateY(14px); } }
+    }
+
+    /* ---------- Portada: foto a pantalla completa ---------- */
+    .e-portada { background: #1C1A17; color: #FBF7F0; }
+    .e-portada .std { position: relative; place-items: end center; padding-bottom: max(56px, env(safe-area-inset-bottom)); }
+    .e-portada .std__foto { position: fixed; inset: 0; background: #1C1A17; }
+    .e-portada .std__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,15,.05) 35%, rgba(20,18,15,.78) 100%); }
+    .e-portada .std__caja { position: relative; }
+    .e-portada .std__ciego { font-size: 5rem; background: linear-gradient(160deg, #6F6656, #2E2A24); }
+    .e-portada .std__nombres { font-family: var(--display); font-size: clamp(2.6rem, 11vw, 4.2rem); }
+    .e-portada .std__nombres i { font-family: var(--script); font-size: .7em; margin: .05em 0; }
+    .e-portada .std__fecha { font-family: var(--display); font-size: 1.35rem; letter-spacing: .22em; }
+    .e-portada .std__ciudad { letter-spacing: .08em; opacity: .9; }
+
+    /* ---------- Polaroid: foto instantánea sobre papel ---------- */
+    .e-polaroid { background: #F4EEE3 radial-gradient(circle at 30% 20%, #FBF8F2, #EFE6D6 70%); color: #3A332B; }
+    .e-polaroid .std__foto { width: min(78vw, 320px); aspect-ratio: 1; border: 14px solid #fff; border-bottom-width: 56px; box-shadow: 0 18px 40px -16px rgba(60,45,30,.45), 0 2px 6px rgba(60,45,30,.15); transform: rotate(-3deg); order: -1; margin-bottom: 8px; background: #fff; }
+    .e-polaroid .std__volada { color: #A8502E; }
+    .e-polaroid .std__nombres { font-family: var(--script); font-size: clamp(2.8rem, 12vw, 4rem); color: #2E2822; }
+    .e-polaroid .std__nombres i { display: inline; font-size: .8em; padding: 0 .12em; }
+    .e-polaroid .std__fecha { font-family: var(--display); font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; }
+    .e-polaroid .std__ciudad { color: #6E6457; }
+
+    /* ---------- Arco: foto en arco, tonos salvia ---------- */
+    .e-arco { background: #E8E7DC; color: #34402F; }
+    .e-arco .std__foto { width: min(70vw, 280px); aspect-ratio: 3 / 4; border-radius: 999px 999px 6px 6px; order: 1; margin: 6px 0; outline: 1px solid #A3AE92; outline-offset: 8px; }
+    .e-arco .std__volada { color: #6E7D5F; }
+    .e-arco .std__nombres { font-family: var(--display); font-size: clamp(2.2rem, 9vw, 3.2rem); text-transform: uppercase; letter-spacing: .06em; }
+    .e-arco .std__nombres i { font-family: var(--script); text-transform: none; letter-spacing: 0; font-size: .85em; color: #8A6A3E; }
+    .e-arco .std__fecha { order: 2; font-family: var(--display); font-size: clamp(1.9rem, 8vw, 2.5rem); letter-spacing: .1em; }
+    .e-arco .std__ciudad { order: 3; font-style: normal; letter-spacing: .3em; text-transform: uppercase; font-size: .9rem; }
+
+    /* ---------- Nocturno: verde profundo y oro ---------- */
+    .e-nocturno { background: #18231E radial-gradient(circle at 50% 0%, #26362E, #131C18 75%); color: #E9DFC8; }
+    .e-nocturno .std__caja { border: 1px solid rgba(201,169,110,.45); padding: 36px 24px 40px; outline: 1px solid rgba(201,169,110,.2); outline-offset: 6px; }
+    .e-nocturno .std__foto { width: 190px; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 2px #18231E, 0 0 0 3px #C9A96E; margin-bottom: 6px; order: -1; }
+    .e-nocturno .std__volada { color: #C9A96E; }
+    .e-nocturno .std__nombres { font-family: var(--script); font-size: clamp(2.8rem, 12vw, 3.8rem); color: #F3E9D2; }
+    .e-nocturno .std__nombres i { font-size: .7em; color: #C9A96E; }
+    .e-nocturno .std__fecha { font-family: var(--display); font-size: 1.25rem; letter-spacing: .2em; text-transform: uppercase; }
+    .e-nocturno .std__fecha::before, .e-nocturno .std__fecha::after { content: ""; display: block; width: 46px; height: 1px; margin: 10px auto; background: #C9A96E; }
+    .e-nocturno .std__ciudad { color: #CDBF9E; }
+
+    .std__pie { position: fixed; right: 10px; bottom: 8px; font-size: .75rem; opacity: .55; text-decoration: none; color: inherit; z-index: 2; }
+    .e-portada .std__pie { color: #fff; }
+  </style>
+</head>
+<body class="e-portada">
+<main class="std">
+  <div class="std__caja">
+    <p class="std__volada">Save the date</p>
+    <h1 class="std__nombres" id="nombres">Valeria <i>&amp;</i> Mateo</h1>
+    <div class="std__foto" id="foto"></div>
+    <p class="std__fecha" id="fecha"></p>
+    <p class="std__ciudad" id="ciudad"></p>
+  </div>
+</main>
+<a class="std__pie" href="https://synode.space/save-the-date/" id="pie">Hecho con Synode</a>
+
+<script>
+(function () {
+  "use strict";
+  var ESTILOS = ["portada", "polaroid", "arco", "nocturno"];
+  var q = new URLSearchParams(location.search), estilo = ESTILOS.indexOf(q.get("estilo")) >= 0 ? q.get("estilo") : "portada";
+  document.body.className = "e-" + estilo;
+
+  function leer() {
+    var h = new URLSearchParams(location.hash.slice(1)).get("d");
+    if (!h) return {};
+    try {
+      var b = atob(h.replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(b.length);
+      for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      var d = JSON.parse(new TextDecoder().decode(u));
+      return d && typeof d === "object" ? d : {};
+    } catch (e) { return {}; }
+  }
+  var d = leer(), muestra = !d.uno && !d.dos;
+  var uno = String(d.uno || (muestra ? "Valeria" : "")).slice(0, 40).trim();
+  var dos = String(d.dos || (muestra ? "Mateo" : "")).slice(0, 40).trim();
+  var $ = function (id) { return document.getElementById(id); };
+
+  var n = $("nombres"); n.textContent = "";
+  n.append(document.createTextNode(uno + " "));
+  var y = document.createElement("i"); y.textContent = "&"; n.append(y, document.createTextNode(" " + dos));
+
+  // Fecha: en la plantilla Arco va en números; en las demás, con el mes escrito
+  var f = /^\d{4}-\d{2}-\d{2}$/.test(d.fecha || "") ? d.fecha : (muestra ? "2027-06-12" : "");
+  if (f) {
+    var p = f.split("-").map(Number), fecha = new Date(p[0], p[1] - 1, p[2]);
+    $("fecha").textContent = estilo === "arco"
+      ? [p[2], p[1], p[0] % 100].map(function (x) { return String(x).padStart(2, "0"); }).join(" · ")
+      : estilo === "portada"
+        ? [p[2], p[1], p[0]].map(function (x) { return String(x).padStart(2, "0"); }).join(" · ")
+        : fecha.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+    $("fecha").setAttribute("aria-label", fecha.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+  } else $("fecha").hidden = true;
+
+  var c = String(d.ciudad || (muestra ? "Ciudad de México" : "")).slice(0, 60).trim();
+  if (c) $("ciudad").textContent = c; else $("ciudad").hidden = true;
+
+  // Foto: solo imágenes incrustadas (data:image/...) o rutas de este sitio; si no hay, iniciales
+  var foto = $("foto"), src = String(d.foto || "");
+  if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) {
+    var img = new Image(); img.src = src; img.alt = "Foto de " + uno + " y " + dos; img.decoding = "async"; foto.append(img);
+  } else {
+    var ciego = document.createElement("span"); ciego.className = "std__ciego"; ciego.setAttribute("aria-hidden", "true");
+    ciego.append(document.createTextNode((uno[0] || "") .toUpperCase()));
+    var amp = document.createElement("i"); amp.textContent = "&"; ciego.append(amp, document.createTextNode((dos[0] || "").toUpperCase()));
+    foto.append(ciego);
+  }
+
+  // En Portada la foto cubre la pantalla: sale de la caja animada (un transform la encerraría)
+  if (estilo === "portada") document.querySelector(".std").prepend(foto);
+
+  document.title = (uno && dos ? uno + " & " + dos + " · " : "") + "Save the date";
+  if (q.get("vista") === "1") $("pie").hidden = true;
+})();
+</script>
+</body>
+</html>
