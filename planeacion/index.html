@@ -335,7 +335,7 @@
   <!-- ===================== PRESUPUESTO ===================== -->
   <section class="panel" id="tab-presupuesto" role="tabpanel" hidden>
     <h2>Presupuesto</h2>
-    <p class="bajada">Estimado = lo que planeas gastar · Real = lo contratado · Pagado = lo que ya salió. Montos en pesos mexicanos.</p>
+    <p class="bajada">Estimado = lo que planeas gastar · Real = lo contratado · Pagado = lo que ya salió. Montos en pesos mexicanos.<br>Si el proveedor cobra por persona (banquete, bebidas, mobiliario…), escribe el <b>costo por persona</b> y el <b>mínimo</b> de personas que cobra: el estimado se calcula solo con tus invitados (sin contar a quienes no asisten; si la lista está vacía, con la meta de invitados) y la columna <b>Confirmados</b> muestra cuánto sale solo con los confirmados. Si son menos que el mínimo, se cobra el mínimo.</p>
     <div class="formulario tarjeta no-imprimir" style="margin-bottom:14px">
       <label class="campo"><span>Presupuesto total (MXN)</span>
         <input type="number" id="pres-total" min="0" step="1000" inputmode="decimal" placeholder="0" style="width:180px">
@@ -344,9 +344,9 @@
     <div class="rejilla kpis" id="pres-kpis"></div>
     <div class="tabla-scroll">
       <table class="datos">
-        <thead><tr><th>Concepto</th><th>Categoría</th><th>Proveedor</th><th class="der">Estimado</th><th class="der">Real</th><th class="der">Pagado</th><th>Vence</th><th></th></tr></thead>
+        <thead><tr><th>Concepto</th><th>Categoría</th><th>Proveedor</th><th class="der">Costo por persona</th><th class="der">Mínimo</th><th class="der">Confirmados</th><th class="der">Estimado</th><th class="der">Real</th><th class="der">Pagado</th><th>Vence</th><th></th></tr></thead>
         <tbody id="pres-filas"></tbody>
-        <tfoot><tr><td colspan="3">Totales</td><td class="der num" id="pt-est"></td><td class="der num" id="pt-real"></td><td class="der num" id="pt-pag"></td><td colspan="2"></td></tr></tfoot>
+        <tfoot><tr><td colspan="5">Totales</td><td class="der num" id="pt-conf"></td><td class="der num" id="pt-est"></td><td class="der num" id="pt-real"></td><td class="der num" id="pt-pag"></td><td colspan="2"></td></tr></tfoot>
       </table>
     </div>
     <p class="no-imprimir"><button class="boton sec" type="button" data-accion="pres-agregar">+ Agregar concepto</button></p>
@@ -574,7 +574,7 @@
     return {
       version: 1,
       meta: 60,
-      presupuesto: { total: 0, items: CATS.map(c => ({ id: uid(), concepto: c, categoria: c, proveedor: "", estimado: 0, real: 0, pagado: 0, vence: "" })) },
+      presupuesto: { total: 0, items: CATS.map(c => ({ id: uid(), concepto: c, categoria: c, proveedor: "", porPersona: 0, minimo: 0, estimado: 0, real: 0, pagado: 0, vence: "" })) },
       boda: { nombres: "", fecha: "", hora: "", lugar: "" },
       invitados: [],
       fechas: [],
@@ -671,8 +671,17 @@
   /* ---------------- Cálculos compartidos ---------------- */
   function sumas() {
     const it = S.presupuesto.items, s = k => it.reduce((a, b) => a + n0(b[k]), 0);
-    return { est: s("estimado"), real: s("real"), pag: s("pagado") };
+    return { est: it.reduce((a, b) => a + estimadoDe(b), 0), real: s("real"), pag: s("pagado") };
   }
+  // Conceptos cobrados por persona: invitados = lista sin los que no asisten (o la meta si la lista está vacía).
+  // El proveedor cobra al menos el mínimo de personas.
+  function personasInvitadas() {
+    const c = conteoRsvp(), n = c.confirmado + c.pendiente;
+    return S.invitados.length ? n : n0(S.meta);
+  }
+  const personasCobradas = (it, n) => Math.max(n0(it.minimo), n);
+  const estimadoDe = it => n0(it.porPersona) ? n0(it.porPersona) * personasCobradas(it, personasInvitadas()) : n0(it.estimado);
+  const confirmadosDe = it => n0(it.porPersona) * personasCobradas(it, conteoRsvp().confirmado);
   function conteoRsvp() {
     const c = { confirmado: 0, pendiente: 0, declinado: 0 };
     S.invitados.forEach(g => (c[g.rsvp] = (c[g.rsvp] || 0) + 1));
@@ -731,17 +740,33 @@
       <td><input type="text" data-f="concepto" value="${esc(it.concepto)}" aria-label="Concepto" style="min-width:150px"></td>
       <td><select data-f="categoria" aria-label="Categoría">${opciones(CATS, it.categoria)}</select></td>
       <td><input type="text" data-f="proveedor" value="${esc(it.proveedor)}" aria-label="Proveedor" style="min-width:130px"></td>
-      <td><input type="number" data-f="estimado" min="0" step="100" inputmode="decimal" value="${n0(it.estimado) || ""}" placeholder="0" aria-label="Estimado"></td>
+      <td><input type="number" data-f="porPersona" min="0" step="10" inputmode="decimal" value="${n0(it.porPersona) || ""}" placeholder="—" aria-label="Costo por persona"></td>
+      <td><input type="number" data-f="minimo" min="0" step="1" inputmode="numeric" value="${n0(it.minimo) || ""}" placeholder="—" aria-label="Mínimo de personas" style="min-width:80px"></td>
+      <td class="der num" data-c="confirmados"></td>
+      <td><input type="number" data-f="estimado" min="0" step="100" inputmode="decimal" value="${n0(estimadoDe(it)) || ""}" placeholder="0" aria-label="Estimado"${n0(it.porPersona) ? ' readonly title="Calculado: costo por persona × invitados (o el mínimo)"' : ""}></td>
       <td><input type="number" data-f="real" min="0" step="100" inputmode="decimal" value="${n0(it.real) || ""}" placeholder="0" aria-label="Real"></td>
       <td><input type="number" data-f="pagado" min="0" step="100" inputmode="decimal" value="${n0(it.pagado) || ""}" placeholder="0" aria-label="Pagado"></td>
       <td><input type="date" data-f="vence" value="${esc(it.vence)}" aria-label="Fecha de pago"></td>
       <td><button class="quitar" type="button" data-accion="pres-borrar" aria-label="Eliminar concepto">×</button></td></tr>`).join("")
-      : `<tr><td colspan="8" class="vacio">Sin conceptos.</td></tr>`;
+      : `<tr><td colspan="11" class="vacio">Sin conceptos.</td></tr>`;
     totalesPresupuesto();
   }
   function totalesPresupuesto() {
     const t = S.presupuesto.total, s = sumas();
     $("#pt-est").textContent = mxn.format(s.est);
+    const conf = conteoRsvp().confirmado;
+    $("#pt-conf").textContent = mxn.format(S.presupuesto.items.reduce((a, i) => a + confirmadosDe(i), 0));
+    // Columnas calculadas de cada fila (sin volver a dibujar los campos que se están editando)
+    document.querySelectorAll("#pres-filas tr[data-id]").forEach(tr => {
+      const it = S.presupuesto.items.find(i => i.id === tr.dataset.id); if (!it) return;
+      const pp = n0(it.porPersona), celda = tr.querySelector('[data-c="confirmados"]'), est = tr.querySelector('[data-f="estimado"]');
+      if (celda) {
+        const cobradas = personasCobradas(it, conf);
+        celda.innerHTML = pp ? `${mxn.format(confirmadosDe(it))}<br><small style="color:var(--tinta-suave)">${conf} confirmados${cobradas > conf ? ` · se cobra el mínimo (${cobradas})` : ""}</small>` : `<small style="color:var(--tinta-suave)">${conf}</small>`;
+      }
+      if (est && pp) { est.value = estimadoDe(it) || ""; est.readOnly = true; est.title = `Calculado: ${mxn.format(pp)} × ${personasCobradas(it, personasInvitadas())} personas`; }
+      else if (est && est.readOnly) { est.readOnly = false; est.removeAttribute("title"); }
+    });
     $("#pt-real").textContent = mxn.format(s.real);
     $("#pt-pag").textContent = mxn.format(s.pag);
     const disp = t - s.real;
@@ -753,7 +778,7 @@
       kpi("Disponible", t ? mxn.format(disp) : "—", t ? (disp < 0 ? "Excedido" : "Presupuesto − real") : "", disp < 0 ? "mal" : "");
 
     const porCat = {};
-    S.presupuesto.items.forEach(i => { const c = porCat[i.categoria] || (porCat[i.categoria] = { est: 0, real: 0 }); c.est += n0(i.estimado); c.real += n0(i.real); });
+    S.presupuesto.items.forEach(i => { const c = porCat[i.categoria] || (porCat[i.categoria] = { est: 0, real: 0 }); c.est += estimadoDe(i); c.real += n0(i.real); });
     const filas = Object.entries(porCat).filter(([, v]) => v.est || v.real).sort((a, b) => Math.max(b[1].est, b[1].real) - Math.max(a[1].est, a[1].real));
     const max = Math.max(1, ...filas.map(([, v]) => Math.max(v.est, v.real)));
     $("#pres-cats").innerHTML = filas.length ? filas.map(([c, v]) => `<div class="cat-fila">
@@ -766,7 +791,7 @@
   $("#pres-filas").addEventListener("input", e => {
     const tr = e.target.closest("tr[data-id]"), f = e.target.dataset.f; if (!tr || !f) return;
     const it = S.presupuesto.items.find(i => i.id === tr.dataset.id); if (!it) return;
-    it[f] = ["estimado", "real", "pagado"].includes(f) ? n0(e.target.value) : e.target.value;
+    it[f] = ["estimado", "real", "pagado", "porPersona", "minimo"].includes(f) ? n0(e.target.value) : e.target.value;
     guardar(); totalesPresupuesto();
   });
 
@@ -1826,13 +1851,13 @@
     const id = b.closest("[data-id]")?.dataset.id;
     switch (b.dataset.accion) {
       case "pres-agregar":
-        S.presupuesto.items.push({ id: uid(), concepto: "", categoria: "Otros", proveedor: "", estimado: 0, real: 0, pagado: 0, vence: "" });
+        S.presupuesto.items.push({ id: uid(), concepto: "", categoria: "Otros", proveedor: "", porPersona: 0, minimo: 0, estimado: 0, real: 0, pagado: 0, vence: "" });
         guardar(); renderPresupuesto();
         $("#pres-filas tr:last-child input").focus();
         break;
       case "pres-borrar": {
         const it = S.presupuesto.items.find(i => i.id === id);
-        if (it && (!(n0(it.estimado) || n0(it.real) || n0(it.pagado)) || confirm(`¿Eliminar «${it.concepto || "concepto"}»?`))) {
+        if (it && (!(n0(it.estimado) || n0(it.porPersona) || n0(it.real) || n0(it.pagado)) || confirm(`¿Eliminar «${it.concepto || "concepto"}»?`))) {
           S.presupuesto.items = S.presupuesto.items.filter(i => i.id !== id); guardar(); renderPresupuesto();
         }
         break;
