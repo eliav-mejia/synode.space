@@ -82,6 +82,10 @@
     .kpi .etq { font-size: .92rem; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .08em; }
     .kpi .valor { font-family: var(--f-display); font-size: 1.9rem; line-height: 1.15; margin: 4px 0 2px; }
     .kpi .nota { font-size: .95rem; color: var(--tinta-suave); }
+    .meta-kpi { display: block; cursor: text; }
+    .meta-kpi .etq, .meta-kpi .nota { display: block; }
+    .meta-kpi input.valor { display: block; width: 100%; padding: 0 6px; margin-left: -6px; border: 1px dashed var(--linea); border-radius: 8px; background: transparent; color: inherit; -moz-appearance: textfield; }
+    .meta-kpi input.valor:hover, .meta-kpi input.valor:focus { border-style: solid; border-color: var(--tinta-suave); outline: none; }
     .kpi .nota.mal { color: var(--terracota); }
     .kpi .nota.bien { color: var(--ok); }
     .dos-col { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
@@ -361,7 +365,14 @@
   <section class="panel" id="tab-invitados" role="tabpanel" hidden>
     <h2>Lista de invitados</h2>
     <p class="bajada">Una fila por persona. La columna «Mesa» se llena desde la pestaña Mesas.</p>
-    <div class="rejilla kpis" id="inv-kpis"></div>
+    <div class="rejilla kpis">
+      <label class="tarjeta kpi meta-kpi" for="inv-meta">
+        <span class="etq">Meta de invitados</span>
+        <input type="number" id="inv-meta" class="valor num" min="1" step="1" inputmode="numeric" aria-label="Meta de invitados">
+        <span class="nota">Toca el número para cambiarlo</span>
+      </label>
+      <div id="inv-kpis" style="display:contents"></div>
+    </div>
     <form class="formulario tarjeta no-imprimir" id="inv-form" style="margin-bottom:10px">
       <label class="campo crece"><span>Nombre</span><input type="text" id="inv-nombre" required autocomplete="off" placeholder="Nombre y apellido"></label>
       <label class="campo"><span>Grupo</span><select id="inv-grupo"></select></label>
@@ -380,7 +391,6 @@
       <label class="campo crece"><span>Buscar</span><input type="search" id="inv-buscar" placeholder="Nombre, teléfono, correo, dieta o nota"></label>
       <label class="campo"><span>Grupo</span><select id="inv-f-grupo"><option value="">Todos</option></select></label>
       <label class="campo"><span>Confirmación</span><select id="inv-f-rsvp"><option value="">Todas</option></select></label>
-      <label class="campo"><span>Meta de invitados</span><input type="number" id="inv-meta" min="1" style="width:90px"></label>
       <button class="boton sec" type="button" data-accion="inv-csv">Descargar CSV</button>
       <button class="boton" type="button" data-accion="nube-abrir">Subir a la nube</button>
     </div>
@@ -807,12 +817,16 @@
     const [m, a] = k.split("-").map(Number);
     return { mesa: m, asiento: a, etiqueta: `${nombreMesa(m)} · silla ${a + 1}` };
   }
+  function kpisInvitados() {
+    const c = conteoRsvp(), tot = S.invitados.length;
+    $("#inv-kpis").innerHTML =
+      kpi("Invitados", `${tot}`, tot > S.meta ? `${tot - S.meta} por encima de la meta` : `${S.meta - tot} lugares libres`, tot > S.meta ? "mal" : "") +
+      kpi("Confirmados", `${c.confirmado}`, "", "bien") + kpi("Pendientes", `${c.pendiente}`) + kpi("No asisten", `${c.declinado}`);
+  }
   function renderInvitados() {
     const c = conteoRsvp(), tot = S.invitados.length;
-    $("#inv-meta").value = S.meta;
-    $("#inv-kpis").innerHTML =
-      kpi("Invitados", `${tot}`, `Meta: ${S.meta}${tot > S.meta ? ` · ${tot - S.meta} de más` : ""}`, tot > S.meta ? "mal" : "") +
-      kpi("Confirmados", `${c.confirmado}`, "", "bien") + kpi("Pendientes", `${c.pendiente}`) + kpi("No asisten", `${c.declinado}`);
+    if (document.activeElement !== $("#inv-meta")) $("#inv-meta").value = S.meta;
+    kpisInvitados();
     const q = $("#inv-buscar").value.trim().toLowerCase(), fg = $("#inv-f-grupo").value, fr = $("#inv-f-rsvp").value;
     const lista = S.invitados.filter(g => (!fg || g.grupo === fg) && (!fr || g.rsvp === fr) && (!q || [g.nombre, g.telefono, g.correo, g.dieta, g.notas].join(" ").toLowerCase().includes(q)));
     $("#inv-filas").innerHTML = lista.length ? lista.map(g => {
@@ -844,16 +858,15 @@
     guardar(); renderInvitados();
   });
   ["#inv-buscar", "#inv-f-grupo", "#inv-f-rsvp"].forEach(s => $(s).addEventListener("input", renderInvitados));
-  $("#inv-meta").addEventListener("input", e => { S.meta = Math.max(1, n0(e.target.value)) || 60; guardar(); });
-  $("#inv-meta").addEventListener("change", renderInvitados);
+  $("#inv-meta").addEventListener("input", e => { if (n0(e.target.value) >= 1) { S.meta = Math.round(n0(e.target.value)); guardar(); kpisInvitados(); } });
+  $("#inv-meta").addEventListener("change", e => { e.target.value = S.meta; renderInvitados(); });
   $("#inv-filas").addEventListener("input", e => {
     const tr = e.target.closest("tr[data-id]"), f = e.target.dataset.f; if (!tr || !f) return;
     const g = invitado(tr.dataset.id); if (!g) return;
     g[f] = e.target.value; guardar();
     if (f === "rsvp") { e.target.style.color = RSVP_COLOR[g.rsvp]; }
     if (f === "rsvp" || f === "grupo") {
-      const c = conteoRsvp(), tot = S.invitados.length;
-      $("#inv-kpis").innerHTML = kpi("Invitados", `${tot}`, `Meta: ${S.meta}`) + kpi("Confirmados", `${c.confirmado}`, "", "bien") + kpi("Pendientes", `${c.pendiente}`) + kpi("No asisten", `${c.declinado}`);
+      kpisInvitados();
     }
   });
 
