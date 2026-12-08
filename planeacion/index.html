@@ -132,6 +132,28 @@
     .barra > span { display: block; height: 100%; }
     .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .95rem; color: var(--tinta-suave); margin-top: 8px; }
     .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+    /* Gráfica de pastel del presupuesto */
+    .pastel-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .pastel-cab h3 { margin: 0; }
+    .segmentado { display: inline-flex; border: 1px solid var(--linea); border-radius: 99px; overflow: hidden; }
+    .segmentado button { border: 0; background: transparent; padding: 4px 14px; cursor: pointer; color: var(--tinta-suave); }
+    .segmentado button[aria-pressed="true"] { background: var(--tinta); color: var(--papel-claro); }
+    .pastel { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 20px; align-items: center; margin-top: 12px; }
+    @media (max-width: 640px) { .pastel { grid-template-columns: 1fr; } .pastel-graf { max-width: 240px; margin: 0 auto; } }
+    .pastel-graf { position: relative; }
+    .pastel-graf svg { display: block; width: 100%; height: auto; }
+    .pastel-graf path { stroke: var(--papel-claro); stroke-width: 2; cursor: default; transition: opacity .15s; }
+    .pastel-graf svg.foco path:not(.activo) { opacity: .35; }
+    .pastel-graf .centro-valor { font-family: var(--f-display); font-size: 17px; fill: var(--tinta); }
+    .pastel-graf .centro-etq { font-size: 11px; fill: var(--tinta-suave); letter-spacing: .08em; text-transform: uppercase; }
+    .pastel-tip { position: absolute; pointer-events: none; background: var(--tinta); color: var(--papel-claro); padding: 6px 10px; border-radius: 6px; font-size: .9rem; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
+    .pastel-tabla { width: 100%; border-collapse: collapse; font-size: .98rem; }
+    .pastel-tabla td { padding: 4px 6px; border-bottom: 1px solid #EEE7DA; }
+    .pastel-tabla tr:last-child td { border-bottom: 0; }
+    .pastel-tabla tr.activo td { background: var(--papel); }
+    .pastel-tabla i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
+    .pastel-tabla .der { text-align: right; white-space: nowrap; }
+    .pastel-tabla .pct { color: var(--tinta-suave); width: 4.5em; }
     .cat-fila { display: grid; grid-template-columns: minmax(110px, 160px) 1fr auto; gap: 10px; align-items: center; padding: 5px 0; }
     .cat-fila .pista { position: relative; height: 12px; background: var(--papel-sombra); border-radius: 99px; overflow: hidden; }
     .cat-fila .pista .est { position: absolute; inset: 0 auto 0 0; background: #E6D9BD; border-radius: 99px; }
@@ -354,6 +376,19 @@
       </table>
     </div>
     <p class="no-imprimir"><button class="boton sec" type="button" data-accion="pres-agregar">+ Agregar concepto</button></p>
+    <div class="tarjeta pastel-tarjeta" style="margin-bottom:14px">
+      <div class="pastel-cab">
+        <h3>Reparto del presupuesto</h3>
+        <div class="segmentado no-imprimir" role="group" aria-label="Qué montos mostrar">
+          <button type="button" data-pastel="est" aria-pressed="true">Estimado</button>
+          <button type="button" data-pastel="real" aria-pressed="false">Real</button>
+        </div>
+      </div>
+      <div class="pastel">
+        <div class="pastel-graf"><svg id="pastel-svg" viewBox="-110 -110 220 220" role="img" aria-labelledby="pastel-desc"><desc id="pastel-desc"></desc></svg><div class="pastel-tip" id="pastel-tip" hidden></div></div>
+        <table class="pastel-tabla" id="pastel-tabla"></table>
+      </div>
+    </div>
     <div class="tarjeta">
       <h3>Por categoría</h3>
       <div id="pres-cats"></div>
@@ -787,6 +822,8 @@
       kpi("Pagado", mxn.format(s.pag), `Por pagar: ${mxn.format(Math.max(s.real - s.pag, 0))}`) +
       kpi("Disponible", t ? mxn.format(disp) : "—", t ? (disp < 0 ? "Excedido" : "Presupuesto − real") : "", disp < 0 ? "mal" : "");
 
+    renderPastel();
+
     const porCat = {};
     S.presupuesto.items.forEach(i => { const c = porCat[i.categoria] || (porCat[i.categoria] = { est: 0, real: 0 }); c.est += estimadoDe(i); c.real += n0(i.real); });
     const filas = Object.entries(porCat).filter(([, v]) => v.est || v.real).sort((a, b) => Math.max(b[1].est, b[1].real) - Math.max(a[1].est, a[1].real));
@@ -797,6 +834,59 @@
         <span class="cifra num">${mxn.format(v.real)} / ${mxn.format(v.est)}</span></div>`).join("")
       : `<p class="vacio">Escribe montos en la tabla para ver el reparto por categoría.</p>`;
   }
+  /* Gráfica de pastel: colores fijos por categoría (validados para daltonismo en el orden de CATS);
+     Invitaciones, Transporte y Otros se agrupan en «Otros» en gris. */
+  const PASTEL_COLOR = { "Lugar": "#257de0", "Banquete": "#f47230", "Bebidas": "#00b894", "Música": "#f2a600", "Fotografía y video": "#ee7fac", "Flores y decoración": "#008a17", "Vestuario": "#6a4ce2" };
+  const PASTEL_OTROS = "#9A968C";
+  let pastelModo = "est";
+  function renderPastel() {
+    const valor = i => pastelModo === "est" ? estimadoDe(i) : n0(i.real);
+    const suma = {};
+    S.presupuesto.items.forEach(i => { const k = PASTEL_COLOR[i.categoria] ? i.categoria : "Otros"; suma[k] = (suma[k] || 0) + valor(i); });
+    const orden = [...Object.keys(PASTEL_COLOR), "Otros"].filter(k => suma[k] > 0);
+    const total = orden.reduce((a, k) => a + suma[k], 0);
+    const etq = pastelModo === "est" ? "Estimado" : "Real";
+    const svg = $("#pastel-svg");
+    const centro = `<text class="centro-etq" text-anchor="middle" y="-6">${etq}</text><text class="centro-valor num" text-anchor="middle" y="16">${esc(mxn.format(total))}</text>`;
+    if (!total) {
+      svg.innerHTML = `<desc id="pastel-desc">Sin montos</desc><circle r="100" fill="none" stroke="var(--papel-sombra)" stroke-width="40" transform="scale(.8)"/>${centro}`;
+      $("#pastel-tabla").innerHTML = `<tr><td class="vacio">Escribe montos ${pastelModo === "est" ? "estimados (o costo por persona)" : "reales"} en la tabla para ver el reparto.</td></tr>`;
+      return;
+    }
+    const R = 100, r0 = 58, pt = (rad, a) => `${(rad * Math.sin(a)).toFixed(2)} ${(-rad * Math.cos(a)).toFixed(2)}`;
+    let a0 = 0;
+    const cuñas = orden.map(k => {
+      const v = suma[k], a1 = a0 + (v / total) * 2 * Math.PI, grande = a1 - a0 > Math.PI ? 1 : 0, col = PASTEL_COLOR[k] || PASTEL_OTROS;
+      const d = orden.length === 1
+        ? `M 0 ${-R} A ${R} ${R} 0 1 1 0 ${R} A ${R} ${R} 0 1 1 0 ${-R} Z M 0 ${-r0} A ${r0} ${r0} 0 1 0 0 ${r0} A ${r0} ${r0} 0 1 0 0 ${-r0} Z`
+        : `M ${pt(R, a0)} A ${R} ${R} 0 ${grande} 1 ${pt(R, a1)} L ${pt(r0, a1)} A ${r0} ${r0} 0 ${grande} 0 ${pt(r0, a0)} Z`;
+      a0 = a1;
+      return `<path d="${d}" fill="${col}" fill-rule="evenodd" data-k="${esc(k)}"></path>`;
+    }).join("");
+    const pct = v => `${(v / total * 100).toFixed(v / total < .1 ? 1 : 0)}%`;
+    svg.innerHTML = `<desc id="pastel-desc">${esc(orden.map(k => `${k}: ${pct(suma[k])}`).join(", "))}</desc>${cuñas}${centro}`;
+    $("#pastel-tabla").innerHTML = orden.map(k => `<tr data-k="${esc(k)}"><td><i style="background:${PASTEL_COLOR[k] || PASTEL_OTROS}"></i>${esc(k)}${k === "Otros" ? ` <small style="color:var(--tinta-suave)">(invitaciones, transporte y otros)</small>` : ""}</td><td class="der num">${mxn.format(suma[k])}</td><td class="der num pct">${pct(suma[k])}</td></tr>`).join("");
+    svg._datos = { suma, total, pct };
+  }
+  function focoPastel(k, e) {
+    const svg = $("#pastel-svg"), tip = $("#pastel-tip"), d = svg._datos;
+    svg.classList.toggle("foco", !!k);
+    svg.querySelectorAll("path").forEach(p => p.classList.toggle("activo", p.dataset.k === k));
+    document.querySelectorAll("#pastel-tabla tr").forEach(tr => tr.classList.toggle("activo", tr.dataset.k === k));
+    if (!k || !d || !e) { tip.hidden = true; return; }
+    const caja = svg.parentElement.getBoundingClientRect();
+    tip.innerHTML = `<b>${esc(k)}</b> · ${mxn.format(d.suma[k])} · ${d.pct(d.suma[k])}`;
+    tip.style.left = `${e.clientX - caja.left}px`; tip.style.top = `${e.clientY - caja.top}px`; tip.hidden = false;
+  }
+  $("#pastel-svg").addEventListener("pointermove", e => focoPastel(e.target.closest("path")?.dataset.k, e));
+  $("#pastel-svg").addEventListener("pointerleave", () => focoPastel(null));
+  $("#pastel-tabla").addEventListener("pointerover", e => focoPastel(e.target.closest("tr[data-k]")?.dataset.k));
+  $("#pastel-tabla").addEventListener("pointerleave", () => focoPastel(null));
+  document.querySelectorAll("[data-pastel]").forEach(b => b.addEventListener("click", () => {
+    pastelModo = b.dataset.pastel;
+    document.querySelectorAll("[data-pastel]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderPastel();
+  }));
   $("#pres-total").addEventListener("input", e => { S.presupuesto.total = n0(e.target.value); guardar(); totalesPresupuesto(); });
   $("#pres-filas").addEventListener("input", e => {
     const tr = e.target.closest("tr[data-id]"), f = e.target.dataset.f; if (!tr || !f) return;
