@@ -399,7 +399,7 @@
   <!-- ===================== INVITADOS ===================== -->
   <section class="panel" id="tab-invitados" role="tabpanel" hidden>
     <h2>Lista de invitados</h2>
-    <p class="bajada">Una fila por persona. La columna «Mesa» se llena desde la pestaña Mesas.</p>
+    <p class="bajada">Una fila por invitado; en «Acompañantes» indica cuántas personas más vienen con él o ella (+1, +2…) y se suman a los totales. La columna «Mesa» se llena desde la pestaña Mesas.</p>
     <div class="rejilla kpis">
       <label class="tarjeta kpi meta-kpi" for="inv-meta">
         <span class="etq">Meta de invitados</span>
@@ -412,6 +412,7 @@
       <label class="campo crece"><span>Nombre</span><input type="text" id="inv-nombre" required autocomplete="off" placeholder="Nombre y apellido"></label>
       <label class="campo"><span>Grupo</span><select id="inv-grupo"></select></label>
       <label class="campo"><span>Confirmación</span><select id="inv-rsvp"></select></label>
+      <label class="campo"><span>Acompañantes (+)</span><input type="number" id="inv-mas" min="0" max="20" step="1" inputmode="numeric" value="0" style="width:7em"></label>
       <button class="boton" type="submit">Agregar</button>
       <button class="boton sec" type="button" data-accion="con-abrir">Importar contactos</button>
       <details style="flex-basis:100%">
@@ -431,7 +432,7 @@
     </div>
     <div class="tabla-scroll">
       <table class="datos">
-        <thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Grupo</th><th>Confirmación</th><th>Dieta / alergias</th><th>Notas</th><th>Mesa</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Grupo</th><th>Confirmación</th><th class="der" title="Personas extra que vienen con este invitado (+1, +2…)">Acompañantes</th><th>Dieta / alergias</th><th>Notas</th><th>Mesa</th><th></th></tr></thead>
         <tbody id="inv-filas"></tbody>
       </table>
     </div>
@@ -606,6 +607,7 @@
   const uid = () => Math.random().toString(36).slice(2, 10);
   const mxn = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
   const n0 = v => Number(v) || 0;
+  const nAcomp = v => Math.min(20, Math.max(0, Math.floor(n0(v)))); // acompañantes (+1, +2…) de un invitado
   const hoy0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
   const aFecha = s => { if (!s) return null; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const fmtFecha = (s, larga) => { const d = aFecha(s); return d ? d.toLocaleDateString("es-MX", larga ? { weekday: "short", day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short", year: "2-digit" }) : "—"; };
@@ -640,7 +642,7 @@
       meta: n0(d.meta) || base.meta,
       presupuesto: { total: n0(d.presupuesto?.total), items: Array.isArray(d.presupuesto?.items) ? d.presupuesto.items : base.presupuesto.items },
       invitados: Array.isArray(d.invitados)
-        ? d.invitados.map(g => Object.assign({ telefono: "", correo: "" }, g, { foto: FOTO_VALIDA.test(g.foto || "") ? g.foto : "" }))
+        ? d.invitados.map(g => Object.assign({ telefono: "", correo: "" }, g, { acompanantes: nAcomp(g.acompanantes), foto: FOTO_VALIDA.test(g.foto || "") ? g.foto : "" }))
         : [],
       fechas: Array.isArray(d.fechas) ? d.fechas : base.fechas,
       boda: Object.assign({}, base.boda, d.boda || (() => {
@@ -665,7 +667,14 @@
     if (ok) temporizador = setTimeout(() => (el.textContent = ""), 1800);
     return ok;
   }
-  const invitado = id => S.invitados.find(g => g.id === id);
+  // Cada acompañante ocupa un lugar propio, con id «<invitado>+<n>»: hereda grupo y confirmación, y se puede sentar.
+  const acompanante = (g, i) => ({ id: `${g.id}+${i}`, nombre: `+${i} de ${g.nombre}`, grupo: g.grupo, rsvp: g.rsvp, dieta: "" });
+  const personas = () => S.invitados.flatMap(g => [g, ...Array.from({ length: nAcomp(g.acompanantes) }, (_, i) => acompanante(g, i + 1))]);
+  const totalPersonas = () => S.invitados.reduce((a, g) => a + 1 + nAcomp(g.acompanantes), 0);
+  function invitado(id) {
+    const [base, i] = String(id ?? "").split("+"), g = S.invitados.find(x => x.id === base);
+    return !g || !i ? g : +i <= nAcomp(g.acompanantes) ? acompanante(g, +i) : undefined;
+  }
 
   /* ---------------- Pestañas ---------------- */
   const RENDER = { resumen: renderResumen, presupuesto: renderPresupuesto, invitados: renderInvitados, fechas: renderFechas, mesas: renderMesas };
@@ -729,7 +738,7 @@
   const confirmadosDe = it => n0(it.porPersona) * personasCobradas(it, conteoRsvp().confirmado);
   function conteoRsvp() {
     const c = { confirmado: 0, pendiente: 0, declinado: 0 };
-    S.invitados.forEach(g => (c[g.rsvp] = (c[g.rsvp] || 0) + 1));
+    S.invitados.forEach(g => (c[g.rsvp] = (c[g.rsvp] || 0) + 1 + nAcomp(g.acompanantes)));
     return c;
   }
   function kpi(etq, valor, nota = "", clase = "") {
@@ -908,7 +917,7 @@
     return { mesa: m, asiento: a, etiqueta: `${nombreMesa(m)} · silla ${a + 1}` };
   }
   function kpisInvitados() {
-    const c = conteoRsvp(), tot = S.invitados.length;
+    const c = conteoRsvp(), tot = totalPersonas();
     $("#inv-kpis").innerHTML =
       kpi("Invitados", `${tot}`, tot > S.meta ? `${tot - S.meta} por encima de la meta` : `${S.meta - tot} lugares libres`, tot > S.meta ? "mal" : "") +
       kpi("Confirmados", `${c.confirmado}`, "", "bien") + kpi("Pendientes", `${c.pendiente}`) + kpi("No asisten", `${c.declinado}`);
@@ -929,22 +938,23 @@
           <input type="text" data-f="nombre" value="${esc(g.nombre)}" aria-label="Nombre" style="min-width:170px"></div></td>
         <td><input type="tel" data-f="telefono" value="${esc(g.telefono)}" aria-label="Teléfono" placeholder="—" style="min-width:130px"></td>
         <td><input type="email" data-f="correo" value="${esc(g.correo)}" aria-label="Correo electrónico" placeholder="—" style="min-width:180px"></td>
-        <td><select data-f="grupo" aria-label="Grupo">${opciones(GRUPOS, g.grupo)}</select></td>
+        <td><select data-f="grupo" aria-label="Grupo" style="min-width:110px">${opciones(GRUPOS, g.grupo)}</select></td>
         <td><select data-f="rsvp" aria-label="Confirmación" style="color:${RSVP_COLOR[g.rsvp]};font-weight:600">${opciones(Object.keys(RSVP), g.rsvp, RSVP)}</select></td>
+        <td class="der"><input type="number" data-f="acompanantes" class="num" value="${nAcomp(g.acompanantes) || ""}" min="0" max="20" step="1" inputmode="numeric" placeholder="0" aria-label="Acompañantes de ${esc(g.nombre)}" style="width:5em"></td>
         <td><input type="text" data-f="dieta" value="${esc(g.dieta)}" aria-label="Dieta" placeholder="—" style="min-width:120px"></td>
         <td><input type="text" data-f="notas" value="${esc(g.notas)}" aria-label="Notas" style="min-width:140px"></td>
         <td style="white-space:nowrap;color:var(--tinta-suave)">${m ? esc(m.etiqueta) : "—"}</td>
         <td><button class="quitar" type="button" data-accion="inv-borrar" aria-label="Eliminar invitado">×</button></td></tr>`;
-    }).join("") : `<tr><td colspan="10" class="vacio">${tot ? "Nadie coincide con el filtro." : "Aún no hay invitados. Agrega el primero arriba."}</td></tr>`;
+    }).join("") : `<tr><td colspan="11" class="vacio">${tot ? "Nadie coincide con el filtro." : "Aún no hay invitados. Agrega el primero arriba."}</td></tr>`;
   }
-  function agregarInvitado(nombre, grupo, rsvp) {
+  function agregarInvitado(nombre, grupo, rsvp, acompanantes = 0) {
     nombre = nombre.trim(); if (!nombre) return;
-    S.invitados.push({ id: uid(), nombre, telefono: "", correo: "", foto: "", grupo, rsvp, dieta: "", notas: "" });
+    S.invitados.push({ id: uid(), nombre, telefono: "", correo: "", foto: "", grupo, rsvp, acompanantes: nAcomp(acompanantes), dieta: "", notas: "" });
   }
   $("#inv-form").addEventListener("submit", e => {
     e.preventDefault();
-    agregarInvitado($("#inv-nombre").value, $("#inv-grupo").value, $("#inv-rsvp").value);
-    $("#inv-nombre").value = ""; $("#inv-nombre").focus();
+    agregarInvitado($("#inv-nombre").value, $("#inv-grupo").value, $("#inv-rsvp").value, $("#inv-mas").value);
+    $("#inv-nombre").value = ""; $("#inv-mas").value = "0"; $("#inv-nombre").focus();
     guardar(); renderInvitados();
   });
   ["#inv-buscar", "#inv-f-grupo", "#inv-f-rsvp"].forEach(s => $(s).addEventListener("input", renderInvitados));
@@ -953,12 +963,13 @@
   $("#inv-filas").addEventListener("input", e => {
     const tr = e.target.closest("tr[data-id]"), f = e.target.dataset.f; if (!tr || !f) return;
     const g = invitado(tr.dataset.id); if (!g) return;
-    g[f] = e.target.value; guardar();
+    g[f] = f === "acompanantes" ? nAcomp(e.target.value) : e.target.value; guardar();
     if (f === "rsvp") { e.target.style.color = RSVP_COLOR[g.rsvp]; }
-    if (f === "rsvp" || f === "grupo") {
+    if (f === "rsvp" || f === "grupo" || f === "acompanantes") {
       kpisInvitados();
     }
   });
+  $("#inv-filas").addEventListener("change", e => { if (e.target.dataset.f === "acompanantes") e.target.value = nAcomp(e.target.value) || ""; });
 
   function descargar(nombre, contenido, tipo) {
     const url = URL.createObjectURL(new Blob([contenido], { type: tipo }));
@@ -970,8 +981,8 @@
     // Los nombres pueden venir de un archivo externo: evita que Excel los ejecute como fórmula
     const seguro = v => { const s = String(v ?? ""); return /^[=@\t\r]|^[+-](?!\d)/.test(s) ? "'" + s : s; };
     const c = v => `"${seguro(v).replace(/"/g, '""')}"`;
-    const filas = [["Nombre", "Teléfono", "Correo", "Grupo", "Confirmación", "Dieta", "Notas", "Mesa", "Silla"]].concat(
-      S.invitados.map(g => { const m = mesaDe(g.id); return [g.nombre, g.telefono, g.correo, g.grupo, RSVP[g.rsvp], g.dieta, g.notas, m ? nombreMesa(m.mesa) : "", m ? m.asiento + 1 : ""]; }));
+    const filas = [["Nombre", "Teléfono", "Correo", "Grupo", "Confirmación", "Acompañantes", "Dieta", "Notas", "Mesa", "Silla"]].concat(
+      S.invitados.map(g => { const m = mesaDe(g.id); return [g.nombre, g.telefono, g.correo, g.grupo, RSVP[g.rsvp], nAcomp(g.acompanantes), g.dieta, g.notas, m ? nombreMesa(m.mesa) : "", m ? m.asiento + 1 : ""]; }));
     descargar(`invitados-${(S.boda.nombres.trim() || "boda").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "boda"}.csv`, "﻿" + filas.map(f => f.map(c).join(",")).join("\r\n"), "text/csv;charset=utf-8");
   }
 
@@ -1183,7 +1194,7 @@
         if (foto && !destino.foto) { destino.foto = foto; fotosNuevas.push(destino); }
         if (a !== [destino.telefono, destino.correo, destino.foto].join("|")) completados++;
       } else {
-        const g = { id: uid(), nombre: c.nombre, telefono: c.telefono, correo: c.correo, foto, grupo, rsvp, dieta: "", notas: "" };
+        const g = { id: uid(), nombre: c.nombre, telefono: c.telefono, correo: c.correo, foto, grupo, rsvp, acompanantes: 0, dieta: "", notas: "" };
         S.invitados.push(g); nuevos++; if (foto) fotosNuevas.push(g);
       }
     }
@@ -1338,7 +1349,7 @@
     const previa = nubeInfo.lista;
     if (previa && previa.total > S.invitados.length && !confirm(`La nube tiene ${previa.total} invitados y aquí hay ${S.invitados.length}. Subir reemplazará la lista de la nube. ¿Continuar?`)) return;
     conOcupada(async () => {
-      const datos = S.invitados.map(({ id, nombre, telefono, correo, foto, grupo, rsvp, dieta, notas }) => ({ id, nombre, telefono, correo, foto, grupo, rsvp, dieta, notas }));
+      const datos = S.invitados.map(({ id, nombre, telefono, correo, foto, grupo, rsvp, acompanantes, dieta, notas }) => ({ id, nombre, telefono, correo, foto, grupo, rsvp, acompanantes, dieta, notas }));
       const cuerpo = JSON.stringify({ user_id: nubeSes.id, datos, total: datos.length });
       if (cuerpo.length > NUBE_MAX) { nubeMsg = "!La lista es demasiado grande para la nube. Quita algunas fotos."; return; }
       await pedirNube("/rest/v1/nube_listas?on_conflict=user_id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: cuerpo });
@@ -1670,7 +1681,7 @@
 
     // Sin asiento
     const q = $("#mes-buscar").value.trim().toLowerCase();
-    const sin = S.invitados.filter(g => g.rsvp !== "declinado" && !asientoDe(g.id));
+    const sin = personas().filter(g => g.rsvp !== "declinado" && !asientoDe(g.id));
     const visibles = sin.filter(g => !q || g.nombre.toLowerCase().includes(q));
     $("#mes-sin-titulo").textContent = `Sin asiento (${sin.length})`;
     $("#mes-sin").innerHTML = visibles.length ? visibles.map(g => `<button type="button" class="chip" draggable="true" data-id="${esc(g.id)}" aria-pressed="${g.id === sel}">
@@ -1941,7 +1952,7 @@
   function autoAcomodar() {
     const geo = geometria(S.mesas); limpiarAsientos(geo);
     const libres = geo.asientos.filter(a => !S.mesas.asientos[a.clave]);
-    const pendientes = S.invitados.filter(g => g.rsvp !== "declinado" && !asientoDe(g.id))
+    const pendientes = personas().filter(g => g.rsvp !== "declinado" && !asientoDe(g.id))
       .sort((a, b) => GRUPOS.indexOf(a.grupo) - GRUPOS.indexOf(b.grupo) || (a.rsvp === "confirmado" ? -1 : 0) - (b.rsvp === "confirmado" ? -1 : 0));
     pendientes.slice(0, libres.length).forEach((g, i) => (S.mesas.asientos[libres[i].clave] = g.id));
     guardar(); renderMesas();
