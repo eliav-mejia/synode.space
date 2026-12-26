@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Crea tu invitación de boda digital · Plantillas Synode</title>
-  <meta name="description" content="Elige una de cinco plantillas de invitación de boda digital, responde una encuesta breve y mira tu invitación en vivo. Incluidas en Synode Premium por $380 MXN.">
+  <meta name="description" content="Elige una de seis plantillas de invitación de boda digital, responde una encuesta breve y mira tu invitación en vivo. Incluidas en Synode Premium por $380 MXN.">
   <link rel="canonical" href="https://synode.space/plantillas/">
   <meta name="theme-color" content="#F7F2E8">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
     .editor { padding: 34px 0 70px; }
     .pasos { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 22px; padding: 0; list-style: none; color: var(--suave); }
     .pasos li[aria-current="step"] { color: var(--acento); font-weight: 700; }
-    .estilos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; }
+    .estilos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 14px; }
     .estilo { display: grid; gap: 8px; padding: 8px 8px 12px; text-align: left; border: 1px solid var(--linea); border-radius: 12px; background: var(--claro); color: inherit; font: inherit; cursor: pointer; }
     .estilo:hover { border-color: var(--acento); }
     .estilo[aria-pressed="true"] { border-color: var(--acento); box-shadow: 0 0 0 2px #EBCDBE; }
@@ -62,7 +62,7 @@
 
   <section id="paso-1" aria-label="Elige un estilo">
     <div class="estilos" id="estilos"></div>
-    <div class="acciones"><button class="btn" type="button" data-ir="2">Continuar con este estilo</button></div>
+    <div class="acciones"><button class="btn" type="button" data-ir="2">Continuar con este estilo</button><a class="btn sec" data-demo target="_blank" rel="noopener">Ver demo</a></div>
   </section>
 
   <div class="trabajo" id="trabajo" hidden>
@@ -135,7 +135,8 @@
         <div class="acciones"><button class="btn sec" type="button" data-ir="2">Editar respuestas</button></div>
       </section>
     </div>
-    <aside class="vista" aria-label="Vista previa"><iframe id="vista" title="Vista previa de tu invitación"></iframe></aside>
+    <aside class="vista" aria-label="Vista previa"><iframe id="vista" title="Vista previa de tu invitación"></iframe>
+      <p class="nota">Cambia de estilo con el menú «Demo · Estilos» o <a data-demo target="_blank" rel="noopener">abre la demo en otra pestaña</a>.</p></aside>
   </div>
 </div></main>
 <footer class="pie-legal"><div class="ancho"><span>© 2026 Synode · México</span><nav aria-label="Legal"><a href="../aviso-de-privacidad/">Aviso de privacidad</a> <a data-lm-cookies href="../politica-de-cookies.html">Política de cookies</a><a href="../terminos/">Términos</a><a href="../reembolsos/">Reembolsos</a></nav></div></footer>
@@ -149,7 +150,8 @@
     { id: "mosaico", nombre: "Mosaico", nota: "Damasco a color que se abre en teselas" },
     { id: "tinta", nombre: "Tinta índigo", nota: "Papel texturizado e ilustraciones a pluma" },
     { id: "prensado-indigo", nombre: "Prensado e índigo", nota: "Abre en algodón, contenido a pluma" },
-    { id: "vintage", nombre: "Vintage", nota: "Sepia, papel envejecido y lacre rojo" }
+    { id: "vintage", nombre: "Vintage", nota: "Sepia, papel envejecido y lacre rojo" },
+    { id: "puertas", nombre: "Puertas de papel", nota: "Dos hojas con ventana que se abren a los lados" }
   ];
   var CLAVE = "synode-plantilla-borrador", $ = function (s) { return document.querySelector(s); };
   var form = $("#encuesta"), estado = { estilo: "sello", datos: {} }, temporizador = null, turno = 0;
@@ -157,7 +159,22 @@
   var pedido = new URLSearchParams(location.search).get("estilo");
   if (ESTILOS.some(function (e) { return e.id === pedido; })) estado.estilo = pedido;
 
-  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} }
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} pintarDemo(); }
+  // La demo se ve desde la entrada y con el menú para cambiar de estilo; los enlaces para invitados no lo llevan
+  function pintarDemo() {
+    var u = new URL("vista/", location.href);
+    u.search = "?variante=" + encodeURIComponent(estado.estilo) + "&demo=1";
+    u.hash = "d=" + codificar();
+    document.querySelectorAll("[data-demo]").forEach(function (a) { a.href = u.href; });
+  }
+  // El estilo elegido en el menú de la vista previa pasa a ser el de la invitación
+  function tomarEstilo() {
+    var v;
+    try { v = $("#vista").contentWindow.VARIANTE; } catch (e) {}
+    if (!v || v === estado.estilo || !ESTILOS.some(function (e) { return e.id === v; })) return;
+    estado.estilo = v; guardar(); pintarEstilos();
+    if (!$("#con-premium").hidden) $("#abrir").href = enlace();
+  }
   function codificar() {
     var d = {};
     Object.keys(estado.datos).forEach(function (k) { if (estado.datos[k]) d[k] = estado.datos[k]; });
@@ -181,7 +198,7 @@
     var f = $("#vista"), y = 0;
     try { y = f.contentWindow.scrollY || 0; } catch (e) {}
     turno++;
-    f.onload = function () { try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
+    f.onload = function () { f.onload = tomarEstilo; try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
     var u = new URL("vista/", location.href);
     u.search = "?variante=" + encodeURIComponent(estado.estilo) + "&vista=1&t=" + turno;
     u.hash = "d=" + codificar();
@@ -232,7 +249,7 @@
   }
   Object.keys(estado.datos).forEach(function (k) { if (form.elements[k]) form.elements[k].value = estado.datos[k]; });
   estado.datos.hora = form.elements.hora.value; estado.datos.tipo = form.elements.tipo.value;
-  pintarEstilos();
+  pintarEstilos(); pintarDemo();
   $("#estilos").addEventListener("click", function (e) { var b = e.target.closest("[data-estilo]"); if (b) { estado.estilo = b.dataset.estilo; guardar(); pintarEstilos(); } });
   form.addEventListener("input", function (e) {
     if (!e.target.name) return;

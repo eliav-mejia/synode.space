@@ -1,0 +1,71 @@
+/* Portada «del día a la noche»: el sol cruza el cielo con el scroll y, según data-giro, sale la luna (js/dia.js).
+   La usan las invitaciones 0002 y 0003 de bodas/2027. */
+/* Las puertas son las de la plantilla (css/site.css y js/sello.js); aquí la ventana deja ver la escena real */
+html.js main { opacity: 1; transition: none; }
+[data-variante="puertas"] .intro { background: none; }
+.puertas .puertas__fondo { display: none; }
+
+/* Un día completo: el alto de .dia es el recorrido; --p (0 a 1) lo escribe el script de abajo */
+.dia { position: relative; height: 560vh; }
+.escenario {
+  --w: min(78vw, 44vh); --w: min(78vw, 44svh);      /* ancho del centro de mesa; su dibujo mide 900 × 1190 */
+  --astro: min(17vw, 13vh);
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #A9CBD8; user-select: none;
+}
+.escenario > * { position: absolute; }
+.cielo, .estrellas { inset: 0; width: 100%; height: 100%; }
+.cielo--dia { background: linear-gradient(#8FBFD6, #C9E0E2 38%, #F4F0E0 62%); }
+.cielo--alba { background: linear-gradient(#B9CDD8, #F2D9C0 32%, #F8C79A 52%); }
+.cielo--ocaso { background: linear-gradient(#33305F, #75487F 20%, #CF6675 38%, #F6A05B 52%); opacity: 0; }
+.cielo--noche { background: linear-gradient(#060A1D, #101B3E 32%, #2A3B69 58%); opacity: 0; }
+.estrellas { opacity: 0; }
+
+.astro { left: 0; top: 0; width: var(--astro); height: var(--astro); margin: calc(var(--astro) / -2); border-radius: 50%; will-change: transform; }
+.sol { background: radial-gradient(circle, #FFFDF0 0 30%, #FFE79A 62%, #FFCB58); box-shadow: 0 0 30px 8px rgba(255, 225, 140, .75), 0 0 110px 45px rgba(255, 205, 110, .42); }
+.sol::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #FFE1A0, #FF9A4A 60%, #F2683A); opacity: var(--rojo, 0); }
+.luna {
+  background:
+    radial-gradient(circle at 32% 34%, rgba(150, 160, 180, .5) 0 9%, transparent 12%),
+    radial-gradient(circle at 60% 26%, rgba(150, 160, 180, .35) 0 6%, transparent 9%),
+    radial-gradient(circle at 63% 60%, rgba(150, 160, 180, .42) 0 13%, transparent 17%),
+    radial-gradient(circle at 36% 70%, rgba(150, 160, 180, .32) 0 8%, transparent 11%),
+    radial-gradient(circle at 40% 38%, #FFFFFF, #E9EDF4 55%, #BFC8D8);
+  box-shadow: 0 0 26px 6px rgba(225, 233, 250, .5), 0 0 100px 40px rgba(170, 190, 235, .25);
+}
+
+.montes { --mw: max(112vw, 112vh); left: 50%; top: calc(46vh - var(--mw) * .15); width: var(--mw); max-width: none; height: auto; translate: -47% 0; pointer-events: none; }
+.montes--noche { filter: brightness(.3) saturate(.85) hue-rotate(12deg); opacity: 0; }
+
+.mesa { left: 0; right: 0; bottom: 0; top: calc(50% + var(--w) * .872); background: linear-gradient(rgba(120, 100, 75, .3), transparent 5px, transparent 30%, rgba(120, 100, 75, .22)), var(--grano), var(--fibras), #F3ECDF; box-shadow: 0 -1px 0 #FFFDF8, 0 -8px 26px rgba(45, 60, 60, .22); }
+.mesa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#18213F, #0A1026); opacity: calc(var(--noche, 0) * .8 + var(--ocaso, 0) * .22); mix-blend-mode: multiply; }
+.centro { left: 50%; top: calc(50% - var(--w) / 3); width: var(--w); height: auto; translate: -50% 0; overflow: visible; pointer-events: none; filter: brightness(calc(1 - var(--noche, 0) * .24)) saturate(calc(1 - var(--noche, 0) * .15)); }
+
+/* Textos: aparecen con el sol; al anochecer fecha y ciudad ceden su lugar a la hora y la dirección */
+.textos { inset: 0; pointer-events: none; text-align: center; color: color-mix(in srgb, #FBF3E2 calc(var(--claro, 0) * 100%), #22302C); text-shadow: 0 0 14px rgba(255, 250, 235, calc(.75 - var(--claro, 0) * .75)), 0 1px 10px rgba(8, 12, 35, calc(var(--claro, 0) * .75)); }
+.bloque { position: absolute; left: 0; right: 0; display: grid; justify-items: center; }
+.bloque--nombres { top: 17.5%; }
+.bloque--datos { top: calc(17.5% + 114px); gap: 0; padding: 0 20px; }
+.textos p, .textos h1 { margin: 0; }
+.aparece { opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 14px)); }
+.tipo { font-family: var(--f-display); font-size: .86rem; font-weight: 500; letter-spacing: .4em; text-indent: .4em; text-transform: uppercase; }
+.nombres { display: block; white-space: nowrap; font-family: var(--f-display); font-weight: 400; font-size: 5.2rem; line-height: 1.12; }
+.nombres i { font-family: var(--f-script); font-style: normal; font-size: .8em; margin: 0 .1em; color: color-mix(in srgb, #F3B27C calc(var(--claro, 0) * 100%), #A8502E); }
+.cambia { display: grid; justify-items: center; }
+.cambia > * { grid-area: 1 / 1; }
+.cuando { font-family: var(--f-display); font-size: 1.22rem; letter-spacing: .05em; line-height: 1.4; }
+.donde { font-size: 1.2rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.donde a { pointer-events: auto; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
+@media (min-aspect-ratio: 1/1) {
+  .bloque { width: calc(50% - var(--w) * .46); padding: 0 3vw; }
+  .bloque--nombres { right: auto; top: 25%; }
+  .bloque--datos { left: auto; top: 27%; gap: 1.4vh; padding: 0 3vw; }
+  .tipo { font-size: clamp(.72rem, 1.25vw, 1.15rem); }
+  .nombres { font-size: clamp(3.4rem, min(9.5vw, 19vh), 9.5rem); line-height: 1.1; }
+  .cuando { font-size: clamp(1.15rem, 2.3vw, 2.2rem); }
+  .donde { font-size: clamp(1.05rem, 1.75vw, 1.65rem); }
+}
+
+/* Asa invisible sobre el sol o la luna: se arrastra, o se mueve con las flechas del teclado */
+.asa { left: 0; top: 0; z-index: 5; width: max(64px, var(--astro)); height: max(64px, var(--astro)); margin: calc(max(64px, var(--astro)) / -2); border-radius: 50%; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.asa:active { cursor: grabbing; }
+.pista { left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-style: italic; color: #4B554B; opacity: var(--o, 1); pointer-events: none; }

@@ -7,13 +7,15 @@ import * as T from "./tetelpan.mjs";
 import * as A from "./arco.mjs";
 import * as R from "./relieve.mjs";
 import * as I from "./tinta.mjs";
+import * as C from "./ceremonia.mjs";
+import * as F from "./recepcion.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PW || "playwright-core");
 
 // Escala de salida: el fondo brumoso no necesita resolución completa
-const ESCALA = { "t-montes": .6, "i-montes": .6 };
-const CALIDAD = { "relieve-flores": .86 };
+const ESCALA = { "t-montes": .6, "i-montes": .6, "c-patio": .9, "c-luces": .4, "r-casa": .8, "r-mesa": .8 };
+const CALIDAD = { "relieve-flores": .86, "c-patio": .72, "r-casa": .68, "r-mesa": .74 };
 
 const CAPAS = {
   "t-montes": T.montes,
@@ -22,6 +24,11 @@ const CAPAS = {
   "a-puerta-izq": () => A.puerta("izq"),
   "a-puerta-der": () => A.puerta("der"),
   "a-plantas": A.plantas,
+  // Invitación 0003: patio de la ceremonia (portada) y sus luces aparte, y mesa de la recepción
+  "c-patio": C.patio,
+  "c-luces": C.patioLuces,
+  "r-casa": F.casa,
+  "r-mesa": F.mesa,
   // Variante tinta: las mismas escenas a pluma en índigo
   "i-montes": I.montes,
   "i-tallos": I.tallos,

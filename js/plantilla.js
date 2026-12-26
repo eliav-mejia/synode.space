@@ -43,7 +43,10 @@
     lugarMapa: lugarMapa,
     url: location.origin + location.pathname
   };
-  window.PLANTILLA_ABIERTA = new URLSearchParams(location.search).has("vista");
+  var consulta = new URLSearchParams(location.search);
+  window.PLANTILLA_ABIERTA = consulta.has("vista");
+  // Demostración: vista previa del editor, «Ver demo» o la plantilla sin datos. Los enlaces para invitados no llevan menú de estilos.
+  var demo = consulta.has("demo") || consulta.has("vista") || !crudo;
 
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function txt(s, v) { $$(s).forEach(function (e) { e.textContent = v; }); }
@@ -118,9 +121,11 @@
       var nombre = document.querySelector('#rsvp [name="nombre"]');
       if (nombre) nombre.value = para;
     }
-    var estilo = document.createElement("style");
-    estilo.textContent = ".variantes{display:none!important}";
-    document.head.appendChild(estilo);
+    if (!demo) {
+      var estilo = document.createElement("style");
+      estilo.textContent = ".variantes{display:none!important}";
+      document.head.appendChild(estilo);
+    }
   }
 
   window.PLANTILLA = { aplicar: aplicar };

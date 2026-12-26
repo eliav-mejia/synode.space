@@ -5,7 +5,8 @@
    - tinta    papel texturizado, sello de tinta índigo y escenas dibujadas a pluma (arte/tinta.mjs)
    - prensado-indigo  abre como «sello» (algodón prensado con A & E) y el contenido es el de «tinta»
    - vintage  papel envejecido en sepia con manchas de tiempo, sello de lacre rojo, acuarelas y fotos viradas a sepia
-              con esquineros de álbum (solo CSS: usa las mismas capas que la variante sello) */
+              con esquineros de álbum (solo CSS: usa las mismas capas que la variante sello)
+   - puertas  tarjeta de dos hojas de papel con una ventana redonda al centro; se abren del centro a los lados (js/sello.js) */
 (function () {
   "use strict";
 
@@ -14,7 +15,8 @@
     { id: "mosaico", nombre: "Mosaico", nota: "Se abre rompiendo el mosaico" },
     { id: "tinta", nombre: "Tinta índigo", nota: "Papel texturizado e ilustraciones a pluma" },
     { id: "prensado-indigo", nombre: "Prensado e índigo", nota: "Abre en papel prensado; contenido a pluma índigo" },
-    { id: "vintage", nombre: "Vintage", nota: "Sepia, papel envejecido y sello de lacre" }
+    { id: "vintage", nombre: "Vintage", nota: "Sepia, papel envejecido y sello de lacre" },
+    { id: "puertas", nombre: "Puertas de papel", nota: "Dos hojas con ventana que se abren a los lados" }
   ];
 
   var html = document.documentElement;
@@ -35,7 +37,7 @@
     boton.className = "variantes__boton";
     boton.setAttribute("aria-expanded", "false");
     boton.setAttribute("aria-controls", "variantes-lista");
-    boton.innerHTML = '<span class="variantes__icono" aria-hidden="true"><i></i><i></i><i></i></span>Variantes';
+    boton.innerHTML = '<span class="variantes__icono" aria-hidden="true"><i></i><i></i><i></i></span>' + (window.PLANTILLA ? "Demo · Estilos" : "Variantes");
 
     var lista = document.createElement("ul");
     lista.className = "variantes__lista";
@@ -46,6 +48,8 @@
       var a = document.createElement("a");
       var url = new URL(location.href);
       url.searchParams.set("variante", v.id);
+      // En las plantillas el menú es una demostración: el estilo elegido se ve desde su entrada
+      if (window.PLANTILLA) { url.searchParams.delete("vista"); url.searchParams.set("demo", "1"); }
       url.hash = "";
       a.href = url.pathname + url.search;
       if (v.id === actual) a.setAttribute("aria-current", "page");

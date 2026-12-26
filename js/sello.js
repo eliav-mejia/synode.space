@@ -2,6 +2,8 @@
    - Variantes sello, tinta y vintage: se toca el sello (cera, tinta índigo o lacre); la perforadora baja y la invitación aparece.
    - Variante mosaico: se toca el damasco; el azulejo se parte de golpe en pocas teselas grandes que salen volando,
      y cuando ya no queda ninguna la placa se retira con su propia animación.
+   - Variante puertas: dos hojas de papel con una ventana redonda; giran sobre las orillas, del centro a los lados.
+     Con <html data-lacre="nombre"> un sello de cera (img/escenas/nombre.webp) tapa la ventana y se va pegado a la hoja derecha.
    Atajo para pruebas: synode.space/bodas/2027/0001-alejandra-y-eliav/#abierta abre sin esperar. */
 (function () {
   "use strict";
@@ -13,6 +15,7 @@
   var mosaico = html.dataset.variante === "mosaico";
   // En la variante tinta, el sello de entrada y el del pie son de tinta índigo
   if (window.CONTENIDO_TINTA) document.querySelectorAll('use[href="#sello-cera"]').forEach(function (u) { u.setAttribute("href", "#sello-tinta"); });
+  var puertas = html.dataset.variante === "puertas";
   var disparador = mosaico ? romperBtn : sello;
 
   function quedaAbierta() {
@@ -29,7 +32,7 @@
   window.scrollTo(0, 0);
 
   // Mientras está sellado no hay scroll ni en táctil ni con teclado.
-  function bloquear(e) { if (html.classList.contains("sellado")) e.preventDefault(); }
+  function bloquear(e) { if (html.classList.contains("sellado") && !(e.target.closest && e.target.closest(".variantes__lista"))) e.preventDefault(); }
   window.addEventListener("touchmove", bloquear, { passive: false });
   window.addEventListener("wheel", bloquear, { passive: false });
   window.addEventListener("keydown", function (e) {
@@ -45,12 +48,38 @@
     damasco.src = RAIZ_IMG + "escenas/fondo-damasco-color.webp";
   }
 
+  // Puertas: el paisaje va detrás y cada hoja lleva una inicial; la ventana es un hueco real en el papel
+  var paisaje = [];
+  if (puertas && sello) {
+    var tarjeta = document.createElement("div");
+    tarjeta.className = "puertas";
+    tarjeta.setAttribute("aria-hidden", "true");
+    tarjeta.innerHTML = '<div class="puertas__fondo"><img class="puertas__montes" alt=""><img class="puertas__ramo" alt=""></div>' +
+      '<div class="puertas__hoja puertas__hoja--izq"><div class="puertas__papel"><b></b></div></div>' +
+      '<div class="puertas__hoja puertas__hoja--der"><div class="puertas__papel"><b></b></div></div>';
+    paisaje = Array.prototype.slice.call(tarjeta.querySelectorAll("img"));
+    paisaje[0].src = RAIZ_IMG + "escenas/t-montes.webp";
+    paisaje[1].src = RAIZ_IMG + "escenas/t-ramo.webp";
+    var mono = sello.querySelector(".sello__mono"), letras = tarjeta.querySelectorAll("b");
+    if (mono) { letras[0].textContent = mono.firstChild.textContent; letras[1].textContent = mono.lastChild.textContent; }
+    if (html.dataset.lacre) {
+      // Va en la hoja derecha, que se pinta al final, para que también cubra la mitad izquierda de la ventana
+      var lacre = new Image();
+      lacre.className = "puertas__lacre";
+      lacre.alt = "";
+      lacre.src = RAIZ_IMG + "escenas/" + html.dataset.lacre + ".webp";
+      tarjeta.lastChild.appendChild(lacre);
+      paisaje.push(lacre);
+    }
+    intro.insertBefore(tarjeta, intro.firstChild);
+  }
+
   // Listo = página cargada + fuentes, con un mínimo para que la entrada se vea llegar y un tope para redes lentas.
   var cargado = new Promise(function (ok) {
     if (document.readyState === "complete") ok(); else window.addEventListener("load", ok, { once: true });
   });
   var fuentes = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  var imagen = damasco && damasco.decode ? damasco.decode().catch(function () {}) : Promise.resolve();
+  var imagen = Promise.all((damasco ? [damasco] : paisaje).map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; }));
   var minimo = new Promise(function (ok) { setTimeout(ok, reducido ? 200 : 900); });
   var tope = new Promise(function (ok) { setTimeout(ok, 8000); });
 
@@ -72,6 +101,14 @@
     if (abierto) return;
     abierto = true;
     vibrar(rapido);
+    if (puertas && !rapido) {
+      // Las hojas giran, la invitación aparece detrás del paisaje y al final este se desvanece
+      intro.classList.add("abriendo");
+      despues(1500, function () { quedaAbierta(); window.scrollTo(0, 0); });
+      despues(2100, function () { intro.classList.add("se-va"); });
+      despues(3500, function () { intro.remove(); enfocarNombres(); });
+      return;
+    }
     var t = rapido ? .15 : 1;
     intro.classList.add("abriendo");
     despues(520 * t, function () { intro.classList.add("se-va"); });
@@ -200,6 +237,7 @@
       romper(teclado ? r.left + r.width / 2 : e.clientX, teclado ? r.top + r.height / 2 : e.clientY, false);
     });
   } else {
-    sello.addEventListener("click", function () { abrir(false); });
+    // En las puertas se puede tocar cualquier parte del papel
+    (puertas ? intro : sello).addEventListener("click", function () { if (!sello.disabled) abrir(false); });
   }
 })();
