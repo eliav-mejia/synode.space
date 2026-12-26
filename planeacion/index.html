@@ -218,6 +218,24 @@
     .mesas-lista ol li::marker { color: var(--tinta-suave); font-size: .85rem; }
     .mesas-lista ol li.libre { color: #B0A590; font-style: italic; }
     .mesas-lista .cuenta { font-size: .9rem; color: var(--tinta-suave); }
+    /* ---------- Lista de invitados: encabezado, número, foto y nombre congelados ---------- */
+    /* La tabla se desliza dentro de su propio recuadro; «separate» conserva las líneas en las celdas fijas */
+    .inv-tabla { --col-n: 46px; --col-nombre: 250px; overflow: auto; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); scroll-padding: 48px 12px 12px calc(var(--col-n) + var(--col-nombre) + 8px); }
+    .inv-tabla table.datos { border-collapse: separate; border-spacing: 0; }
+    .inv-tabla thead th { position: sticky; top: 0; z-index: 2; }
+    .inv-tabla :is(th, td):where(:not(.vacio)):first-child { position: sticky; left: 0; z-index: 1; width: var(--col-n); min-width: var(--col-n); max-width: var(--col-n); }
+    .inv-tabla :is(th, td):nth-child(2) { position: sticky; left: var(--col-n); z-index: 1; width: var(--col-nombre); min-width: var(--col-nombre); max-width: var(--col-nombre); border-right: 1px solid var(--linea); box-shadow: 6px 0 8px -7px rgba(70, 50, 30, .45); }
+    .inv-tabla td:not(.vacio):is(:first-child, :nth-child(2)) { background: var(--papel-claro); }
+    .inv-tabla thead th:is(:first-child, :nth-child(2)) { z-index: 3; }
+    .inv-tabla .inv-persona input { flex: 1; min-width: 0; text-overflow: ellipsis; }
+    @media (max-width: 640px) {
+      .inv-tabla { --col-n: 32px; --col-nombre: clamp(150px, 47vw, 210px); max-height: 75vh; max-height: 75dvh; }
+      .inv-tabla :is(th, td):first-child { padding-left: 6px; padding-right: 2px; }
+      .inv-tabla :is(th, td):nth-child(2) { padding-left: 4px; padding-right: 4px; }
+      .inv-tabla .inv-persona { gap: 4px; }
+      .inv-tabla .avatar { width: 32px; height: 32px; }
+      .inv-tabla .inv-persona input { padding-left: 4px; padding-right: 2px; }
+    }
     /* ---------- Contactos ---------- */
     .inv-persona { display: flex; align-items: center; gap: 8px; }
     .avatar-caja { position: relative; flex: none; }
@@ -298,6 +316,8 @@
       nav.pestanas, .acciones-globales, .no-imprimir, .formulario, .quitar, .lateral { display: none !important; }
       body { background: #fff; font-size: 11pt; }
       .tarjeta, .tabla-scroll { border-color: #ccc; background: #fff; }
+      .inv-tabla { max-height: none; overflow: visible; }
+      .inv-tabla :is(th, td) { position: static !important; box-shadow: none !important; }
       .mesas-layout { grid-template-columns: 1fr; }
       .plano svg { max-height: none; }
       table.datos td input, table.datos td select { border: 0; appearance: none; }
@@ -430,7 +450,7 @@
       <button class="boton sec" type="button" data-accion="inv-csv">Descargar CSV</button>
       <button class="boton" type="button" data-accion="nube-abrir">Subir a la nube</button>
     </div>
-    <div class="tabla-scroll">
+    <div class="tabla-scroll inv-tabla" id="inv-tabla">
       <table class="datos">
         <thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Grupo</th><th>Confirmación</th><th class="der" title="Personas extra que vienen con este invitado (+1, +2…)">Acompañantes</th><th>Dieta / alergias</th><th>Notas</th><th>Mesa</th><th></th></tr></thead>
         <tbody id="inv-filas"></tbody>
@@ -935,7 +955,7 @@
         <td><div class="inv-persona"><span class="avatar-caja">
             <button class="avatar" type="button" data-accion="inv-foto" aria-label="${g.foto ? "Cambiar" : "Agregar"} foto de ${esc(g.nombre)}" title="${g.foto ? "Cambiar" : "Agregar"} foto">${g.foto ? `<img src="${esc(g.foto)}" alt="">` : esc(iniciales(g.nombre))}</button>
             ${g.foto ? `<button class="avatar-quitar" type="button" data-accion="inv-foto-quitar" aria-label="Quitar foto de ${esc(g.nombre)}">×</button>` : ""}</span>
-          <input type="text" data-f="nombre" value="${esc(g.nombre)}" aria-label="Nombre" style="min-width:170px"></div></td>
+          <input type="text" data-f="nombre" value="${esc(g.nombre)}" aria-label="Nombre"></div></td>
         <td><input type="tel" data-f="telefono" value="${esc(g.telefono)}" aria-label="Teléfono" placeholder="—" style="min-width:130px"></td>
         <td><input type="email" data-f="correo" value="${esc(g.correo)}" aria-label="Correo electrónico" placeholder="—" style="min-width:180px"></td>
         <td><select data-f="grupo" aria-label="Grupo" style="min-width:110px">${opciones(GRUPOS, g.grupo)}</select></td>
