@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es-MX" data-img="../../../img/bodas/2027/alejandra-y-eliav/" data-variante="puertas" data-apertura="puertas" data-lacre="lacre-ave">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alejandra &amp; Eliav · Boda civil</title>
+  <meta name="description" content="Boda civil de Alejandra y Eliav. 31 de enero de 2027, Ciudad de México.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F6EEDF">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Alejandra &amp; Eliav · Boda civil">
+  <meta property="og:description" content="31 de enero de 2027, Ciudad de México.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://synode.space/bodas/2027/0008-alejandra-y-eliav/">
+  <link rel="canonical" href="https://synode.space/bodas/2027/0008-alejandra-y-eliav/">
+  <link rel="icon" href="../../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
+  <link rel="preload" as="image" href="../../../img/bodas/2027/alejandra-y-eliav/t-ramo.webp" type="image/webp">
+  <link rel="preload" as="image" href="../../../img/bodas/2027/alejandra-y-eliav/lacre-ave.webp" type="image/webp">
+  <link rel="preload" as="image" href="../../../img/bodas/2027/alejandra-y-eliav/c-patio.webp" type="image/webp">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <script>document.documentElement.classList.add("js", "sellado");</script>
+  <link rel="stylesheet" href="../../../css/dia.css">
+  <link rel="stylesheet" href="../../../css/itinerario.css">
+  <link rel="stylesheet" href="../../../css/itinerario-lino.css">
+  <script src="../../../js/config.js"></script>
+  <script>
+    // Datos propios de esta versión; WhatsApp o correo para confirmar se toman de js/config.js
+    Object.assign(window.BODA, {
+      fecha: "2027-01-31T15:00:00-06:00",
+      url: "https://synode.space/bodas/2027/0008-alejandra-y-eliav/",
+      lugarMapa: "Av. Miguel Othón de Mendizábal Ote. 20, Gustavo A. Madero, Ciudad de México"
+    });
+  </script>
+  <style>
+    /* Patio de la ceremonia: medido en anchos del centro de mesa (--w) para que el arco siempre lo enmarque */
+    /* La portada termina al ocaso, con el sol casi oculto tras los árboles (js/dia-scroll.js) */
+    html { scroll-behavior: auto; }
+    .dia { height: 300vh; height: 300svh; }
+    /* Al tocar el sello, la entrada deja de recibir toques: si no, se tragaría la primera deslizada hasta desaparecer */
+    .intro.abriendo { pointer-events: none; }
+    .mesa::after { content: none; } /* la mesa conserva su color crema al ocaso */
+    .sol::after { content: none; }
+    .sol__rojo { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #FFE1A0, #FF9A4A 60%, #F2683A); opacity: 0; }
+    .montes--noche { filter: none; }
+    .escenario > :is(.cielo--alba, .cielo--ocaso, .montes--noche, .patio--tarde, .patio--luces) { will-change: opacity; }
+    .patio { left: 50%; bottom: calc(50% - var(--w) * .9); width: calc(var(--w) * 4.2); max-width: none; height: auto; translate: -50% 0; pointer-events: none; }
+    .patio--tarde, .patio--luces { opacity: 0; } /* el tono del atardecer ya viene en la imagen, sin filtros en vivo */
+    /* Florero chico: la base se queda en el mismo punto de la mesa */
+    .centro { filter: none; --f: calc(var(--w) * .62); width: var(--f); top: calc(50% + var(--w) * .962 - var(--f) * 1.2956); }
+    /* Pantallas anchas: castillo más grande y el texto arriba, en el cielo despejado */
+    @media (min-aspect-ratio: 1/1) {
+      .patio { width: calc(var(--w) * 5.25); }
+      .bloque { width: 46%; padding: 0 2vw; }
+      .bloque--nombres { left: 4%; top: 6%; }
+      .bloque--datos { right: 4%; top: 8%; gap: 1vh; padding: 0 2vw; }
+      .tipo { font-size: clamp(.95rem, min(1.9vw, 3.4vh), 2.1rem); letter-spacing: .3em; text-indent: .3em; }
+      .nombres { font-size: clamp(2.7rem, min(6vw, 11vh), 6.6rem); }
+      .cuando { font-size: clamp(1.2rem, min(2.4vw, 4.4vh), 2.7rem); }
+      .donde { font-size: clamp(1.05rem, min(1.8vw, 3.3vh), 2rem); }
+      .donde .boton { margin-top: .3em; }
+    }
+    .pista { color: #3A4038; }
+    @media (min-aspect-ratio: 1/1) and (max-height: 780px) { .pista { left: 62%; } } /* a un lado del florero */
+
+    /* Casona de la recepción, siempre de día; el cielo es CSS */
+    .escena--recepcion { height: 100vh; height: 100svh; }
+    .escena--recepcion .escena__escenario { background: linear-gradient(transparent 8%, rgba(246, 190, 150, .42) 34%, rgba(249, 181, 110, .6) 56%, rgba(249, 200, 150, .25) 80%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); }
+    .escena--recepcion .capa--ancha { width: clamp(170vh, 100vw, 190vh); }
+    .escena__texto--recepcion::before { height: 40vh; top: 2vh; }
+    .capa--mesa { transform-origin: 50% 100%; }
+    .escena__texto--recepcion { padding-top: clamp(54px, 9.5vh, 100px); }
+    @media (max-aspect-ratio: 4/5) { .escena--recepcion .capa--ancha { width: 162vh; } .escena__texto--recepcion { padding-top: clamp(28px, 5.5vh, 60px); } }
+    /* Teléfono horizontal: el texto a la izquierda sobre papel y la mesa a la derecha */
+    @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+      .escena--recepcion { --cx: 24%; }
+      .escena__texto--recepcion { right: 50%; padding: 0 12px 0 24px; align-content: center; background: linear-gradient(90deg, #F0E3D3 78%, rgba(240, 227, 211, 0)); }
+      .escena__texto--recepcion::before { content: none; }
+      .reloj { --f: min(8.6vw, 76px); padding-top: 10px; }
+      .escena .anillos { width: min(24vw, 42vh); margin-top: 0; }
+      .pista { left: 62%; }
+    }
+
+    /* Al atardecer, el botón del mapa bajo la ciudad */
+    .donde .boton { margin-top: .7em; text-shadow: none; box-shadow: inset 0 1px 2px rgba(60, 20, 5, .35); }
+
+    /* Teléfonos bajos: el texto y los astros se achican para no encimarse con la flor */
+    @media (max-height: 640px) and (max-aspect-ratio: 1/1) {
+      .escenario { --astro: 38px; }
+      .cuando { font-size: 1.1rem; }
+      .donde { font-size: 1.05rem; }
+      .donde .boton { margin-top: .3em; padding: .5em 1.6em; }
+    }
+
+    /* Teléfono vertical: «Boda civil» y A & E en grande, a lo ancho de la pantalla */
+    @media (max-aspect-ratio: 1/1) {
+      .escenario { --letra: min(36vw, 17vh); --letra: min(36vw, 17svh); --tipo: min(8.4vw, 4vh); --tipo: min(8.4vw, 4svh); }
+      .bloque--nombres { top: 7%; }
+      .tipo { font-size: var(--tipo); letter-spacing: .2em; text-indent: .2em; line-height: 1.3; white-space: nowrap; }
+      .nombres { font-size: var(--letra); line-height: 1.05; }
+      .bloque--datos { top: calc(7% + var(--tipo) * 1.3 + var(--letra) * 1.08); }
+      .cuando { font-size: clamp(1.15rem, calc(var(--tipo) * .925), 2.4rem); }
+      .donde { font-size: clamp(1.1rem, calc(var(--tipo) * .825), 2.1rem); }
+    }
+
+    /* Safari anterior a 16.2 no conoce color-mix(): el texto cambia de oscuro a claro de una vez */
+    @supports not (color: color-mix(in srgb, red, blue)) {
+      .textos { color: #22302C; }
+      .nombres i { color: #A8502E; }
+      .claro .textos { color: #FBF3E2; }
+      .claro .nombres i { color: #F3B27C; }
+    }
+
+    /* Papel de esta versión: botánica en relieve marfil, fija detrás de toda la invitación */
+    .papel { background: #F0E3D3 url("../../../img/bodas/2027/alejandra-y-eliav/textura-relieve.webp") center / cover no-repeat; }
+    [data-apertura="puertas"] .pie { background: none; -webkit-mask-image: none; mask-image: none; }
+
+    /* Camino de mesa: lino tejido, centrado y a todo lo largo; a los lados se ve el papel botánico */
+    :root { --r: min(100vw - 2 * clamp(28px, 10.5vw, 260px), 860px); } /* 0007: más margen a los lados, para que luzca el fondo */
+    .itin { --pw: min(var(--r) - 16px, 580px); }
+    .mantel { position: relative; isolation: isolate; padding-bottom: 70px; }
+    .mantel__tela { position: absolute; z-index: -1; top: 0; bottom: 74px; left: 50%; width: var(--r); translate: -50% 0; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(120, 90, 55, .16), transparent 5%, rgba(255, 255, 255, .22) 24%, transparent 42%, rgba(120, 90, 55, .05) 58%, rgba(255, 255, 255, .2) 78%, transparent 95%, rgba(120, 90, 55, .16)),
+        repeating-linear-gradient(transparent 0 1098px, rgba(120, 90, 55, .13) 1100px, rgba(255, 255, 255, .5) 1102px, transparent 1112px),
+        url("../../../img/bodas/2027/alejandra-y-eliav/lino.webp") 0 0 / 192px;
+      box-shadow: 0 0 3px rgba(90, 60, 30, .35), 0 0 24px rgba(90, 60, 30, .3); }
+    /* Orillas: deshilado y una puntada burdeos, como el itinerario */
+    .mantel__tela::before { content: ""; position: absolute; top: 0; bottom: 12px; left: 6px; right: 6px; border: solid rgba(120, 88, 50, .34); border-width: 0 1px; background: repeating-linear-gradient(rgba(110, 78, 42, .34) 0 2px, transparent 2px 6px) 0 0 / 5px 100% no-repeat, repeating-linear-gradient(rgba(110, 78, 42, .34) 0 2px, transparent 2px 6px) 100% 0 / 5px 100% no-repeat; }
+    .mantel__tela::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: repeating-linear-gradient(90deg, #E9DCC4 0 2px, #CDB992 2px 3px, transparent 3px 5px); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+    .mantel .seccion, .mantel .kasher { width: var(--r); margin-inline: auto; padding-inline: clamp(24px, 7vw, 104px); }
+    .mantel .kasher { font-size: min(1.7rem, 6vw); white-space: normal; text-wrap: balance; }
+    .mantel :is(.vestimenta, .regalos) { max-width: 440px; text-wrap: pretty; }
+    .mantel .encabezado__titulo { text-wrap: balance; }
+    .mantel .tarjeta { max-width: 100%; }
+    .mantel .figurines { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .mantel .vestimenta .detalle__grande { font-size: clamp(1.9rem, 9.2vw, 3.6rem); }
+    .mantel .muestras { flex-wrap: nowrap; gap: clamp(5px, 2vw, 10px); }
+    .mantel .vestimenta .muestras li { width: min(34px, 8vw); height: min(34px, 8vw); flex: none; }
+    .mantel .pie p { max-width: calc(var(--r) - 2 * clamp(24px, 7vw, 104px)); margin-inline: auto; text-wrap: balance; }
+    .mantel .rsvp .boton { letter-spacing: .14em; padding-inline: 1.2em; }
+    @media (min-width: 820px) {
+      .mantel #vestimenta { padding-inline: 34px; }
+      .mantel .figurines { grid-template-columns: minmax(0, 1fr) minmax(0, 360px) minmax(0, 1fr); gap: 0 14px; }
+    }
+    .mantel .pie { padding-bottom: 60px; }
+
+    /* Argollas, centradas sobre el contador */
+    .anillos { display: block; width: min(62vw, 29vh, 300px); height: auto; margin: -2vh auto 0; }
+    /* Contador de fichas (js/reloj.js): boletos cuadrados color crema, con muescas en la bisagra */
+    .reloj { --f: min(18.2vw, 12.4vh, 124px); display: flex; justify-content: center; gap: calc(var(--f) * .13); padding-top: 1.6vh; }
+    @media (min-aspect-ratio: 1/1) and (min-height: 521px) { /* pantallas anchas: todo cabe en el cielo, sobre el castillo */
+      .anillos { width: min(24vh, 270px); margin-top: -5.5vh; }
+      .reloj { --f: min(11vh, 124px); }
+    }
+    .reloj__unidad { display: grid; justify-items: center; gap: 10px; }
+    .reloj__nombre { font-family: var(--f-display); font-weight: 500; font-size: max(.58rem, calc(var(--f) * .1)); letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; color: var(--tinta); }
+    .ficha { position: relative; width: var(--f); height: var(--f); perspective: calc(var(--f) * 4); filter: drop-shadow(0 1px 0 #FFFDF6) drop-shadow(0 7px 9px rgba(80, 48, 24, .34)); }
+    .ficha > span { --m: calc(var(--f) * .07); position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+    .ficha b { position: absolute; left: 0; right: 0; height: var(--f); font-family: var(--f-display); font-weight: 500; font-size: calc(var(--f) * .6); line-height: var(--f); text-align: center; letter-spacing: -.01em; font-variant-numeric: tabular-nums lining-nums; color: #3B2A20; }
+    /* Filete de boleto por dentro de la ficha */
+    .ficha b::before { content: ""; position: absolute; inset: calc(var(--f) * .065); border: 1px solid rgba(168, 80, 46, .5); border-radius: calc(var(--f) * .03); }
+    .ficha__sup, .ficha__cae { top: 0; border-radius: calc(var(--f) * .07) calc(var(--f) * .07) 0 0; background: linear-gradient(#FBF3E0, #F1E4C8); box-shadow: inset 0 -1.5px 0 rgba(84, 56, 32, .5); transform-origin: 50% 100%; -webkit-mask: radial-gradient(circle at 0 100%, transparent var(--m), #000 calc(var(--m) + .6px)) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--m), #000 calc(var(--m) + .6px)) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle at 0 100%, transparent var(--m), #000 calc(var(--m) + .6px)) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--m), #000 calc(var(--m) + .6px)) 100% 0 / 51% 100% no-repeat; }
+    .ficha__inf, .ficha__llega { bottom: 0; border-radius: 0 0 calc(var(--f) * .07) calc(var(--f) * .07); background: linear-gradient(#E8D8B8, #F6EBD3 45%, #F3E6CB); box-shadow: inset 0 1px 0 rgba(255, 252, 240, .9); transform-origin: 50% 0; -webkit-mask: radial-gradient(circle at 0 0, transparent var(--m), #000 calc(var(--m) + .6px)) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent var(--m), #000 calc(var(--m) + .6px)) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle at 0 0, transparent var(--m), #000 calc(var(--m) + .6px)) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent var(--m), #000 calc(var(--m) + .6px)) 100% 0 / 51% 100% no-repeat; }
+    :is(.ficha__sup, .ficha__cae) b { top: 0; }
+    :is(.ficha__inf, .ficha__llega) b { bottom: 0; }
+    .ficha__cae, .ficha__llega { visibility: hidden; }
+    .ficha__llega { transform: rotateX(90deg); }
+    .gira .ficha__cae { animation: cae .26s ease-in both; }
+    .gira .ficha__llega { animation: llega .34s .26s cubic-bezier(.3, 1.5, .6, 1) both; }
+    @keyframes cae { from { visibility: visible; transform: rotateX(0); } to { visibility: visible; transform: rotateX(-90deg); filter: brightness(.72); } }
+    @keyframes llega { from { visibility: visible; transform: rotateX(90deg); filter: brightness(.8); } to { visibility: visible; transform: rotateX(0); } }
+
+    /* Vestimenta */
+    .vestimenta { max-width: 520px; margin: 0 auto; }
+    .vestimenta .detalle__grande { font-size: clamp(2.6rem, 2rem + 2.6vw, 3.8rem); line-height: 1.15; margin: 0 0 .2em; }
+    .vestimenta p { margin: 0; }
+    .vestimenta .vestimenta__novia { margin-top: 1em; font-style: italic; }
+    /* Figurines en acuarela: a los costados del texto; en pantallas angostas, juntos encima de él */
+    .figurines { display: grid; grid-template: "vestido traje" auto "texto texto" auto / 1fr 1fr; justify-items: center; align-items: center; gap: 22px 0; }
+    .figurin { width: min(100%, 230px); height: auto; }
+    .figurin--vestido { grid-area: vestido; }
+    .figurin--traje { grid-area: traje; }
+    .figurines .vestimenta { grid-area: texto; }
+    @media (min-width: 820px) {
+      .figurines { grid-template: "vestido texto traje" auto / minmax(0, 1fr) clamp(370px, 38vw, 480px) minmax(0, 1fr); gap: 0 clamp(8px, 2vw, 32px); max-width: 1180px; margin: 0 auto; }
+      .figurin { width: min(100%, 330px); }
+    }
+    .paleta { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 48px; margin-top: 32px; }
+    .paleta__nombre { font-family: var(--f-display); font-size: .72rem; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; }
+    .vestimenta .muestras { margin-top: 12px; gap: 10px; }
+    .vestimenta .muestras li { width: 34px; height: 34px; }
+    /* Nota del menú, a mano y en bronce, justo debajo de las mesas de la recepción */
+    .kasher { position: relative; margin: 0; padding: 18px 12px 0; text-align: center; font-family: var(--f-script); font-size: min(1.7rem, 6.2vw); line-height: 1.3; white-space: nowrap; color: #6B4218; }
+    .kasher + .seccion { padding-top: clamp(64px, 9vw, 110px); }
+    .seccion + .seccion { padding-top: 0; scroll-margin-top: 70px; }
+    .regalos { max-width: 520px; margin: 0 auto; }
+    .regalos p { margin: 0; }
+  </style>
+  <noscript><style>.aparece { opacity: 1 !important; transform: none !important; } .dia { height: 100vh; } .cambia { display: block; } .pista { display: none; }</style></noscript>
+</head>
+<body>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titulo">
+  <p class="intro__para" id="intro-titulo">Una invitación para ti</p>
+  <button class="sello" id="sello" type="button" aria-label="Abrir la invitación" disabled>
+    <span class="sello__mono" aria-hidden="true">A<i>&amp;</i>E</span>
+    <span class="sello__aro" aria-hidden="true"></span>
+  </button>
+  <p class="intro__pista" aria-live="polite"><span class="intro__cargando">Preparando tu invitación…</span><span class="intro__toca">Toca para abrir</span></p>
+</div>
+
+<!-- Papel de algodón fijo detrás de toda la invitación -->
+<div class="papel" aria-hidden="true"></div>
+
+<main>
+  <section class="dia" id="dia" aria-label="Boda civil de Alejandra y Eliav">
+    <div class="escenario" id="escenario">
+      <div class="cielo cielo--dia"></div>
+      <div class="cielo cielo--alba" id="alba"></div>
+      <div class="cielo cielo--ocaso" id="ocaso"></div>
+      <div class="astro sol" id="sol"><i class="sol__rojo" id="sol-rojo"></i></div>
+      <img class="montes" src="../../../img/bodas/2027/alejandra-y-eliav/t-montes.webp" alt="" width="1440" height="900">
+      <img class="montes montes--noche" id="montes-noche" src="../../../img/bodas/2027/alejandra-y-eliav/t-montes-ocaso.webp" alt="" width="960" height="600">
+      <!-- Patio de la ceremonia (arte/ceremonia.mjs): de día, al ocaso y sus luces -->
+      <img class="patio" src="../../../img/bodas/2027/alejandra-y-eliav/c-patio.webp" alt="" width="2700" height="900">
+      <img class="patio patio--tarde" id="patio-tarde" src="../../../img/bodas/2027/alejandra-y-eliav/c-patio-ocaso.webp" alt="" width="1800" height="600">
+      <img class="patio patio--luces" id="patio-luces" src="../../../img/bodas/2027/alejandra-y-eliav/c-luces.webp" alt="" width="1200" height="400">
+      <div class="mesa"></div>
+
+      <!-- Centro de mesa: copa de plata labrada con el ave del paraíso. Fondo de la boca, flor y copa, en ese orden -->
+      <svg class="centro" viewBox="0 0 900 1190" role="img" aria-label="Centro de mesa de plata con aves del paraíso">
+        <defs>
+          <linearGradient id="plata" gradientUnits="userSpaceOnUse" x1="300" x2="600" y1="0" y2="0">
+            <stop offset="0" stop-color="#59636B"/><stop offset=".07" stop-color="#A9B4BB"/><stop offset=".17" stop-color="#F7FAFB"/><stop offset=".27" stop-color="#C3CCD1"/>
+            <stop offset=".4" stop-color="#7B878F"/><stop offset=".5" stop-color="#AEB9BF"/><stop offset=".62" stop-color="#EEF2F4"/><stop offset=".74" stop-color="#FFFFFF"/>
+            <stop offset=".84" stop-color="#8E9AA2"/><stop offset=".94" stop-color="#C9D1D6"/><stop offset="1" stop-color="#4E585F"/>
+          </linearGradient>
+          <linearGradient id="plata-tallo" gradientUnits="userSpaceOnUse" x1="400" x2="500" y1="0" y2="0">
+            <stop offset="0" stop-color="#5B656D"/><stop offset=".25" stop-color="#F4F7F8"/><stop offset=".5" stop-color="#87939B"/><stop offset=".75" stop-color="#FFFFFF"/><stop offset="1" stop-color="#535D65"/>
+          </linearGradient>
+          <linearGradient id="volumen" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".16" stop-color="#28323A" stop-opacity=".32"/><stop offset=".28" stop-color="#fff" stop-opacity=".3"/>
+            <stop offset=".5" stop-color="#28323A" stop-opacity=".05"/><stop offset=".68" stop-color="#28323A" stop-opacity=".45"/><stop offset=".84" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#28323A" stop-opacity=".35"/>
+          </linearGradient>
+          <linearGradient id="boca" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2C353B"/><stop offset="1" stop-color="#7C8890"/></linearGradient>
+          <radialGradient id="brillo"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sombra"><stop offset="0" stop-color="#2A2A30" stop-opacity=".55"/><stop offset="1" stop-color="#2A2A30" stop-opacity="0"/></radialGradient>
+          <path id="copa" d="M330 775C335 806 392 812 390 842C388 872 300 880 300 940C300 1000 400 1020 418 1048C426 1060 404 1066 404 1078C404 1090 426 1094 424 1106C418 1132 345 1130 335 1158A115 18 0 0 0 565 1158C555 1130 482 1132 476 1106C474 1094 496 1090 496 1078C496 1066 474 1060 482 1048C500 1020 600 1000 600 940C600 880 512 872 510 842C508 812 565 806 570 775A120 20 0 0 1 330 775Z"/>
+          <clipPath id="recorte"><use href="#copa"/></clipPath>
+        </defs>
+        <ellipse cx="450" cy="1166" rx="230" ry="26" fill="url(#sombra)"/>
+        <ellipse cx="450" cy="775" rx="120" ry="20" fill="url(#boca)"/>
+        <image href="../../../img/bodas/2027/alejandra-y-eliav/t-ramo.webp" x="10" y="0" width="807" height="841" clip-path="path('M0 0H900V775H570A120 20 0 0 1 330 775H0Z')"/>
+        <!-- Asas -->
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#5A646C" stroke-width="15"><path d="M385 838C330 800 262 820 262 874C262 916 296 934 312 962"/><path d="M515 838C570 800 638 820 638 874C638 916 604 934 588 962"/></g>
+          <g stroke="#DCE3E7" stroke-width="9"><path d="M385 838C330 800 262 820 262 874C262 916 296 934 312 962"/><path d="M515 838C570 800 638 820 638 874C638 916 604 934 588 962"/></g>
+          <g stroke="#fff" stroke-width="3"><path d="M372 826C326 804 268 822 265 872"/><path d="M528 826C574 804 632 822 635 872"/></g>
+        </g>
+        <use href="#copa" fill="url(#plata)"/>
+        <g clip-path="url(#recorte)">
+          <rect x="400" y="1040" width="100" height="72" fill="url(#plata-tallo)"/>
+          <rect x="280" y="755" width="340" height="425" fill="url(#volumen)"/>
+          <!-- Gallones en la parte baja del cuerpo -->
+          <g fill="none" stroke="#3E484F" stroke-opacity=".5" stroke-width="3">
+            <path d="M318 975C350 1002 405 1020 422 1052M352 984C380 1008 418 1026 431 1052M390 990C408 1012 432 1030 440 1052M430 993C436 1014 446 1034 448 1052M470 993C464 1014 454 1034 452 1052M510 990C492 1012 468 1030 460 1052M548 984C520 1008 482 1026 469 1052M582 975C550 1002 495 1020 478 1052"/>
+          </g>
+          <g fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2">
+            <path d="M322 975C354 1002 409 1020 426 1052M356 984C384 1008 422 1026 435 1052M394 990C412 1012 436 1030 444 1052M514 990C496 1012 472 1030 464 1052M552 984C524 1008 486 1026 473 1052M586 975C554 1002 499 1020 482 1052"/>
+            <path d="M296 972Q450 1006 604 972M385 846Q450 860 515 846M330 1146Q450 1172 570 1146"/>
+          </g>
+          <path d="M296 976Q450 1010 604 976M385 850Q450 864 515 850M340 1140Q450 1164 560 1140" fill="none" stroke="#3E484F" stroke-opacity=".55" stroke-width="2.5"/>
+          <!-- Reflejo fijo: moverlo obligaba a repintar todo el dibujo en cada cuadro -->
+          <ellipse opacity=".7" cx="450" cy="925" rx="60" ry="72" fill="url(#brillo)"/>
+        </g>
+        <g font-family="'Bodoni Moda', Georgia, serif" font-size="58" text-anchor="middle" aria-hidden="true">
+          <g fill="#fff" fill-opacity=".85" transform="translate(1.5 2)"><text x="402" y="947">A</text><text x="450" y="947" font-family="'Pinyon Script', cursive" font-size="50">&amp;</text><text x="500" y="947">E</text></g>
+          <g fill="#39434A"><text x="402" y="947">A</text><text x="450" y="947" font-family="'Pinyon Script', cursive" font-size="50">&amp;</text><text x="500" y="947">E</text></g>
+        </g>
+        <!-- Borde perlado -->
+        <path d="M330 775A120 20 0 0 0 570 775" fill="none" stroke="#5A646C" stroke-width="13" stroke-linecap="round"/>
+        <path d="M330 774A120 20 0 0 0 570 774" fill="none" stroke="#F5F8F9" stroke-width="9" stroke-linecap="round" stroke-dasharray=".1 11.5"/>
+      </svg>
+
+      <div class="textos">
+        <div class="bloque bloque--nombres">
+          <p class="tipo aparece" data-t="-1">Boda Civil</p>
+          <h1 class="nombres aparece" data-t="-1" aria-label="Alejandra y Eliav">A<i>&amp;</i>E</h1>
+        </div>
+        <div class="bloque bloque--datos">
+          <div class="cambia cuando">
+            <p class="aparece" data-t="-1 .76" data-ancho="-1 .22">Enero 31, 2027</p>
+            <p class="aparece" data-t=".84" data-ancho=".78">Ciudad de México</p>
+          </div>
+          <div class="cambia donde">
+            <p class="aparece" data-t="-1 .76" data-ancho="-1 .22">Ceremonia 3:00 pm</p>
+            <p class="aparece" data-t=".88" data-ancho=".84"><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Miguel%20Oth%C3%B3n%20de%20Mendiz%C3%A1bal%20Ote.%2020%2C%20Gustavo%20A.%20Madero%2C%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener">Ver mapa</a></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="pista" id="pista">Desliza para continuar</p>
+    </div>
+  </section>
+
+  <!-- ============ Itinerario ============ -->
+  <div class="mantel">
+  <div class="mantel__tela" aria-hidden="true"></div>
+  <!-- Línea de tiempo: css/itinerario.css y js/itinerario.js. Los horarios se cambian aquí -->
+  <section class="itin" id="itinerario" aria-labelledby="itinerario-titulo">
+    <div class="itin__panel">
+      <img class="flor flor--arriba" src="../../../img/bodas/2027/alejandra-y-eliav/flores-arriba.webp" alt="" width="544" height="548" loading="lazy">
+      <p class="itin__script">El gran día</p>
+      <h2 class="itin__titulo" id="itinerario-titulo">Itinerario</h2>
+      <ol class="itin__lista">
+        <li class="itin__via" aria-hidden="true"><span class="itin__luz"></span></li>
+        <li class="momento">
+          <svg class="brote" viewBox="0 0 100 72" aria-hidden="true"><g><path class="ramita" d="M50 66C44 56 38 50 30 46"/><path d="M34 48C14 52 4 38 2 22C20 20 34 30 34 48Z"/><path class="nervio" d="M32 46C24 36 14 28 6 25"/></g><g><path class="ramita" d="M50 58C56 46 62 38 68 34"/><path d="M65 36C66 16 80 6 98 6C98 24 86 38 65 36Z"/><path class="nervio" d="M67 34C76 26 86 16 94 10"/></g></svg>
+          <div class="momento__texto"><time datetime="2027-01-31T15:00">3:00 pm</time><h3>Bienvenida</h3></div>
+          <div class="momento__icono"><svg viewBox="0 0 120 116" aria-hidden="true"><path d="M20 34H100L60 76Z"/><path d="M60 76V106"/><ellipse cx="60" cy="109" rx="18" ry="4.5"/><path d="M31 45H89"/><path d="M42 8L56 46"/><circle cx="49" cy="28" r="6.5"/><circle cx="66" cy="56" r="2"/><circle cx="74" cy="51" r="1.6"/></svg></div>
+        </li>
+        <li class="momento">
+          <svg class="brote" viewBox="0 0 100 72" aria-hidden="true"><g><path class="ramita" d="M50 66C44 56 38 50 30 46"/><path d="M34 48C14 52 4 38 2 22C20 20 34 30 34 48Z"/><path class="nervio" d="M32 46C24 36 14 28 6 25"/></g><g><path class="ramita" d="M50 58C56 46 62 38 68 34"/><path d="M65 36C66 16 80 6 98 6C98 24 86 38 65 36Z"/><path class="nervio" d="M67 34C76 26 86 16 94 10"/></g></svg>
+          <div class="momento__texto"><time datetime="2027-01-31T15:30">3:30 pm</time><h3>Ceremonia civil</h3></div>
+          <div class="momento__icono"><svg viewBox="0 0 120 116" aria-hidden="true"><ellipse cx="45" cy="54" rx="33" ry="26" transform="rotate(-24 45 54)"/><ellipse cx="46" cy="56" rx="26" ry="19" transform="rotate(-24 46 56)"/><ellipse cx="78" cy="70" rx="33" ry="26" transform="rotate(24 78 70)"/><ellipse cx="77" cy="68" rx="26" ry="19" transform="rotate(24 77 68)"/></svg></div>
+          <img class="flor flor--der" src="../../../img/bodas/2027/alejandra-y-eliav/flores-arriba.webp" alt="" width="544" height="548" loading="lazy">
+        </li>
+        <li class="momento">
+          <svg class="brote" viewBox="0 0 100 72" aria-hidden="true"><g><path class="ramita" d="M50 66C44 56 38 50 30 46"/><path d="M34 48C14 52 4 38 2 22C20 20 34 30 34 48Z"/><path class="nervio" d="M32 46C24 36 14 28 6 25"/></g><g><path class="ramita" d="M50 58C56 46 62 38 68 34"/><path d="M65 36C66 16 80 6 98 6C98 24 86 38 65 36Z"/><path class="nervio" d="M67 34C76 26 86 16 94 10"/></g></svg>
+          <div class="momento__texto"><time datetime="2027-01-31T16:00">4:00 pm</time><h3>Brindis</h3></div>
+          <div class="momento__icono"><svg viewBox="0 0 120 116" aria-hidden="true"><g transform="translate(45 24) rotate(11)"><path d="M-11 0C-14 24 -9 38 0 42C9 38 14 24 11 0Z"/><path d="M-12 13H12"/><path d="M0 42V76"/><ellipse cx="0" cy="79" rx="12" ry="3.4"/></g><g transform="translate(77 24) rotate(-11)"><path d="M-11 0C-14 24 -9 38 0 42C9 38 14 24 11 0Z"/><path d="M-12 13H12"/><path d="M0 42V76"/><ellipse cx="0" cy="79" rx="12" ry="3.4"/></g><path d="M61 3V13"/><path d="M50 6L53 14"/><path d="M72 6L69 14"/></svg></div>
+        </li>
+        <li class="momento">
+          <svg class="brote" viewBox="0 0 100 72" aria-hidden="true"><g><path class="ramita" d="M50 66C44 56 38 50 30 46"/><path d="M34 48C14 52 4 38 2 22C20 20 34 30 34 48Z"/><path class="nervio" d="M32 46C24 36 14 28 6 25"/></g><g><path class="ramita" d="M50 58C56 46 62 38 68 34"/><path d="M65 36C66 16 80 6 98 6C98 24 86 38 65 36Z"/><path class="nervio" d="M67 34C76 26 86 16 94 10"/></g></svg>
+          <div class="momento__texto"><time datetime="2027-01-31T16:30">4:30 pm</time><h3>Comida</h3></div>
+          <div class="momento__icono"><svg viewBox="0 0 120 116" aria-hidden="true"><circle cx="60" cy="62" r="37"/><circle cx="60" cy="62" r="29"/><path d="M7 28V42Q12 50 17 42V28"/><path d="M12 28V98"/><path d="M110 98V28C103 38 102 54 104 66H110"/><path d="M53 50H75V82H53Z"/><path d="M58 60H70"/><path d="M58 66H70"/><path d="M58 72H66"/><path d="M64 50C54 38 48 42 50 47C52 51 59 51 64 50C74 38 80 42 78 47C76 51 69 51 64 50Z"/><path d="M42 80C35 70 36 56 43 46"/><path d="M38 70C43 70 45 66 44 62"/><path d="M38 60C43 61 46 57 46 53"/></svg></div>
+          <img class="flor flor--izq" src="../../../img/bodas/2027/alejandra-y-eliav/flores-abajo.webp" alt="" width="606" height="542" loading="lazy">
+        </li>
+        <li class="momento">
+          <svg class="brote" viewBox="0 0 100 72" aria-hidden="true"><g><path class="ramita" d="M50 66C44 56 38 50 30 46"/><path d="M34 48C14 52 4 38 2 22C20 20 34 30 34 48Z"/><path class="nervio" d="M32 46C24 36 14 28 6 25"/></g><g><path class="ramita" d="M50 58C56 46 62 38 68 34"/><path d="M65 36C66 16 80 6 98 6C98 24 86 38 65 36Z"/><path class="nervio" d="M67 34C76 26 86 16 94 10"/></g></svg>
+          <div class="momento__texto"><time datetime="2027-01-31T18:00">6:00 pm</time><h3>Fiesta</h3></div>
+          <div class="momento__icono"><svg viewBox="0 0 120 116" aria-hidden="true"><path d="M16 60C13 53 19 49 26 51L43 43C49 35 60 32 70 35"/><path d="M16 60C18 68 30 70 42 69C52 71 57 79 57 88C57 97 54 104 51 111"/><path d="M70 41C85 42 93 60 87 77C82 88 70 84 69 70C68 58 66 49 70 41Z"/><path d="M88 74C93 86 103 93 114 97"/><path d="M27 65C33 65 38 63 41 60"/><circle class="lleno" cx="18" cy="55" r="3.6"/><path class="lleno" d="M40 46L60 43C62 53 56 59 49 58C43 57 40 52 40 46Z"/><path d="M60 46L69 47"/><path d="M50 35L69 6L81 38C72 31 60 30 50 35Z"/><path d="M57 24L75 22"/><path d="M63 15L72 14"/><circle cx="69" cy="5" r="3"/></svg></div>
+        </li>
+        <li class="itin__cuenta" aria-hidden="true"></li>
+      </ol>
+      <img class="flor flor--abajo" src="../../../img/bodas/2027/alejandra-y-eliav/flores-abajo.webp" alt="" width="606" height="542" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ============ Cuenta regresiva sobre la casona (arte/recepcion.mjs): una sola pantalla, sin escena fija ni textos que se turnan ============ -->
+  <section class="escena escena--recepcion" id="lugar" aria-label="Cuenta regresiva">
+    <div class="escena__escenario">
+      <div class="capas" aria-hidden="true">
+        <img class="capa capa--ancha" data-capa data-y="2" src="../../../img/bodas/2027/alejandra-y-eliav/r-casa.webp" alt="" width="1920" height="1200" loading="lazy">
+        <img class="capa capa--ancha capa--mesa" data-capa data-s=".05" src="../../../img/bodas/2027/alejandra-y-eliav/r-mesa.webp" alt="" width="1920" height="1200" loading="lazy">
+      </div>
+      <div class="escena__texto escena__texto--recepcion">
+        <div>
+          <img class="anillos prensa" src="../../../img/bodas/2027/alejandra-y-eliav/anillos.webp" alt="Dos argollas de boda entre flores" width="640" height="265">
+          <div class="reloj prensa" data-reloj></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="kasher prensa">El menú de la celebración será kasher</p>
+
+  <!-- ============ Código de vestimenta y nota del menú ============ -->
+  <section class="seccion" id="vestimenta" aria-labelledby="vestimenta-titulo">
+    <header class="encabezado">
+      <p class="encabezado__script prensa">Para tomar en cuenta</p>
+      <h2 class="encabezado__titulo prensa" id="vestimenta-titulo">Código de vestimenta</h2>
+    </header>
+    <div class="figurines">
+    <img class="figurin figurin--vestido prensa" src="../../../img/bodas/2027/alejandra-y-eliav/v-vestido.webp" alt="Acuarela de un vestido largo color durazno" width="640" height="962" loading="lazy" decoding="async">
+    <div class="vestimenta">
+      <p class="detalle__grande prensa">Formal de jardín</p>
+      <p class="prensa">Vestidos midi o largos, trajes y colores de temporada. Te recomendamos calzado cómodo para caminar sobre el jardín y una prenda de abrigo para la tarde.</p>
+      <p class="vestimenta__novia prensa">Reservemos el blanco y el marfil para la novia.</p>
+      <div class="paleta prensa">
+        <div>
+          <p class="paleta__nombre">¡Inspírate!</p>
+          <ul class="muestras" aria-label="Colores sugeridos: ">
+            <li style="--c:#D8C6A5" title="Arena"></li>
+            <li style="--c:#B79F7E" title="Lino tostado"></li>
+            <li style="--c:#BCC0C2" title="Gris perla"></li>
+            <li style="--c:#6E757B" title="Gris Oxford"></li>
+            <li style="--c:#93AEC6" title="Azul cielo"></li>
+            <li style="--c:#2F4562" title="Azul marino"></li>
+          </ul>
+        </div>
+        <div>
+          <p class="paleta__nombre"></p>
+          <ul class="muestras" aria-label="Colores sugeridos: ">
+            <li style="--c:#A9B895" title="Salvia"></li>
+            <li style="--c:#66764A" title="Olivo"></li>
+            <li style="--c:#E3B3AC" title="Rosa"></li>
+            <li style="--c:#EBB48A" title="Durazno"></li>
+            <li style="--c:#B3A3C9" title="Lavanda"></li>
+            <li style="--c:#A8456A" title="Buganvilia"></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <img class="figurin figurin--traje prensa" src="../../../img/bodas/2027/alejandra-y-eliav/v-traje.webp" alt="Acuarela de un traje gris con corbata" width="640" height="962" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- ============ Mesa de regalos ============ -->
+  <section class="seccion" id="regalos" aria-labelledby="regalos-titulo">
+    <header class="encabezado">
+      <p class="encabezado__script prensa">Con cariño</p>
+      <h2 class="encabezado__titulo prensa" id="regalos-titulo">Mesa de regalos</h2>
+    </header>
+    <div class="regalos prensa">
+      <p class="detalle__grande">Tu presencia</p>
+      <p>Es nuestro mejor regalo. Si deseas tener un detalle con nosotros, la mesa de regalos estará disponible próximamente.</p>
+    </div>
+  </section>
+
+  <!-- ============ Confirmación ============ -->
+  <section class="seccion" id="confirmar" aria-labelledby="confirmar-titulo">
+    <header class="encabezado">
+      <p class="encabezado__script prensa">Te esperamos</p>
+      <h2 class="encabezado__titulo prensa" id="confirmar-titulo">Confirma tu asistencia</h2>
+      <p class="nota prensa" data-boda="confirmar-antes" hidden></p>
+    </header>
+
+    <form class="tarjeta rsvp prensa" id="rsvp" novalidate>
+      <label class="campo">
+        <span>Nombre completo</span>
+        <input name="nombre" type="text" autocomplete="name" required>
+      </label>
+      <fieldset class="campo campo--opciones">
+        <legend>¿Nos acompañas?</legend>
+        <label><input type="radio" name="asiste" value="Sí, ahí estaré" checked> <span>Sí, ahí estaré</span></label>
+        <label><input type="radio" name="asiste" value="No podré asistir"> <span>No podré asistir</span></label>
+      </fieldset>
+      <label class="campo">
+        <span>Número de personas</span>
+        <select name="personas">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span>Mensaje para los novios <em>(opcional)</em></span>
+        <textarea name="mensaje" rows="3"></textarea>
+      </label>
+      <button class="boton" type="submit">Enviar confirmación</button>
+      <p class="rsvp__estado" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <footer class="pie">
+    <span class="pie__mono prensa" aria-hidden="true">A<i>&amp;</i>E</span>
+    <p class="pie__gracias prensa">Gracias por ser parte de nuestra historia</p>
+    <p class="pie__fecha prensa" data-boda="fecha-corta"></p>
+    <p class="lm-politica-cookies"><a data-lm-cookies href="../../../politica-de-cookies.html">Política de cookies</a></p>
+  </footer>
+  </div>
+</main>
+
+<script src="../../../js/sello.js"></script>
+<script src="../../../js/dia-scroll.js"></script>
+<script src="../../../js/escenas.js"></script>
+<script src="../../../js/invitacion.js"></script>
+<script src="../../../js/reloj.js"></script>
+<script src="../../../js/itinerario.js"></script>
+</body>
+</html>

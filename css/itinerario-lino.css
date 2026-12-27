@@ -1,0 +1,40 @@
+/* Itinerario bordado sobre el mantel (0008): va después de css/itinerario.css y le quita el panel burdeos.
+   El marco es solo puntada, y la línea es un tallo al que le salen hojas al llegar a cada momento (js/itinerario.js). */
+.itin { --hilo: #A8502E; --tallo: #66764A; --crema: #2D3832; --vino: #F9F3E7; padding-top: clamp(56px, 11vh, 110px); }
+.itin__panel { background: none; }
+.itin__marco path { fill: none; }
+.itin__marco path[transform$=" 15)"], .itin__marco path[transform$=" 6)"] { display: none; }
+.itin__marco path[transform$=" 0)"] { stroke: #B6975E; stroke-width: 1.8; stroke-dasharray: 8 4.5; stroke-linecap: round; }
+.itin__marco path:last-child { stroke: #B6975E; stroke-width: .8; opacity: .65; }
+.itin__script { color: var(--hilo); }
+.itin__titulo, .momento__texto h3 { color: #2D3832; }
+.momento__texto time { color: var(--hilo); }
+.momento__icono svg { stroke: var(--hilo); stroke-width: 2.3; }
+.momento__icono .lleno { fill: var(--hilo); }
+
+.itin__via { width: 3px; margin-left: -1.5px; background: repeating-linear-gradient(rgba(102, 118, 74, .5) 0 7px, transparent 7px 12px); }
+.itin__luz { background: linear-gradient(90deg, #57663C, #84955F 45%, #57663C); }
+.itin__cuenta { background: #E7A34B; box-shadow: 0 0 0 3px rgba(231, 163, 75, .22), 0 0 12px 4px rgba(231, 163, 75, .4); }
+.momento::before { border-color: var(--tallo); }
+.momento.vivo::before { background: #E7A34B; border-color: var(--tallo); box-shadow: 0 0 0 5px rgba(231, 163, 75, .2); }
+.js .momento:not(.vivo) :is(.momento__texto, .momento__icono) { opacity: .58; }
+
+/* Brotes del tallo */
+.brote { position: absolute; left: 50%; top: 9%; width: clamp(58px, calc(var(--pw) * .2), 104px); height: auto; margin-left: calc(clamp(58px, calc(var(--pw) * .2), 104px) / -2); overflow: visible; pointer-events: none; }
+.brote path { fill: var(--tallo); }
+.brote .nervio { fill: none; stroke: #F3ECDC; stroke-width: 1; opacity: .7; }
+.brote .ramita { fill: none; stroke: var(--tallo); stroke-width: 2; }
+.js .brote g { transform: scale(0) rotate(24deg); transform-origin: 50px 66px; transition: transform 1.2s cubic-bezier(.2, .9, .25, 1.1); }
+.js .brote g + g { transform: scale(0) rotate(-24deg); transition-delay: .16s; }
+.js .momento.vivo .brote g { transform: none; }
+
+.flor { filter: drop-shadow(0 2px 3px rgba(90, 60, 30, .28)); }
+.chispa { background: #C98A2E; }
+@media (prefers-reduced-motion: reduce) { .js .brote g { transition: none; } }
+/* En teléfonos el marco se separa de la orilla del mantel y se queda en una sola puntada */
+@media (max-width: 600px) {
+  .itin .itin__panel { --pw: calc(var(--r) - 30px); }
+  .itin__marco path:last-child { display: none; }
+  .js .momento:not(.vivo) .momento__texto { transform: translateX(-6px); }
+  .momento__texto { padding-left: calc(var(--pw) * .06); padding-right: 15px; }
+}
