@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-MX" data-variante="puertas" data-lacre="lacre-ave">
+<html lang="es-MX" data-variante="puertas" data-apertura="puertas" data-lacre="lacre-ave">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -40,7 +40,22 @@
     .patio { left: 50%; bottom: calc(50% - var(--w) * .9); width: calc(var(--w) * 4.2); max-width: none; height: auto; translate: -50% 0; pointer-events: none; filter: saturate(.94); }
     .patio--tarde { filter: sepia(.35) saturate(1.7) brightness(.86) hue-rotate(-14deg); opacity: 0; opacity: calc(var(--ocaso, 0) * .8); }
     .patio--luces { filter: none; opacity: 0; opacity: calc(var(--ocaso, 0) * .45); }
+    /* Florero chico: la base se queda en el mismo punto de la mesa */
+    .centro { --f: calc(var(--w) * .62); width: var(--f); top: calc(50% + var(--w) * .962 - var(--f) * 1.2956); }
+    /* Pantallas anchas: castillo más grande y el texto arriba, en el cielo despejado */
+    @media (min-aspect-ratio: 1/1) {
+      .patio { width: calc(var(--w) * 5.25); }
+      .bloque { width: 46%; padding: 0 2vw; }
+      .bloque--nombres { left: 4%; top: 6%; }
+      .bloque--datos { right: 4%; top: 8%; gap: 1vh; padding: 0 2vw; }
+      .tipo { font-size: clamp(.95rem, min(1.9vw, 3.4vh), 2.1rem); letter-spacing: .3em; text-indent: .3em; }
+      .nombres { font-size: clamp(2.7rem, min(6vw, 11vh), 6.6rem); }
+      .cuando { font-size: clamp(1.2rem, min(2.4vw, 4.4vh), 2.7rem); }
+      .donde { font-size: clamp(1.05rem, min(1.8vw, 3.3vh), 2rem); }
+      .donde .boton { margin-top: .3em; }
+    }
     .sigue { left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-style: italic; color: #3A4038; pointer-events: none; }
+    @media (min-aspect-ratio: 1/1) and (max-height: 780px) { .pista, .sigue { left: 62%; } } /* a un lado del florero */
 
     /* Casona de la recepción, siempre de día; el cielo es CSS */
     .escena--recepcion { height: 300vh; }
@@ -56,7 +71,8 @@
       .escena__texto--recepcion { right: 50%; padding: 0 12px 0 24px; align-content: center; background: linear-gradient(90deg, #F5EDE0 78%, rgba(245, 237, 224, 0)); }
       .escena__texto--recepcion::before { content: none; }
       .escena__texto--recepcion .lugar__nombre { font-size: 2.1rem; }
-      .reloj { --f: min(8.6vw, 76px); padding-top: 0; }
+      .reloj { --f: min(8.6vw, 76px); padding-top: 10px; }
+      .escena .anillos { width: min(24vw, 42vh); margin-top: 0; }
       .pista, .sigue { left: 62%; }
     }
 
@@ -74,8 +90,14 @@
       .donde .boton { margin-top: .3em; padding: .5em 1.6em; }
     }
 
+    /* Argollas, centradas sobre el contador */
+    .anillos { display: block; width: min(62vw, 29vh, 300px); height: auto; margin: -2vh auto 0; }
     /* Contador de fichas (js/reloj.js): boletos cuadrados color crema, con muescas en la bisagra */
-    .reloj { --f: min(18.2vw, 15vh, 124px); display: flex; justify-content: center; gap: calc(var(--f) * .13); padding-top: 3vh; }
+    .reloj { --f: min(18.2vw, 12.4vh, 124px); display: flex; justify-content: center; gap: calc(var(--f) * .13); padding-top: 1.6vh; }
+    @media (min-aspect-ratio: 1/1) and (min-height: 521px) { /* pantallas anchas: todo cabe en el cielo, sobre el castillo */
+      .anillos { width: min(24vh, 270px); margin-top: -5.5vh; }
+      .reloj { --f: min(11vh, 124px); }
+    }
     .reloj__unidad { display: grid; justify-items: center; gap: 10px; }
     .reloj__nombre { font-family: var(--f-display); font-weight: 500; font-size: max(.58rem, calc(var(--f) * .1)); letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; color: var(--tinta); }
     .ficha { position: relative; width: var(--f); height: var(--f); perspective: calc(var(--f) * 4); filter: drop-shadow(0 1px 0 #FFFDF6) drop-shadow(0 7px 9px rgba(80, 48, 24, .34)); }
@@ -137,7 +159,7 @@
 <div class="papel" aria-hidden="true"></div>
 
 <main>
-  <section class="dia" id="dia" data-giro="160" data-claro=".84 .93" data-pausa=".5" aria-label="Boda civil de Alejandra y Eliav">
+  <section class="dia" id="dia" data-giro="160" data-claro=".84 .93" data-pausa=".5" data-horizonte=".36" aria-label="Boda civil de Alejandra y Eliav">
     <div class="escenario" id="escenario">
       <div class="cielo cielo--dia"></div>
       <div class="cielo cielo--alba" id="alba"></div>
@@ -211,17 +233,17 @@
 
       <div class="textos">
         <div class="bloque bloque--nombres">
-          <p class="tipo aparece" data-de=".03">Boda Civil</p>
-          <h1 class="nombres aparece" data-de=".09" aria-label="Alejandra y Eliav">A<i>&amp;</i>E</h1>
+          <p class="tipo aparece" data-de=".03" data-ancho=".375">Boda Civil</p>
+          <h1 class="nombres aparece" data-de=".09" data-ancho=".385" aria-label="Alejandra y Eliav">A<i>&amp;</i>E</h1>
         </div>
         <div class="bloque bloque--datos">
           <div class="cambia cuando">
-            <p class="aparece" data-de=".16" data-a=".76">Enero 31, 2027</p>
-            <p class="aparece" data-de=".84">Ciudad de México</p>
+            <p class="aparece" data-de=".16" data-a=".76" data-ancho=".36 .5">Enero 31, 2027</p>
+            <p class="aparece" data-de=".84" data-ancho=".86">Ciudad de México</p>
           </div>
           <div class="cambia donde">
-            <p class="aparece" data-de=".23" data-a=".76">Ceremonia 3:00 pm</p>
-            <p class="aparece" data-de=".88"><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Miguel%20Oth%C3%B3n%20de%20Mendiz%C3%A1bal%20Ote.%2020%2C%20Gustavo%20A.%20Madero%2C%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener">Ver mapa</a></p>
+            <p class="aparece" data-de=".23" data-a=".76" data-ancho=".385 .5">Ceremonia 3:00 pm</p>
+            <p class="aparece" data-de=".88" data-ancho=".9"><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Miguel%20Oth%C3%B3n%20de%20Mendiz%C3%A1bal%20Ote.%2020%2C%20Gustavo%20A.%20Madero%2C%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener">Ver mapa</a></p>
           </div>
         </div>
       </div>
@@ -257,6 +279,7 @@
       </div>
       <div class="escena__texto escena__texto--recepcion">
         <div class="fase" data-fase="0 .55">
+          <img class="anillos prensa" src="../../../img/escenas/anillos.webp" alt="Dos argollas de boda entre flores" width="640" height="265">
           <div class="reloj prensa" data-reloj></div>
         </div>
         <div class="fase" data-fase=".55 1.01">

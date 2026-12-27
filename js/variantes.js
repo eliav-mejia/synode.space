@@ -22,6 +22,19 @@
   var html = document.documentElement;
   var pedida = new URLSearchParams(location.search).get("variante");
   var actual = VARIANTES.some(function (v) { return v.id === pedida; }) ? pedida : VARIANTES[0].id;
+  // En las plantillas la apertura, el estilo, la flor y la ubicación se eligen por separado (js/opciones.js)
+  var O = window.OPCIONES, eleccion = null;
+  html.dataset.apertura = actual === "prensado-indigo" ? "sello" : actual;
+  if (O) {
+    var q = new URLSearchParams(location.search), pide = {};
+    O.GRUPOS.forEach(function (g) { pide[g] = q.get(g); });
+    window.ELECCION = eleccion = O.completar(pide, pedida);
+    actual = eleccion.estilo === "sello" && eleccion.apertura === "mosaico" ? "mosaico" : eleccion.estilo;
+    html.dataset.apertura = eleccion.apertura === "lacrada" ? "puertas" : eleccion.apertura;
+    if (eleccion.apertura === "lacrada") html.dataset.lacre = eleccion.flor === "ave" ? "lacre-ave" : "iniciales";
+    html.dataset.sitio = eleccion.sitio;
+    if (eleccion.flor !== "ave") window.RAMO = "f-" + eleccion.flor + "-ramo" + (eleccion.estilo === "tinta" ? "-i" : "");
+  }
   html.dataset.variante = actual;
   window.VARIANTE = actual;
   // Escenas a pluma, papel verjurado y sello índigo en el pie
@@ -37,28 +50,36 @@
     boton.className = "variantes__boton";
     boton.setAttribute("aria-expanded", "false");
     boton.setAttribute("aria-controls", "variantes-lista");
-    boton.innerHTML = '<span class="variantes__icono" aria-hidden="true"><i></i><i></i><i></i></span>' + (window.PLANTILLA ? "Demo · Estilos" : "Variantes");
+    boton.innerHTML = '<span class="variantes__icono" aria-hidden="true"><i></i><i></i><i></i></span>' + (window.PLANTILLA ? "Demo · Opciones" : "Variantes");
 
     var lista = document.createElement("ul");
     lista.className = "variantes__lista";
     lista.id = "variantes-lista";
     lista.hidden = true;
-    VARIANTES.forEach(function (v) {
+    function opcion(v, clave, elegida) {
       var li = document.createElement("li");
       var a = document.createElement("a");
       var url = new URL(location.href);
-      url.searchParams.set("variante", v.id);
+      if (eleccion) { url.searchParams.delete("variante"); O.GRUPOS.forEach(function (g) { url.searchParams.set(g, eleccion[g]); }); }
+      url.searchParams.set(clave, v.id);
       // En las plantillas el menú es una demostración: el estilo elegido se ve desde su entrada
       if (window.PLANTILLA) { url.searchParams.delete("vista"); url.searchParams.set("demo", "1"); }
       url.hash = "";
       a.href = url.pathname + url.search;
-      if (v.id === actual) a.setAttribute("aria-current", "page");
+      if (v.id === elegida) a.setAttribute("aria-current", "page");
       a.innerHTML = "<b></b><small></small>";
       a.firstChild.textContent = v.nombre;
       a.lastChild.textContent = v.nota;
       li.appendChild(a);
       lista.appendChild(li);
+    }
+    if (eleccion) [["apertura", "Apertura"], ["estilo", "Estilo"], ["flor", "Flor"], ["sitio", "Ubicación"]].forEach(function (g) {
+      var t = document.createElement("li");
+      t.className = "variantes__grupo"; t.textContent = g[1];
+      lista.appendChild(t);
+      O[g[0]].forEach(function (v) { opcion(v, g[0], eleccion[g[0]]); });
     });
+    else VARIANTES.forEach(function (v) { opcion(v, "variante", actual); });
 
     function abrir(si) {
       lista.hidden = !si;

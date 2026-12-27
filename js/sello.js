@@ -12,10 +12,13 @@
   var intro = document.getElementById("intro");
   var sello = document.getElementById("sello");
   var romperBtn = document.getElementById("romper");
-  var mosaico = html.dataset.variante === "mosaico";
-  // En la variante tinta, el sello de entrada y el del pie son de tinta índigo
-  if (window.CONTENIDO_TINTA) document.querySelectorAll('use[href="#sello-cera"]').forEach(function (u) { u.setAttribute("href", "#sello-tinta"); });
-  var puertas = html.dataset.variante === "puertas";
+  var apertura = html.dataset.apertura || html.dataset.variante;
+  var mosaico = apertura === "mosaico";
+  // El sello de entrada es de tinta índigo según la apertura; el del pie, según el estilo
+  document.querySelectorAll('use[href="#sello-cera"]').forEach(function (u) {
+    if (intro && intro.contains(u) ? apertura === "tinta" : window.CONTENIDO_TINTA) u.setAttribute("href", "#sello-tinta");
+  });
+  var puertas = apertura === "puertas";
   var disparador = mosaico ? romperBtn : sello;
 
   function quedaAbierta() {
@@ -58,11 +61,15 @@
       '<div class="puertas__hoja puertas__hoja--izq"><div class="puertas__papel"><b></b></div></div>' +
       '<div class="puertas__hoja puertas__hoja--der"><div class="puertas__papel"><b></b></div></div>';
     paisaje = Array.prototype.slice.call(tarjeta.querySelectorAll("img"));
-    paisaje[0].src = RAIZ_IMG + "escenas/t-montes.webp";
-    paisaje[1].src = RAIZ_IMG + "escenas/t-ramo.webp";
+    paisaje[0].src = RAIZ_IMG + "escenas/" + (window.CONTENIDO_TINTA ? "i-montes" : "t-montes") + ".webp";
+    paisaje[1].src = RAIZ_IMG + "escenas/" + (window.RAMO || (window.CONTENIDO_TINTA ? "i-ramo" : "t-ramo")) + ".webp";
     var mono = sello.querySelector(".sello__mono"), letras = tarjeta.querySelectorAll("b");
     if (mono) { letras[0].textContent = mono.firstChild.textContent; letras[1].textContent = mono.lastChild.textContent; }
-    if (html.dataset.lacre) {
+    if (html.dataset.lacre === "iniciales") {
+      var hoja = document.createElement("div");
+      hoja.innerHTML = '<svg class="puertas__lacre puertas__lacre--iniciales" viewBox="0 0 240 240"><use href="#sello-cera"/></svg>';
+      tarjeta.lastChild.appendChild(hoja.firstChild);
+    } else if (html.dataset.lacre) {
       // Va en la hoja derecha, que se pinta al final, para que también cubra la mitad izquierda de la ventana
       var lacre = new Image();
       lacre.className = "puertas__lacre";
@@ -92,6 +99,7 @@
   function despues(ms, fn) { setTimeout(fn, reducido ? Math.min(ms, 200) : ms); }
   function vibrar(rapido) { if (!rapido && navigator.vibrate) { try { navigator.vibrate(14); } catch (e) {} } }
   function enfocarNombres() {
+    if (window.PLANTILLA_ABIERTA) return; // en la vista previa del editor le quitaría el foco al campo que se está llenando
     var h = document.querySelector(".nombres");
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   }

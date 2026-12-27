@@ -2,7 +2,7 @@
    La usan las invitaciones 0002 y 0003 de bodas/2027. */
 /* Las puertas son las de la plantilla (css/site.css y js/sello.js); aquí la ventana deja ver la escena real */
 html.js main { opacity: 1; transition: none; }
-[data-variante="puertas"] .intro { background: none; }
+[data-apertura="puertas"] .intro { background: none; }
 .puertas .puertas__fondo { display: none; }
 
 /* Un día completo: el alto de .dia es el recorrido; --p (0 a 1) lo escribe el script de abajo */

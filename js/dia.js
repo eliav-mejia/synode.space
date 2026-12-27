@@ -6,8 +6,14 @@
   var dia = $("dia"), esc = $("escenario"), asa = $("asa"), GIRO = +dia.dataset.giro || 285, INICIO = 165;
   // data-giro: grados que recorre el sol (285 llega a la noche; 160 termina al ocaso). data-claro: cuándo se aclara el texto. data-pausa: alto para leer
   var CLARO = (dia.dataset.claro || ".47 .54").split(" ").map(Number), PAUSA = +dia.dataset.pausa || .35;
+  // En pantallas anchas: data-horizonte (en #dia) sube el centro de la órbita y data-ancho="de a" (en cada .aparece) cambia sus tiempos,
+  // para que el sol nunca pase por encima del texto
+  var HORIZONTE = +dia.dataset.horizonte || .5;
   var reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var textos = Array.prototype.map.call(document.querySelectorAll(".aparece"), function (e) { return { e: e, de: +e.dataset.de, a: +e.dataset.a || 0 }; });
+  var textos = Array.prototype.map.call(document.querySelectorAll(".aparece"), function (e) { 
+    var alto = [+e.dataset.de, +e.dataset.a || 0], ancho = (e.dataset.ancho || "").split(" ").map(Number);
+    return { e: e, alto: alto, ancho: e.dataset.ancho ? [ancho[0], ancho[1] || 0] : alto };
+  });
   var W, H, cx, cy, rx, ry, visto = 0, pedido = 0;
 
   function s(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
@@ -17,7 +23,7 @@
 
   function medir() {
     W = esc.clientWidth; H = esc.clientHeight;
-    cx = W / 2; cy = H * .5; rx = W * .4; ry = H * (W < H ? .43 : .39);
+    cx = W / 2; cy = H * (W < H ? .5 : HORIZONTE); rx = W * .4; ry = W < H ? H * .43 : cy - H * .11;
     estrellas(); pintar(visto);
   }
   function estrellas() {
@@ -53,7 +59,7 @@
     $("reflejo").setAttribute("opacity", .35 + .5 * Math.abs(astro[2]));
     $("sombra-copa").setAttribute("cx", 450 - lado * 85);
     textos.forEach(function (t) {
-      var o = s(t.de, t.de + .08, p) * (t.a ? 1 - s(t.a, t.a + .06, p) : 1);
+      var v = W < H ? t.alto : t.ancho, o = s(v[0], v[0] + .08, p) * (v[1] ? 1 - s(v[1], v[1] + .06, p) : 1);
       t.e.style.setProperty("--o", o);
       t.e.style.visibility = o < .02 ? "hidden" : "visible";
     });
