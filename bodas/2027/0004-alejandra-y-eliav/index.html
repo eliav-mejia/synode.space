@@ -70,7 +70,7 @@
     .escena__texto--recepcion::before { height: 40vh; top: 2vh; }
     .capa--mesa { transform-origin: 50% 100%; }
     .escena__texto--recepcion { padding-top: clamp(54px, 9.5vh, 100px); }
-    @media (max-aspect-ratio: 4/5) { .escena--recepcion .capa--ancha { width: 162vh; } }
+    @media (max-aspect-ratio: 4/5) { .escena--recepcion .capa--ancha { width: 162vh; } .escena__texto--recepcion { padding-top: clamp(28px, 5.5vh, 60px); } }
     /* Teléfono horizontal: el texto a la izquierda sobre papel y la mesa a la derecha */
     @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
       .escena--recepcion { --cx: 24%; }
@@ -94,13 +94,13 @@
 
     /* Teléfono vertical: «Boda civil» y A & E en grande, a lo ancho de la pantalla */
     @media (max-aspect-ratio: 1/1) {
-      .escenario { --letra: min(42vw, 20vh); --letra: min(42vw, 20svh); }
+      .escenario { --letra: min(36vw, 17vh); --letra: min(36vw, 17svh); --tipo: min(8.4vw, 4vh); --tipo: min(8.4vw, 4svh); }
       .bloque--nombres { top: 7%; }
-      .tipo { font-size: calc(var(--letra) * .2); letter-spacing: .2em; text-indent: .2em; line-height: 1.3; white-space: nowrap; }
+      .tipo { font-size: var(--tipo); letter-spacing: .2em; text-indent: .2em; line-height: 1.3; white-space: nowrap; }
       .nombres { font-size: var(--letra); line-height: 1.05; }
-      .bloque--datos { top: calc(7% + var(--letra) * 1.34); }
-      .cuando { font-size: clamp(1.15rem, calc(var(--letra) * .185), 2.4rem); }
-      .donde { font-size: clamp(1.1rem, calc(var(--letra) * .165), 2.1rem); }
+      .bloque--datos { top: calc(7% + var(--tipo) * 1.3 + var(--letra) * 1.08); }
+      .cuando { font-size: clamp(1.15rem, calc(var(--tipo) * .925), 2.4rem); }
+      .donde { font-size: clamp(1.1rem, calc(var(--tipo) * .825), 2.1rem); }
     }
 
     /* Safari anterior a 16.2 no conoce color-mix(): el texto cambia de oscuro a claro de una vez */
@@ -111,7 +111,16 @@
       .claro .nombres i { color: #F3B27C; }
     }
 
-    .itinerario { display: block; width: min(100%, 560px); height: auto; margin: 0 auto; }
+    /* Itinerario: la sección es más alta que la pantalla y la tarjeta se queda centrada un tramo (solo CSS),
+       para que una deslizada larga no se la salte */
+    #itinerario { height: 190vh; height: 190svh; padding-top: 0; padding-bottom: 0; }
+    .itinerario__fijo { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; }
+    .itinerario { display: block; width: min(100%, 560px, 64vh); width: min(100%, 560px, 64svh); height: auto; }
+    @media (max-height: 520px) and (min-aspect-ratio: 1/1) { /* teléfono horizontal: la tarjeta no cabe entera y pasa con el scroll */
+      #itinerario { height: auto; padding-block: 40px; }
+      .itinerario__fijo { position: static; height: auto; }
+      .itinerario { width: min(100%, 420px); }
+    }
 
     /* Argollas, centradas sobre el contador */
     .anillos { display: block; width: min(62vw, 29vh, 300px); height: auto; margin: -2vh auto 0; }
@@ -276,7 +285,7 @@
   <!-- La imagen trae el programa escrito: si cambia un horario, hay que cambiar también el texto alternativo -->
   <section class="seccion" id="itinerario" aria-labelledby="itinerario-titulo">
     <h2 class="sr" id="itinerario-titulo">Itinerario</h2>
-    <img class="itinerario prensa" src="../../../img/bodas/2027/alejandra-y-eliav/itinerario.webp" alt="Itinerario: 3:00 pm, bienvenida. 3:15 pm, ceremonia civil. 4:30 pm, brindis. 4:45 pm, cena. 6:00 pm, fiesta." width="1060" height="1484">
+    <div class="itinerario__fijo"><img class="itinerario prensa" src="../../../img/bodas/2027/alejandra-y-eliav/itinerario.webp" alt="Itinerario: 3:00 pm, bienvenida. 3:15 pm, ceremonia civil. 4:30 pm, brindis. 4:45 pm, cena. 6:00 pm, fiesta." width="1060" height="1484"></div>
   </section>
 
   <!-- ============ Cuenta regresiva sobre la casona (arte/recepcion.mjs): una sola pantalla, sin escena fija ni textos que se turnan ============ -->
