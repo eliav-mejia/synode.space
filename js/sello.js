@@ -24,6 +24,9 @@
   function quedaAbierta() {
     html.classList.remove("sellado");
     html.classList.add("abierta");
+    // Un «touchmove» no pasivo, aunque ya no haga nada, obliga a Safari a consultar al script en cada deslizada: se quita al abrir
+    window.removeEventListener("touchmove", bloquear);
+    window.removeEventListener("wheel", bloquear);
     document.dispatchEvent(new CustomEvent("invitacion:abierta"));
   }
   if (!intro || !disparador) { if (intro) intro.remove(); quedaAbierta(); return; }
@@ -43,12 +46,13 @@
     if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].indexOf(e.key) > -1 && e.target !== disparador) e.preventDefault();
   });
 
-  var RAIZ_IMG = new URL("../img/", document.currentScript.src).href;
+  // <html data-img="carpeta/"> usa las imágenes propias de esa boda; sin él, las compartidas con las plantillas
+  var ESCENAS = html.dataset.img ? new URL(html.dataset.img, location.href).href : new URL("../img/escenas/", document.currentScript.src).href;
   // El damasco a todo color se precarga para poder romperlo en un lienzo
   var damasco = null;
   if (mosaico) {
     damasco = new Image();
-    damasco.src = RAIZ_IMG + "escenas/fondo-damasco-color.webp";
+    damasco.src = ESCENAS + "fondo-damasco-color.webp";
   }
 
   // Puertas: el paisaje va detrás y cada hoja lleva una inicial; la ventana es un hueco real en el papel
@@ -61,8 +65,8 @@
       '<div class="puertas__hoja puertas__hoja--izq"><div class="puertas__papel"><b></b></div></div>' +
       '<div class="puertas__hoja puertas__hoja--der"><div class="puertas__papel"><b></b></div></div>';
     paisaje = Array.prototype.slice.call(tarjeta.querySelectorAll("img"));
-    paisaje[0].src = RAIZ_IMG + "escenas/" + (window.CONTENIDO_TINTA ? "i-montes" : "t-montes") + ".webp";
-    paisaje[1].src = RAIZ_IMG + "escenas/" + (window.RAMO || (window.CONTENIDO_TINTA ? "i-ramo" : "t-ramo")) + ".webp";
+    paisaje[0].src = ESCENAS + (window.CONTENIDO_TINTA ? "i-montes" : "t-montes") + ".webp";
+    paisaje[1].src = ESCENAS + (window.RAMO || (window.CONTENIDO_TINTA ? "i-ramo" : "t-ramo")) + ".webp";
     var mono = sello.querySelector(".sello__mono"), letras = tarjeta.querySelectorAll("b");
     if (mono) { letras[0].textContent = mono.firstChild.textContent; letras[1].textContent = mono.lastChild.textContent; }
     if (html.dataset.lacre === "iniciales") {
@@ -74,7 +78,7 @@
       var lacre = new Image();
       lacre.className = "puertas__lacre";
       lacre.alt = "";
-      lacre.src = RAIZ_IMG + "escenas/" + html.dataset.lacre + ".webp";
+      lacre.src = ESCENAS + html.dataset.lacre + ".webp";
       tarjeta.lastChild.appendChild(lacre);
       paisaje.push(lacre);
     }
