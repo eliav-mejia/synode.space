@@ -1,0 +1,29 @@
+/* Ubicaciones de las plantillas (js/plantilla.js): patio, casa con jardín y playa. El cielo es CSS y el texto va sobre él. */
+.escena--sitio { height: 300vh; }
+.escena--sitio .escena__escenario {
+  background: linear-gradient(transparent 6%, var(--cielo, rgba(246, 190, 150, .42)) 34%, var(--cielo-bajo, rgba(249, 181, 110, .55)) 56%, transparent 92%);
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent);
+}
+.escena--sitio .capa--ancha { width: clamp(162vh, 100vw, 190vh); }
+[data-sitio="patio"] .escena--sitio { --cielo: rgba(168, 205, 214, .55); --cielo-bajo: rgba(244, 232, 205, .7); }
+[data-sitio="patio"] .escena--sitio .capa--ancha { width: clamp(212vh, 104vw, 250vh); bottom: -2vh; }
+[data-sitio="playa"] .escena--sitio { --cielo: rgba(246, 205, 170, .5); --cielo-bajo: rgba(250, 196, 140, .6); }
+.escena--sitio .escena__texto { padding-top: clamp(26px, 7vh, 80px); }
+.escena--sitio .escena__texto::before { top: 0; height: 42vh; }
+.escena--sitio .lugar__nombre { font-size: clamp(2.2rem, min(8vw, 8.5vh), 4.6rem); }
+.escena--sitio .encabezado__script { margin-bottom: .2em; }
+.escena--sitio .boton { margin-top: 1em; }
+
+/* Las ubicaciones están pintadas en color: a pluma se viran a índigo */
+[data-variante="tinta"] .escena--sitio { --cielo: rgba(190, 200, 232, .4); --cielo-bajo: rgba(214, 220, 240, .5); }
+[data-variante="tinta"] .escena--sitio .capa.lista { filter: grayscale(1) contrast(1.1) brightness(1.12) sepia(1) hue-rotate(188deg) saturate(1.5); }
+
+/* Teléfono horizontal: el texto a la izquierda sobre papel y el lugar a la derecha */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .escena--sitio { --cx: 26%; }
+  .escena--sitio .escena__texto { right: 52%; padding: 0 12px 0 24px; align-content: center; background: linear-gradient(90deg, var(--papel) 78%, transparent); }
+  .escena--sitio .escena__texto::before { content: none; }
+}
+
+/* Encabezados del menú de la demo */
+.variantes__grupo { padding: 12px 12px 4px; font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--terracota); }

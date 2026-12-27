@@ -45,8 +45,8 @@
   };
   var consulta = new URLSearchParams(location.search);
   window.PLANTILLA_ABIERTA = consulta.has("vista");
-  // Demostración: vista previa del editor, «Ver demo» o la plantilla sin datos. Los enlaces para invitados no llevan menú de estilos.
-  var demo = consulta.has("demo") || consulta.has("vista") || !crudo;
+  // Demostración: «Ver demo» o la plantilla sin datos. Los enlaces para invitados ni la vista previa del editor llevan menú de opciones.
+  var demo = consulta.has("demo") || !crudo;
 
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function txt(s, v) { $$(s).forEach(function (e) { e.textContent = v; }); }
@@ -59,7 +59,39 @@
   function inicial(n) { return Array.from(n.trim())[0] ? Array.from(n.trim())[0].toUpperCase() : ""; }
   function mapa(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
 
+  // Flor elegida: las mismas tres piezas del ave del paraíso, en color y a pluma (arte/ramos.mjs)
+  var ESCENAS = "../../img/escenas/";
+  function ponerFlor(flor) {
+    [[".capa--tallos", "tallos"], [".capa--pintura", "pintura"], [".historia__ramo", "ramo"]].forEach(function (x) {
+      var i = document.querySelector(x[0]), ave = flor === "ave";
+      if (!i) return;
+      i.dataset.tinta = ESCENAS + (ave ? "i-" + x[1] : "f-" + flor + "-" + x[1] + "-i") + ".webp";
+      i.src = window.CONTENIDO_TINTA ? i.dataset.tinta : ESCENAS + (ave ? "t-" + x[1] : "f-" + flor + "-" + x[1]) + ".webp";
+    });
+  }
+  // Ubicación elegida: la casona virreinal ya está en la página; las demás cambian sus capas y llevan el texto en el cielo
+  function ponerSitio(sitio, flor) {
+    var e = document.getElementById("lugar"), ave = flor === "ave";
+    var capas = { patio: [[ave ? "c-patio" : "s-patio", 2700, 900, -1]], jardin: [[ave ? "r-casa" : "s-casa", 1920, 1200, 2], [ave ? "r-mesa" : "s-mesa", 1920, 1200, 0, .05]], playa: [["s-playa", 1920, 1200, -1]] }[sitio];
+    if (!e || !capas) return;
+    e.classList.remove("escena--arco");
+    e.classList.add("escena--sitio");
+    var c = e.querySelector(".capas"), t = e.querySelector(".escena__texto");
+    c.className = "capas"; c.removeAttribute("data-zoom"); c.textContent = "";
+    capas.forEach(function (x) {
+      var i = document.createElement("img");
+      i.className = "capa capa--ancha"; i.alt = ""; i.width = x[1]; i.height = x[2]; i.loading = "lazy";
+      i.dataset.capa = ""; i.dataset.y = x[3]; if (x[4]) i.dataset.s = x[4];
+      i.src = ESCENAS + x[0] + ".webp";
+      c.appendChild(i);
+    });
+    t.classList.remove("escena__texto--arco");
+    [".0 .36", ".36 .68", ".68 1.01"].forEach(function (f, i) { if (t.children[i]) t.children[i].dataset.fase = f; });
+  }
+
   function aplicar() {
+    var elige = window.ELECCION || { flor: "ave", sitio: "virreinal" };
+    ponerFlor(elige.flor); ponerSitio(elige.sitio, elige.flor);
     document.title = uno + " & " + dos + " · Nuestra boda";
     var ia = inicial(uno), ib = inicial(dos);
     txt(".nombres__uno", uno); txt(".nombres__dos", dos);

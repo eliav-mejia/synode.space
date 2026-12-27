@@ -13,7 +13,8 @@ const focos = () => HILOS.flatMap(([a, b, c]) => Array.from({ length: 8 }, (_, i
 const VELAS_F = [[596, 1132, 30, 84], [690, 1144, 26, 58], [900, 1138, 30, 84], [1530, 1138, 30, 84], [1762, 1144, 26, 58], [1846, 1132, 30, 84]];
 const VELAS_M = [[950, 1386, 92, 250], [1452, 1386, 92, 236]], VOTIVAS = [[1046, 1418], [1356, 1420], [760, 1400], [1640, 1402]];
 
-export function casa() {
+// aves = false: sin aves del paraíso, para combinar con cualquier flor de las plantillas
+export function casa(aves = true) {
   const L = new Lienzo(2400, 1500, 311); L.def(FINO);
   const ORO = ["#7C6A2E", "#A08336", "#C79E45", "#E3BE62", "#F2D88C"], SETO = ["#2F4528", "#3E5A30", "#55733B", "#7C8D4A"];
   let s = "";
@@ -80,7 +81,7 @@ export function casa() {
     s += `<path d="M${x - 230} 1150V1182Q${x} 1232 ${x + 230} 1182V1150Z" fill="#8A4E22"/><ellipse cx="${x}" cy="1150" rx="230" ry="36" fill="#C58446"/><ellipse cx="${x - 30}" cy="1144" rx="170" ry="20" fill="#E2A766" opacity=".6"/>`;
     [-150, -60, 60, 150].forEach((d) => { s += `<ellipse cx="${x + d}" cy="1164" rx="36" ry="7" fill="#F5EBDA"/><path d="M${x + d - 16} 1163Q${x + d} 1148 ${x + d + 18} 1163Z" fill="#AE3A2B"/>`; });
     [-24, 4, 30].forEach((d) => { s += `<path d="M${x + d - 13} 1146V1116Q${x + d} 1108 ${x + d + 13} 1116V1146Z" fill="#B98635"/>` + R(x + d - 9, 1114, 6, 30, "#F0CD7F", .8); });
-    s += ramillete(L, x, 1080, 66, 38, 20, { aves: [[-6, -42, 70, m ? -8 : 8, m]], n: 13, ramas: 10, espigas: 5 });
+    s += ramillete(L, x, 1080, 66, 38, 20, { aves: aves ? [[-6, -42, 70, m ? -8 : 8, m]] : [], n: 13, ramas: 10, espigas: 5 });
     [-1, 0, 1].forEach((d) => { s += silla(L, x + d * 140, 1262, 152); });
   });
   VELAS_F.forEach((v) => { s += vela(...v); });
@@ -103,7 +104,7 @@ function copa(x, y, h, c, luz, osc) {
   return s + `<ellipse cx="${x}" cy="${f(b)}" rx="${f(w)}" ry="${f(h * .04)}" fill="${luz}" fill-opacity=".6" stroke="${luz}" stroke-width="3"/>` + T(`M${f(x - w * .72)} ${f(b + h * .06)}Q${f(x - w * .92)} ${f(b + h * .26)} ${f(x - w * .55)} ${f(b + h * .42)}`, "#fff", 5, .65);
 }
 
-export function mesa() {
+export function mesa(aves = true) {
   const L = new Lienzo(2400, 1500, 419); L.def(FINO);
   // Tablero redondo de madera
   const tab = "M300 1500C330 1350 720 1262 1200 1262C1680 1262 2070 1350 2100 1500Z"; let s = "";
@@ -123,7 +124,7 @@ export function mesa() {
   for (let i = 0; i < 17; i++) { const a = Math.PI * (.95 + i / 16 * 1.1); s += rama(L, 1200 + Math.cos(a) * 90, 1196 + Math.sin(a) * 60, a, L.r(90, 150), L.e([0, 1, 1])); }
   for (let i = 0; i < 12; i++) { const a = Math.PI * (1.04 + i / 11 * .92); s += espiga(L, 1200 + Math.cos(a) * 80, 1180 + Math.sin(a) * 60, a, L.r(150, 215)); }
   s += T("M1190 1280Q1180 1120 1160 1010", "#5E8045", 13) + T("M1187 1280Q1177 1120 1157 1010", "#A9BE72", 4, .7) + T("M1240 1270Q1290 1140 1300 1060", "#5E8045", 10);
-  s += ave(L, 1290, 1026, 118, 16) + ave(L, 1156, 966, 172, -6, false);
+  s += aves ? ave(L, 1290, 1026, 118, 16) + ave(L, 1156, 966, 172, -6, false) : cala(L, 1156, 1000, 78, -8) + cala(L, 1296, 1040, 66, 14) + rama(L, 1220, 1130, -1.5, 170, 1);
   s += florero(1110, 1380, 92, 118) + florero(1252, 1366, 74, 108) + florero(1300, 1394, 74, 114) + florero(1190, 1412, 96, 118);
   [[1082, 1226, 1.9], [1330, 1220, 1], [1216, 1252, 2.2], [1150, 1130, 4], [1260, 1140, 5.2]].forEach(([x, y, a]) => { for (let i = 0; i < 4; i++) s += hoja(L, x, y, a + i * .8, 62, i % 3); });
   s += T("M1300 1290Q1350 1180 1374 1140", "#7D9A54", 9) + cala(L, 1392, 1084, 62, 24);

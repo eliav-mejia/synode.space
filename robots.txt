@@ -1,6 +1,6 @@
+# /bodas/ no se bloquea aquí: sus páginas llevan noindex, y el buscador tiene que poder leerlo
 User-agent: *
 Allow: /
-Disallow: /bodas/
 Disallow: /planeacion/
 Disallow: /plantillas/vista/
 Disallow: /save-the-date/vista/

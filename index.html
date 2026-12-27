@@ -11,18 +11,18 @@
         location.replace("bodas/2027/0001-alejandra-y-eliav/" + location.search + location.hash);
     })();
   </script>
-  <title>Invitaciones de boda digitales y planeador · Synode</title>
-  <meta name="description" content="Planea tu boda gratis con presupuesto y fechas. Con Premium, por $380 MXN en pago único: invitados en la nube, confirmaciones, mesas y plantillas de invitación.">
+  <title>Invitaciones de boda: personaliza y planea tu boda · Synode</title>
+  <meta name="description" content="Personaliza tu invitación de boda digital y planea tu boda gratis en un solo lugar: invitados, confirmaciones, mesas, presupuesto y fechas importantes.">
   <link rel="canonical" href="https://synode.space/">
-  <meta name="theme-color" content="#F7F2E8">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="Synode">
   <meta property="og:url" content="https://synode.space/">
-  <meta property="og:title" content="Tu boda merece una invitación que se abra como un regalo">
-  <meta property="og:description" content="Plantillas de invitación, invitados en la nube, confirmaciones y mesas. Pago único de $380 MXN.">
+  <meta property="og:title" content="Invitaciones de boda: personaliza y planea tu boda">
+  <meta property="og:description" content="Personaliza tu invitación de boda digital y planea tu boda gratis en un solo lugar: invitados, confirmaciones, mesas, presupuesto y fechas importantes.">
   <meta property="og:image" content="https://synode.space/img/plantillas/vintage.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F2E8">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":"https://synode.space/#org","name":"Synode","url":"https://synode.space/"},
-    {"@type":"Product","name":"Synode Premium","description":"Plantillas de invitación de boda digital, lista de invitados en la nube, confirmación con enlaces personales y acomodo de mesas.","brand":{"@id":"https://synode.space/#org"},"image":"https://synode.space/img/plantillas/vintage.webp","offers":{"@type":"Offer","price":"380.00","priceCurrency":"MXN","availability":"https://schema.org/InStock","url":"https://synode.space/#precio"}}
+    {"@type":"WebApplication","name":"Synode","url":"https://synode.space/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"es-MX","isAccessibleForFree":true,"description":"Invitaciones de boda digitales para personalizar y software gratuito para planear tu boda: invitación digital, lista de invitados, confirmación con enlaces personales, acomodo de mesas, presupuesto y fechas.","publisher":{"@id":"https://synode.space/#org"},"image":"https://synode.space/img/plantillas/vintage.webp"}
   ]}
   </script>
   <style>
@@ -65,23 +65,19 @@
     .pasos li { counter-increment: p; }
     .pasos li::before { content: counter(p); display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 8px; border: 1px solid var(--acento); border-radius: 50%; color: var(--acento); font-family: var(--display); }
     .pasos b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.2rem; }
-    .precio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; padding: clamp(24px, 5vw, 46px); border-radius: 16px; background: var(--tinta); color: var(--papel); }
-    .planes { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr) minmax(0, .8fr); gap: 16px; align-items: stretch; }
-    .planes .ficha ul { margin: 0 0 16px; padding-left: 1.1em; color: var(--suave); }
-    .monto-chico { margin: 2px 0 12px !important; color: var(--tinta) !important; font-family: var(--display); font-size: 1.8rem; }
-    .precio h2 { margin: 0 0 8px; font-family: var(--display); font-weight: 500; font-size: clamp(1.9rem, 4vw, 2.7rem); }
-    .monto { margin: 6px 0 16px; font-family: var(--display); font-size: clamp(2.7rem, 7vw, 4.2rem); line-height: 1; }
-    .monto small { display: block; margin-top: 6px; font-family: var(--texto); font-size: 1.1rem; }
-    .precio ul { margin: 0; padding-left: 1.1em; }
-    .precio li { margin-bottom: 6px; }
+    .oferta { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; }
+    .libre { padding: clamp(24px, 5vw, 46px); border-radius: 16px; background: var(--tinta); color: var(--papel); }
+    .libre h2 { margin: 0 0 14px; font-family: var(--display); font-weight: 500; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; }
+    .libre ul { margin: 0 0 22px; padding-left: 1.1em; }
+    .libre li { margin-bottom: 6px; }
+    .ficha .desde { margin-top: 14px; font-size: .95rem; font-style: italic; }
     details { padding: 12px 0; border-bottom: 1px solid var(--linea); }
     summary { cursor: pointer; font-family: var(--display); font-size: 1.14rem; }
     details p { margin: 8px 0 0; color: var(--suave); }
     footer { padding-block: 26px; border-top: 1px solid var(--linea); background: var(--claro); color: var(--suave); }
     footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; }
-    @media (max-width: 980px) { .planes { grid-template-columns: 1fr; } }
     @media (max-width: 820px) {
-      .hero .ancho, .precio, .planes { grid-template-columns: 1fr; }
+      .hero .ancho, .oferta { grid-template-columns: 1fr; }
       .duo { min-height: 104vw; max-height: 520px; }
     }
   </style>
@@ -90,7 +86,7 @@
 <header class="barra"><div class="ancho">
   <a class="logo" href="./">Synode</a>
   <nav aria-label="Principal">
-    <a href="#incluye">Qué incluye</a><a href="#plantillas">Plantillas</a><a href="save-the-date/">Save the date</a><a href="#precio">Precio</a>
+    <a href="#incluye">Qué incluye</a><a href="#plantillas">Plantillas</a><a href="save-the-date/">Save the date</a><a href="#precio">Uso gratuito</a>
     <a class="btn chico" href="plantillas/">Crear invitación</a>
   </nav>
 </div></header>
@@ -98,16 +94,16 @@
 <main>
   <section class="hero"><div class="ancho">
     <div>
-      <p class="volada">Invitaciones de boda digitales</p>
-      <h1>Una invitación que se abre <em>como un regalo</em></h1>
-      <p class="sub">Elige una plantilla o cotiza un diseño a tu medida. Envía un enlace personal a cada invitado y organiza tu boda desde un solo panel.</p>
-      <div class="cta"><a class="btn" href="plantillas/">Crear mi invitación</a><a class="btn sec" href="planeacion/">Planear gratis</a><a class="btn sec" href="bodas/2027/0001-alejandra-y-eliav/">Ver una invitación real</a></div>
+      <p class="volada">Software gratuito para tu boda</p>
+      <h1>Planea tu boda gratis, <em>de la invitación a la última mesa</em></h1>
+      <p class="sub">Crea tu invitación digital, envía un enlace personal a cada invitado y organiza confirmaciones, mesas y presupuesto desde un solo panel. Es de uso gratuito.</p>
+      <div class="cta"><a class="btn" href="plantillas/">Crear mi invitación gratis</a><a class="btn sec" href="planeacion/">Abrir el planeador</a><a class="btn sec" href="bodas/2027/0001-alejandra-y-eliav/">Ver una invitación real</a></div>
     </div>
     <div class="duo" aria-hidden="true"><img src="img/plantillas/sello.webp" alt="" width="360" height="480"><img src="img/plantillas/vintage.webp" alt="" width="360" height="480"></div>
   </div></section>
 
   <section class="bloque" id="incluye"><div class="ancho">
-    <div class="cabeza"><h2>Todo lo de tu boda, en un solo lugar</h2><p>De la primera invitación al acomodo de la última mesa.</p></div>
+    <div class="cabeza"><h2>Todo lo de tu boda, en un solo lugar</h2><p>Todas las herramientas son de uso gratuito.</p></div>
     <div class="rejilla">
       <article class="ficha"><h3>Invitación animada</h3><p>Sello que se abre, escenas ilustradas, cuenta regresiva, ubicación y calendario.</p></article>
       <article class="ficha"><h3>Enlaces personales</h3><p>Cada invitado ve su nombre al abrir y lo encuentra listo al confirmar.</p></article>
@@ -119,7 +115,7 @@
   </div></section>
 
   <section class="bloque alterno" id="plantillas"><div class="ancho">
-    <div class="cabeza"><h2>Elige tu estilo</h2><p>Toca una plantilla, responde una encuesta breve y mira tu invitación en vivo.</p></div>
+    <div class="cabeza"><h2>Arma tu invitación</h2><p>Elige cómo se abre, su estilo, su flor y la ubicación, y mírala en vivo. Empieza con una de estas y cambia lo que quieras.</p></div>
     <div class="plantillas">
       <a class="plantilla" href="plantillas/?estilo=sello"><img src="img/plantillas/sello.webp" alt="Plantilla Papel prensado" width="360" height="480" loading="lazy"><b>Papel prensado</b></a>
       <a class="plantilla" href="plantillas/?estilo=mosaico"><img src="img/plantillas/mosaico.webp" alt="Plantilla Mosaico" width="360" height="480" loading="lazy"><b>Mosaico</b></a>
@@ -134,76 +130,50 @@
   <section class="bloque"><div class="ancho">
     <div class="cabeza"><h2>Dos caminos, el mismo cuidado</h2></div>
     <div class="caminos">
-      <article class="ficha"><h3>Plantilla incluida</h3><p>Incluida en Premium. Escribe tus datos, mírala en vivo y compártela con enlaces personales.</p></article>
-      <article class="ficha"><h3>Diseño personalizado</h3><p>Partimos de tu historia, tu lugar y tus colores para crear una invitación propia. Se cotiza aparte según tu proyecto.</p></article>
+      <article class="ficha"><h3>Plantilla gratuita</h3><p>Escribe tus datos, mírala en vivo y compártela con enlaces personales.</p></article>
+      <article class="ficha"><h3>Diseño personalizado</h3><p>Partimos de tu historia, tu lugar y tus colores para crear una invitación propia. Se cotiza según tu proyecto.</p></article>
     </div>
   </div></section>
 
   <section class="bloque alterno"><div class="ancho">
     <div class="cabeza"><h2>Lista en tres pasos</h2></div>
     <ol class="pasos">
-      <li><b>Elige</b>Una plantilla o un diseño a tu medida.</li>
-      <li><b>Personaliza</b>Responde la encuesta con nombres, fecha, lugar y detalles.</li>
+      <li><b>Elige</b>La apertura, el estilo, la flor y la ubicación.</li>
+      <li><b>Personaliza</b>Escribe sus nombres, la fecha, el lugar y los detalles.</li>
       <li><b>Comparte</b>Envía su enlace a cada invitado y recibe sus confirmaciones.</li>
     </ol>
   </div></section>
 
   <section class="bloque" id="precio"><div class="ancho">
-    <div class="cabeza"><h2>Empieza gratis, activa lo que necesitas</h2></div>
-    <div class="planes">
-      <article class="ficha">
-        <h3>Gratis</h3>
-        <p class="monto-chico">$0</p>
+    <div class="cabeza"><h2>Úsalo gratis, de principio a fin</h2><p>Abre el planeador y empieza hoy. Si quieres una invitación única, la diseñamos contigo.</p></div>
+    <div class="oferta">
+      <div class="libre">
+        <h2>Software de uso gratuito</h2>
         <ul>
-          <li>Resumen de tu boda</li>
-          <li>Presupuesto</li>
-          <li>Fechas importantes</li>
-          <li>Vista previa de las plantillas</li>
-        </ul>
-        <a class="btn sec" href="planeacion/">Abrir panel</a>
-      </article>
-      <div class="precio">
-        <div>
-          <h2>Synode Premium</h2>
-          <p class="monto">$380 <small>MXN · pago único</small></p>
-          <p>Sin mensualidades.</p>
-          <a class="btn claro" data-comprar href="https://buy.stripe.com/00waEW4Vxgv0gq338Ddby00" rel="noopener">Comprar Premium</a>
-          <p class="acepta">Al comprar aceptas los <a href="terminos/">Términos</a>, la <a href="reembolsos/">Política de reembolso</a> (7 días) y el <a href="aviso-de-privacidad/">Aviso de privacidad</a>.</p>
-        </div>
-        <ul>
-          <li>Todo lo gratuito</li>
-          <li>Invitados en la nube</li>
+          <li>Plantillas de invitación</li>
+          <li>Lista de invitados e importación de contactos</li>
           <li>Confirmación con enlaces personales</li>
           <li>Acomodo de mesas con render 3D</li>
-          <li>Importación de contactos</li>
-          <li>Plantillas de invitación incluidas</li>
+          <li>Presupuesto y fechas importantes</li>
         </ul>
+        <a class="btn claro" href="planeacion/">Empezar gratis</a>
       </div>
       <article class="ficha">
-        <h3>Personalizada</h3>
-        <p class="monto-chico">Cotización</p>
-        <p>Una invitación diseñada desde cero con tu historia, tu lugar y tus colores.</p>
+        <h3>Invitación personalizada</h3>
+        <p>Una invitación diseñada desde cero con tu historia, tu lugar y tus colores. Se realiza bajo cotización.</p>
+        <p class="desde">Desde 169 €</p>
       </article>
     </div>
   </div></section>
 
   <section class="bloque alterno"><div class="ancho" style="max-width:820px">
     <div class="cabeza"><h2>Preguntas frecuentes</h2></div>
-    <details><summary>¿Qué puedo usar gratis?</summary><p>Resumen, presupuesto y fechas importantes. También puedes llenar la encuesta y ver tu invitación antes de comprar.</p></details>
-    <details><summary>¿Qué activa el pago de $380?</summary><p>Invitados en la nube, confirmaciones con enlaces personales, acomodo de mesas, importación de contactos y las plantillas de invitación.</p></details>
-    <details><summary>¿La invitación personalizada está incluida?</summary><p>No. Las plantillas están incluidas y el diseño personalizado se cotiza aparte.</p></details>
+    <details><summary>¿De verdad es gratis?</summary><p>Sí. El planeador, la lista de invitados, las confirmaciones, el acomodo de mesas y las plantillas de invitación son de uso gratuito.</p></details>
+    <details><summary>¿Qué se cotiza aparte?</summary><p>Solo la invitación personalizada, diseñada desde cero para tu boda.</p></details>
     <details><summary>¿Cómo confirman mis invitados?</summary><p>Abren su enlace personal, llenan un formulario breve y la respuesta se envía a tu WhatsApp o correo.</p></details>
-    <details><summary>¿Es un cobro mensual?</summary><p>No. Synode Premium es un pago único de $380 MXN, procesado de forma segura por Stripe.</p></details>
     <details><summary>¿Puedo importar mis contactos?</summary><p>Sí. Puedes subir un archivo de contactos de iPhone, Mac, iCloud o Android, con foto, teléfono y correo opcionales.</p></details>
   </div></section>
 </main>
-
-<script src="js/nube-config.js"></script>
-<script>
-  /* Con la nube activa, la compra pasa por el panel para quedar ligada a una cuenta */
-  if (window.SYNODE_NUBE && SYNODE_NUBE.url && SYNODE_NUBE.anonKey)
-    document.querySelectorAll("[data-comprar]").forEach(function (a) { a.href = "planeacion/#invitados"; });
-</script>
 
 <footer><div class="ancho"><span>© 2026 Synode</span><nav aria-label="Legal" style="display:flex;flex-wrap:wrap;gap:4px 18px"><a href="aviso-de-privacidad/">Aviso de privacidad</a> <a data-lm-cookies href="politica-de-cookies.html">Política de cookies</a><a href="terminos/">Términos</a><a href="reembolsos/">Reembolsos</a></nav></div></footer>
 </body>

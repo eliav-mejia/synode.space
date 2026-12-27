@@ -11,7 +11,8 @@ const VENTANAS = [[470, 590, 210, 200], [2320, 590, 210, 200], [1030, 610, 110, 
 const VELAS = [[1112, 962, 34, 92], [1152, 978, 40, 72], [1888, 962, 34, 92], [1848, 978, 40, 72], [1010, 990, 44, 128], [1990, 990, 44, 128], [960, 996, 38, 92], [2040, 996, 38, 92]];
 const REMATE = "M980 452H1080V420H1124Q1130 352 1190 350Q1252 350 1262 412H1290Q1310 268 1500 266Q1690 268 1710 412H1738Q1748 350 1810 350Q1870 352 1876 420H1920V452H2020";
 
-export function patio() {
+// aves = false: los arreglos van sin aves del paraíso, para combinar con cualquier flor de las plantillas
+export function patio(aves = true) {
   const L = new Lienzo(3000, 1000, 203); L.def(FINO);
   const VERDE = ["#4E6A3A", "#6B8544", "#8FA052", "#B9B25F", "#DCC66F"], SETO = ["#2C4A2A", "#3A5E33", "#4B733C", "#66894A"];
   // Árboles detrás
@@ -97,11 +98,11 @@ export function patio() {
   L.add(`<g filter="url(#fino)">${s}</g>`);
   // Flores: racimo alto a la izquierda, menor a la derecha, y ramos al pie
   const A1 = [[-40, -70, 92, -8, true], [44, -84, 100, 10], [-96, -10, 74, -50, true], [120, -62, 76, 30]], A2 = [[-20, -66, 84, -14, true], [40, -62, 88, 12], [76, 0, 64, 52]];
-  L.add(`<g filter="url(#fino)">${ramillete(L, 1186, 500, 112, 116, 31, { aves: A1, n: 30, ramas: 16, cuelga: 9, abajo: true })}${ramillete(L, 1850, 596, 78, 88, 27, { aves: A2, n: 20, ramas: 13, cuelga: 7, abajo: true })}</g>`);
+  L.add(`<g filter="url(#fino)">${ramillete(L, 1186, 500, 112, 116, 31, { aves: aves ? A1 : [], n: 30, ramas: 16, cuelga: 9, abajo: true })}${ramillete(L, 1850, 596, 78, 88, 27, { aves: aves ? A2 : [], n: 20, ramas: 13, cuelga: 7, abajo: true })}</g>`);
   s = "";
   [[1060, 900, 1, true], [1940, 900, 1, false]].forEach(([x, y, e, m]) => {
     s += `<path d="M${x - 34} ${y + 26}C${x - 52} ${y + 60} ${x - 30} ${y + 92} ${x - 24} ${y + 100}H${x + 24}C${x + 30} ${y + 92} ${x + 52} ${y + 60} ${x + 34} ${y + 26}Z" fill="#E9DCC6"/><path d="M${x + 8} ${y + 26}H${x + 34}C${x + 52} ${y + 60} ${x + 30} ${y + 92} ${x + 24} ${y + 100}H${x + 6}C${x + 24} ${y + 70} ${x + 18} ${y + 46} ${x + 8} ${y + 26}Z" fill="#B49F80" opacity=".6"/>`;
-    s += ramillete(L, x, y, 60, 44, 23, { aves: [[-20, -44, 72, -12, true], [26, -46, 76, 14, false]], n: 14, ramas: 11, cuelga: 4 });
+    s += ramillete(L, x, y, 60, 44, 23, { aves: aves ? [[-20, -44, 72, -12, true], [26, -46, 76, 14, false]] : [], n: 14, ramas: 11, cuelga: 4 });
   });
   VELAS.forEach((v) => { s += vela(...v); });
   L.add(`<g filter="url(#fino)">${s}</g>`);

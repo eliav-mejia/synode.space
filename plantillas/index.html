@@ -3,9 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Crea tu invitación de boda digital · Plantillas Synode</title>
-  <meta name="description" content="Elige una de seis plantillas de invitación de boda digital, responde una encuesta breve y mira tu invitación en vivo. Incluidas en Synode Premium por $380 MXN.">
+  <title>Personaliza tu invitación de boda digital gratis · Synode</title>
+  <meta name="description" content="Invitaciones de boda digitales para personalizar: elige la apertura, el estilo, la flor y la ubicación, escribe tus datos y comparte el enlace.">
   <link rel="canonical" href="https://synode.space/plantillas/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Synode">
+  <meta property="og:url" content="https://synode.space/plantillas/">
+  <meta property="og:title" content="Personaliza tu invitación de boda digital gratis">
+  <meta property="og:description" content="Invitaciones de boda digitales para personalizar: elige la apertura, el estilo, la flor y la ubicación, escribe tus datos y comparte el enlace.">
+  <meta property="og:image" content="https://synode.space/img/plantillas/vintage.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F7F2E8">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,16 +22,24 @@
   <link rel="stylesheet" href="../css/marca.css">
   <style>
     .editor { padding: 34px 0 70px; }
-    .pasos { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 22px; padding: 0; list-style: none; color: var(--suave); }
-    .pasos li[aria-current="step"] { color: var(--acento); font-weight: 700; }
-    .estilos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 14px; }
+    .pasos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+    .pasos button { padding: 7px 14px; border: 1px solid var(--linea); border-radius: 99px; background: var(--claro); color: var(--suave); font: inherit; line-height: 1.2; cursor: pointer; }
+    .pasos button:hover { border-color: var(--acento); }
+    .pasos [aria-current="step"] { border-color: var(--acento); color: var(--acento); font-weight: 700; }
+    .pasos .hecho::after { content: " ✓"; }
+    .paso h2:focus { outline: none; }
+    .paso h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 500; font-size: 1.7rem; }
+    .paso > p { margin: 0 0 16px; color: var(--suave); }
+    .estilos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 158px), 1fr)); gap: 12px; }
+    .resumen { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; margin: 0; }
+    .resumen dt { color: var(--suave); } .resumen dd { margin: 0; }
     .estilo { display: grid; gap: 8px; padding: 8px 8px 12px; text-align: left; border: 1px solid var(--linea); border-radius: 12px; background: var(--claro); color: inherit; font: inherit; cursor: pointer; }
     .estilo:hover { border-color: var(--acento); }
     .estilo[aria-pressed="true"] { border-color: var(--acento); box-shadow: 0 0 0 2px #EBCDBE; }
     .estilo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 7px; background: var(--sombra); }
     .estilo b { font-family: var(--display); font-weight: 500; font-size: 1.15rem; padding: 0 4px; }
     .estilo span { padding: 0 4px; color: var(--suave); line-height: 1.2; }
-    .trabajo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 430px); gap: 24px; align-items: start; }
+    .trabajo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 410px); gap: 24px; align-items: start; }
     @media (max-width: 900px) { .trabajo { grid-template-columns: 1fr; } }
     .vista { position: sticky; top: 14px; }
     @media (max-width: 900px) { .vista { position: static; } }
@@ -40,34 +56,60 @@
     .enlaces { display: grid; gap: 6px; margin-top: 12px; }
     .enlace { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 7px; background: #fff; }
     .enlace span { min-width: 0; overflow-wrap: anywhere; }
-    .premium { margin-top: 18px; padding: 18px; border-radius: 12px; background: var(--tinta); color: #F7F2E8; }
-    .premium h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 500; }
-    .premium p { margin: 0 0 12px; }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
 <header class="barra"><div class="ancho">
   <a class="logo" href="../">Synode</a>
-  <nav aria-label="Principal"><a href="../#incluye">Qué incluye</a><a href="../#precio">Precio</a></nav>
+  <nav aria-label="Principal"><a href="../#incluye">Qué incluye</a><a href="../save-the-date/">Save the date</a></nav>
 </div></header>
 
 <main class="editor"><div class="ancho">
   <h1 class="titulo">Crea tu invitación</h1>
-  <ol class="pasos">
-    <li data-paso="1">1. Elige un estilo</li>
-    <li data-paso="2">2. Responde la encuesta</li>
-    <li data-paso="3">3. Activa y comparte</li>
+  <ol class="pasos" id="pasos">
+    <li><button type="button" data-ir="1">1. Apertura</button></li>
+    <li><button type="button" data-ir="2">2. Estilo</button></li>
+    <li><button type="button" data-ir="3">3. Flor</button></li>
+    <li><button type="button" data-ir="4">4. Ubicación</button></li>
+    <li><button type="button" data-ir="5">5. Tus datos</button></li>
+    <li><button type="button" data-ir="6">6. Tu invitación</button></li>
   </ol>
 
-  <section id="paso-1" aria-label="Elige un estilo">
-    <div class="estilos" id="estilos"></div>
-    <div class="acciones"><button class="btn" type="button" data-ir="2">Continuar con este estilo</button><a class="btn sec" data-demo target="_blank" rel="noopener">Ver demo</a></div>
-  </section>
-
-  <div class="trabajo" id="trabajo" hidden>
+  <div class="trabajo" id="trabajo">
     <div>
-      <form id="encuesta" autocomplete="off" hidden>
+      <section class="paso" data-panel="1" aria-labelledby="t1" hidden>
+        <h2 id="t1" tabindex="-1">¿Cómo se abre?</h2>
+        <p>Es lo primero que verán tus invitados. Tócala en la vista previa para abrirla.</p>
+        <div class="estilos" data-grupo="apertura" role="group" aria-labelledby="t1"></div>
+        <div class="acciones"><button class="btn" type="button" data-ir="2">Continuar</button></div>
+      </section>
+      <section class="paso" data-panel="2" aria-labelledby="t2" hidden>
+        <h2 id="t2" tabindex="-1">Elige el estilo</h2>
+        <p>Define el papel, los colores y la forma de ilustrar.</p>
+        <div class="estilos" data-grupo="estilo" role="group" aria-labelledby="t2"></div>
+        <div class="acciones"><button class="btn sec" type="button" data-ir="1">Atrás</button><button class="btn" type="button" data-ir="3">Continuar</button></div>
+      </section>
+      <section class="paso" data-panel="3" aria-labelledby="t3" hidden>
+        <h2 id="t3" tabindex="-1">Elige la flor</h2>
+        <p>Acompaña la portada y su historia.</p>
+        <div class="estilos" data-grupo="flor" role="group" aria-labelledby="t3"></div>
+        <div class="acciones"><button class="btn sec" type="button" data-ir="2">Atrás</button><button class="btn" type="button" data-ir="4">Continuar</button></div>
+      </section>
+      <section class="paso" data-panel="4" aria-labelledby="t4" hidden>
+        <h2 id="t4" tabindex="-1">Elige la ubicación</h2>
+        <p>La ilustración que más se parezca al lugar de la boda, y su dirección para el mapa.</p>
+        <div class="estilos" data-grupo="sitio" role="group" aria-labelledby="t4"></div>
+        <fieldset style="margin-top:18px"><legend>¿Dónde es la ceremonia?</legend><div class="campos">
+          <label class="campo"><span>Ciudad</span><input form="encuesta" name="ciudad" maxlength="60" placeholder="Ciudad de México"></label>
+          <label class="campo"><span>Lugar</span><input form="encuesta" name="lugar" maxlength="90" placeholder="Nombre del lugar"></label>
+          <label class="campo"><span>Dirección</span><input form="encuesta" name="direccion" maxlength="160" placeholder="Calle, colonia, ciudad"></label>
+        </div></fieldset>
+        <div class="acciones"><button class="btn sec" type="button" data-ir="3">Atrás</button><button class="btn" type="button" data-ir="5">Continuar</button></div>
+      </section>
+      <form class="paso" id="encuesta" data-panel="5" aria-labelledby="t5" autocomplete="off" hidden>
+        <h2 id="t5" tabindex="-1">Escribe sus datos</h2>
+        <p>Solo los nombres, la fecha y la hora son obligatorios.</p>
         <fieldset><legend>La pareja</legend><div class="campos">
           <label class="campo"><span>Primer nombre *</span><input name="uno" maxlength="40" required placeholder="Valeria"></label>
           <label class="campo"><span>Segundo nombre *</span><input name="dos" maxlength="40" required placeholder="Mateo"></label>
@@ -79,9 +121,6 @@
           <label class="campo"><span>Fecha *</span><input name="fecha" type="date" required></label>
           <label class="campo"><span>Hora *</span><input name="hora" type="time" value="13:00" required><small>Hora del centro de México.</small></label>
           <label class="campo"><span>Tipo de ceremonia</span><select name="tipo"><option>Ceremonia civil</option><option>Ceremonia religiosa</option><option>Ceremonia simbólica</option></select></label>
-          <label class="campo"><span>Ciudad</span><input name="ciudad" maxlength="60" placeholder="Ciudad de México"></label>
-          <label class="campo"><span>Lugar</span><input name="lugar" maxlength="90" placeholder="Nombre del lugar"></label>
-          <label class="campo"><span>Dirección</span><input name="direccion" maxlength="160" placeholder="Calle, colonia, ciudad"></label>
         </div></fieldset>
         <fieldset><legend>Recepción e itinerario</legend><div class="campos">
           <label class="campo"><span>Lugar de recepción</span><input name="lugarRecepcion" maxlength="90"></label>
@@ -103,77 +142,62 @@
         </div></fieldset>
         <p class="nota" id="error" role="alert" hidden></p>
         <div class="acciones">
-          <button class="btn sec" type="button" data-ir="1">Cambiar estilo</button>
-          <button class="btn" type="button" data-ir="3">Continuar</button>
+          <button class="btn sec" type="button" data-ir="4">Atrás</button>
+          <button class="btn" type="button" data-ir="6">Crear invitación</button>
         </div>
       </form>
 
-      <section id="paso-3" hidden aria-label="Activa tus enlaces">
-        <div id="sin-premium">
-          <div class="premium">
-            <h3>Tu invitación está lista para activarse</h3>
-            <p>Con Synode Premium, $380 MXN en pago único, obtienes tu plantilla, enlaces personales con confirmación, invitados en la nube y acomodo de mesas.</p>
-            <a class="btn claro" id="comprar" href="https://buy.stripe.com/00waEW4Vxgv0gq338Ddby00" rel="noopener">Activar Premium</a>
-            <p class="acepta">Al comprar aceptas los <a href="../terminos/">Términos</a>, la <a href="../reembolsos/">Política de reembolso</a> (7 días) y el <a href="../aviso-de-privacidad/">Aviso de privacidad</a>.</p>
-          </div>
-          <p class="nota">Tus respuestas quedan guardadas en este navegador.</p>
-        </div>
-        <div id="con-premium" hidden>
-          <fieldset><legend>Tu invitación</legend>
+      <section class="paso" data-panel="6" aria-labelledby="t6" hidden>
+        <h2 id="t6" tabindex="-1">Tu invitación está lista</h2>
+        <p>Copia el enlace y compártelo. Si después cambias algo, vuelve a copiarlo: los datos viajan dentro del enlace.</p>
+          <fieldset><legend>Lo que elegiste</legend><dl class="resumen" id="resumen"></dl></fieldset>
+          <fieldset><legend>Enlace para compartir</legend>
             <div class="acciones" style="margin-top:0">
               <button class="btn" type="button" id="copiar">Copiar enlace general</button>
               <a class="btn sec" id="abrir" target="_blank" rel="noopener">Abrir invitación</a>
             </div>
             <p class="nota" id="copiado" role="status"></p>
+            <p class="nota" id="sin-contacto" hidden>Falta un WhatsApp o correo: sin él, tus invitados no podrán enviar su confirmación. <button class="btn sec chico" type="button" data-ir="5">Agregarlo</button></p>
           </fieldset>
           <fieldset><legend>Enlaces personales</legend>
             <label class="campo"><span>Nombres de tus invitados, uno por renglón</span><textarea id="nombres" rows="5" placeholder="Familia López&#10;Ana Torres"></textarea></label>
             <small style="color:var(--suave)">Cada persona ve su nombre en la invitación y lo encuentra listo al confirmar.</small>
             <div class="enlaces" id="enlaces"></div>
           </fieldset>
-        </div>
-        <div class="acciones"><button class="btn sec" type="button" data-ir="2">Editar respuestas</button></div>
+        <p class="nota">Tus respuestas quedan guardadas en este navegador.</p>
+        <div class="acciones"><button class="btn sec" type="button" data-ir="5">Editar datos</button></div>
       </section>
     </div>
     <aside class="vista" aria-label="Vista previa"><iframe id="vista" title="Vista previa de tu invitación"></iframe>
-      <p class="nota">Cambia de estilo con el menú «Demo · Estilos» o <a data-demo target="_blank" rel="noopener">abre la demo en otra pestaña</a>.</p></aside>
+      <p class="nota"><a data-demo target="_blank" rel="noopener">Ver la demo completa en otra pestaña</a></p></aside>
   </div>
 </div></main>
 <footer class="pie-legal"><div class="ancho"><span>© 2026 Synode · México</span><nav aria-label="Legal"><a href="../aviso-de-privacidad/">Aviso de privacidad</a> <a data-lm-cookies href="../politica-de-cookies.html">Política de cookies</a><a href="../terminos/">Términos</a><a href="../reembolsos/">Reembolsos</a></nav></div></footer>
 
-<script src="../js/nube-config.js"></script>
+<script src="../js/opciones.js"></script>
 <script>
 (function () {
   "use strict";
-  var ESTILOS = [
-    { id: "sello", nombre: "Papel prensado", nota: "Algodón blanco con iniciales en relieve" },
-    { id: "mosaico", nombre: "Mosaico", nota: "Damasco a color que se abre en teselas" },
-    { id: "tinta", nombre: "Tinta índigo", nota: "Papel texturizado e ilustraciones a pluma" },
-    { id: "prensado-indigo", nombre: "Prensado e índigo", nota: "Abre en algodón, contenido a pluma" },
-    { id: "vintage", nombre: "Vintage", nota: "Sepia, papel envejecido y lacre rojo" },
-    { id: "puertas", nombre: "Puertas de papel", nota: "Dos hojas con ventana que se abren a los lados" }
-  ];
-  var CLAVE = "synode-plantilla-borrador", $ = function (s) { return document.querySelector(s); };
-  var form = $("#encuesta"), estado = { estilo: "sello", datos: {} }, temporizador = null, turno = 0;
-  try { var g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.datos) estado = { estilo: ESTILOS.some(function (e) { return e.id === g.estilo; }) ? g.estilo : "sello", datos: g.datos }; } catch (e) {}
-  var pedido = new URLSearchParams(location.search).get("estilo");
-  if (ESTILOS.some(function (e) { return e.id === pedido; })) estado.estilo = pedido;
+  var O = window.OPCIONES, CLAVE = "synode-plantilla-borrador", $ = function (s) { return document.querySelector(s); };
+  var form = $("#encuesta"), estado = { elige: O.completar({}), datos: {} }, temporizador = null, turno = 0, paso = 0;
+  try { var g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.datos) estado = { elige: O.completar(g.elige || {}, g.estilo), datos: g.datos }; } catch (e) {}
+  // ?estilo=… son los enlaces de la página principal: una plantilla completa, o una opción suelta de cualquier grupo
+  var q = new URLSearchParams(location.search), pedido = q.get("estilo");
+  if (Object.prototype.hasOwnProperty.call(O.ANTES, pedido || "")) { estado.elige.apertura = O.ANTES[pedido][0]; estado.elige.estilo = O.ANTES[pedido][1]; }
+  O.GRUPOS.forEach(function (k) { if (k !== "estilo" && q.get(k)) estado.elige[k] = q.get(k); });
+  estado.elige = O.completar(estado.elige);
 
-  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} pintarDemo(); }
-  // La demo se ve desde la entrada y con el menú para cambiar de estilo; los enlaces para invitados no lo llevan
-  function pintarDemo() {
+  function direccion(extra) {
     var u = new URL("vista/", location.href);
-    u.search = "?variante=" + encodeURIComponent(estado.estilo) + "&demo=1";
+    O.GRUPOS.forEach(function (k) { u.searchParams.set(k, estado.elige[k]); });
+    Object.keys(extra || {}).forEach(function (k) { u.searchParams.set(k, extra[k]); });
     u.hash = "d=" + codificar();
-    document.querySelectorAll("[data-demo]").forEach(function (a) { a.href = u.href; });
+    return u;
   }
-  // El estilo elegido en el menú de la vista previa pasa a ser el de la invitación
-  function tomarEstilo() {
-    var v;
-    try { v = $("#vista").contentWindow.VARIANTE; } catch (e) {}
-    if (!v || v === estado.estilo || !ESTILOS.some(function (e) { return e.id === v; })) return;
-    estado.estilo = v; guardar(); pintarEstilos();
-    if (!$("#con-premium").hidden) $("#abrir").href = enlace();
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {}
+    var u = direccion({ demo: 1 }).href;
+    document.querySelectorAll("[data-demo]").forEach(function (a) { a.href = u; });
   }
   function codificar() {
     var d = {};
@@ -182,58 +206,83 @@
     for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
     return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
-  function enlace(para) {
-    var u = new URL("vista/", location.href);
-    u.search = "?variante=" + encodeURIComponent(estado.estilo);
-    u.hash = "d=" + codificar() + (para ? "&p=" + encodeURIComponent(para) : "");
-    return u.href;
-  }
-  function pintarEstilos() {
-    $("#estilos").innerHTML = ESTILOS.map(function (e) {
-      return '<button class="estilo" type="button" data-estilo="' + e.id + '" aria-pressed="' + (e.id === estado.estilo) + '">' +
-        '<img src="../img/plantillas/' + e.id + '.webp" alt="" width="360" height="480" loading="lazy"><b>' + e.nombre + '</b><span>' + e.nota + '</span></button>';
+  function enlace(para) { return direccion().href + (para ? "&p=" + encodeURIComponent(para) : ""); }
+
+  // Tarjetas de cada grupo; se marcan sin volver a dibujarlas para no perder el foco
+  document.querySelectorAll("[data-grupo]").forEach(function (c) {
+    var k = c.dataset.grupo;
+    c.innerHTML = O[k].map(function (e) {
+      return '<button class="estilo" type="button" data-id="' + e.id + '"><img src="../img/opciones/' + k + "-" + e.id + '.webp" alt="" width="360" height="480" loading="lazy"><b>' + e.nombre + "</b><span>" + e.nota + "</span></button>";
     }).join("");
+    c.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-id]");
+      if (b) { estado.elige[k] = b.dataset.id; guardar(); marcar(); actualizarVista(true); }
+    });
+  });
+  function marcar() {
+    document.querySelectorAll("[data-grupo]").forEach(function (c) {
+      c.querySelectorAll("[data-id]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === estado.elige[c.dataset.grupo])); });
+    });
   }
-  function actualizarVista() {
+
+  // La vista previa muestra lo que se está eligiendo: la apertura cerrada, la portada o la ubicación
+  function actualizarVista(enfocar) {
     var f = $("#vista"), y = 0;
     try { y = f.contentWindow.scrollY || 0; } catch (e) {}
     turno++;
-    f.onload = function () { f.onload = tomarEstilo; try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
-    var u = new URL("vista/", location.href);
-    u.search = "?variante=" + encodeURIComponent(estado.estilo) + "&vista=1&t=" + turno;
-    u.hash = "d=" + codificar();
-    f.src = u.href;
+    var esta = turno;
+    f.onload = function espera() {
+      f.onload = null;
+      if (esta !== turno || paso === 1) return;
+      // La invitación regresa al inicio al abrirse: se baja hasta que ya quedó abierta
+      try { if (!f.contentDocument.documentElement.classList.contains("abierta")) { setTimeout(espera, 80); return; } } catch (e) { return; }
+      setTimeout(function () { try {
+        var w = f.contentWindow, l = w.document.getElementById("lugar");
+        if (paso === 4 && l) y = l.offsetTop + (l.offsetHeight - w.innerHeight) * (estado.elige.sitio === "virreinal" ? .02 : .15);
+        else if (enfocar && paso < 4) y = 0;
+        w.scrollTo(0, y);
+      } catch (e) {} }, 60);
+    };
+    f.src = direccion(paso === 1 ? { t: turno } : { vista: 1, t: turno }).href;
   }
   function validar() {
     var faltan = ["uno", "dos", "fecha", "hora"].filter(function (k) { return !String(estado.datos[k] || "").trim(); });
     var e = $("#error");
     e.hidden = !faltan.length;
     e.textContent = faltan.length ? "Completa los nombres, la fecha y la hora." : "";
-    if (faltan.length) { var c = form.elements[faltan[0]]; if (c) c.focus(); return false; }
+    if (faltan.length) { form.elements[faltan[0]].focus(); return false; }
     return true;
   }
-  function pasos(n) {
-    $("#paso-1").hidden = n !== 1; $("#trabajo").hidden = n === 1; form.hidden = n !== 2; $("#paso-3").hidden = n !== 3;
-    document.querySelectorAll(".pasos li").forEach(function (l) { if (+l.dataset.paso === n) l.setAttribute("aria-current", "step"); else l.removeAttribute("aria-current"); });
-    if (n > 1) actualizarVista();
-    if (n === 3) revisarPremium();
-    scrollTo(0, 0);
+  function ir(n, inicio) {
+    if (n === 6 && !validarEn()) return;
+    paso = n;
+    document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = +p.dataset.panel !== n; });
+    document.querySelectorAll("#pasos button").forEach(function (b) {
+      var k = +b.dataset.ir;
+      if (k === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      b.classList.toggle("hecho", k < n);
+    });
+    if (n === 6) terminar();
+    actualizarVista(true);
+    if (!inicio) { scrollTo(0, 0); $("#t" + n).focus({ preventScroll: true }); }
   }
-  // Los enlaces para compartir son parte de Premium
-  async function revisarPremium() {
-    var c = window.SYNODE_NUBE || {}, activa = !!(c.url && c.anonKey), ok = false;
-    if (activa) {
-      $("#comprar").href = "../planeacion/#invitados";
-      try {
-        var s = JSON.parse(localStorage.getItem("synode-nube-sesion"));
-        if (s && s.id && Date.now() < s.expira) {
-          var r = await fetch(c.url + "/rest/v1/nube_accesos?select=estado&user_id=eq." + encodeURIComponent(s.id), { headers: { apikey: c.anonKey, authorization: "Bearer " + s.access } });
-          if (r.ok) { var f = await r.json(); ok = !!(f[0] && f[0].estado === "pagado"); }
-        }
-      } catch (e) { ok = false; }
-    }
-    $("#sin-premium").hidden = ok; $("#con-premium").hidden = !ok;
-    if (ok) { $("#abrir").href = enlace(); pintarEnlaces(); }
+  // Para validar hay que tener el formulario a la vista: así el campo que falta recibe el foco
+  function validarEn() {
+    var falta = ["uno", "dos", "fecha", "hora"].some(function (k) { return !String(estado.datos[k] || "").trim(); });
+    if (falta && paso !== 5) ir(5);
+    return validar();
+  }
+  function terminar() {
+    var r = $("#resumen"); r.textContent = "";
+    [["apertura", "Apertura"], ["estilo", "Estilo"], ["flor", "Flor"], ["sitio", "Ubicación"]].forEach(function (g, i) {
+      var t = document.createElement("dt"), d = document.createElement("dd"), b = document.createElement("button");
+      t.textContent = g[1]; d.textContent = O[g[0]].find(function (e) { return e.id === estado.elige[g[0]]; }).nombre;
+      b.type = "button"; b.className = "btn sec chico"; b.dataset.ir = i + 1; b.textContent = "Cambiar"; b.setAttribute("aria-label", "Cambiar " + g[1].toLowerCase());
+      r.append(t, d, b);
+    });
+    $("#sin-contacto").hidden = !!(estado.datos.whatsapp || estado.datos.correo);
+    $("#copiado").textContent = "";
+    $("#abrir").href = enlace(); pintarEnlaces();
   }
   function pintarEnlaces() {
     var cont = $("#enlaces"); cont.textContent = "";
@@ -249,23 +298,22 @@
   }
   Object.keys(estado.datos).forEach(function (k) { if (form.elements[k]) form.elements[k].value = estado.datos[k]; });
   estado.datos.hora = form.elements.hora.value; estado.datos.tipo = form.elements.tipo.value;
-  pintarEstilos(); pintarDemo();
-  $("#estilos").addEventListener("click", function (e) { var b = e.target.closest("[data-estilo]"); if (b) { estado.estilo = b.dataset.estilo; guardar(); pintarEstilos(); } });
-  form.addEventListener("input", function (e) {
-    if (!e.target.name) return;
+  // La ubicación también tiene campos del formulario, fuera de él (form="encuesta")
+  document.addEventListener("input", function (e) {
+    if (e.target.form !== form || !e.target.name) return;
     estado.datos[e.target.name] = e.target.value; guardar();
     clearTimeout(temporizador); temporizador = setTimeout(actualizarVista, 450);
   });
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-ir]");
-    if (b) { var n = +b.dataset.ir; if (n === 3 && !validar()) return; pasos(n); return; }
+    if (b) { ir(+b.dataset.ir); return; }
     var c = e.target.closest("[data-para]");
     if (c) copiar(enlace(c.dataset.para), c);
   });
   $("#copiar").addEventListener("click", function () { copiar(enlace()); });
   $("#nombres").addEventListener("input", pintarEnlaces);
-  pasos(pedido ? 2 : 1);
+  guardar(); marcar(); ir(1, true);
 })();
 </script>
 </body>
