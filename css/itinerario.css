@@ -1,0 +1,49 @@
+/* Itinerario en línea de tiempo (0006): panel burdeos con marco de placa, flores e iconos que se dibujan.
+   js/itinerario.js traza el marco, llena la línea con el scroll y enciende cada momento; sin JavaScript todo se ve completo. */
+.itin { --vino: #48030E; --crema: #F6EAD3; --pw: min(var(--r) - 24px, 620px); position: relative; padding: clamp(70px, 14vh, 130px) 0 clamp(90px, 16vh, 150px); color: var(--crema); text-align: center; }
+.itin__panel { position: relative; width: var(--pw); margin: 0 auto; padding: calc(var(--pw) * .4) 0 calc(var(--pw) * .5); background: var(--vino); border-radius: 28px; }
+.itin__panel.con-marco { background: none; border-radius: 0; }
+.itin__marco { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.itin__script { position: relative; margin: 0; font-family: var(--f-script); font-size: clamp(1.8rem, calc(var(--pw) * .085), 2.9rem); line-height: 1.1; color: #E9B98C; }
+.itin__titulo { position: relative; margin: .15em 0 0; font-family: var(--f-display); font-weight: 500; font-size: clamp(1.3rem, calc(var(--pw) * .068), 2.3rem); letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; }
+
+.itin__lista { position: relative; list-style: none; margin: clamp(34px, 7vh, 64px) 0 0; padding: 0; }
+.itin__via { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(246, 234, 211, .2); border-radius: 2px; }
+.itin__luz { position: absolute; inset: 0; background: linear-gradient(rgba(246, 234, 211, .5), var(--crema)); transform-origin: 50% 0; border-radius: 2px; }
+.js .itin__luz { transform: scaleY(0); }
+.itin__cuenta { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #FFF6E2; box-shadow: 0 0 10px 3px rgba(255, 214, 150, .55); will-change: transform; }
+html:not(.js) .itin__cuenta { display: none; }
+
+.momento { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: max(clamp(230px, 46vh, 400px), var(--pw) * .74); min-height: max(clamp(230px, 46svh, 400px), var(--pw) * .74); /* caben icono y flor sin encimarse */ }
+.momento__texto { padding: 0 clamp(16px, calc(var(--pw) * .055), 34px) 0 calc(var(--pw) * .075); text-align: right; font-weight: 600; line-height: 1.15; }
+.momento__texto time { display: block; font-size: clamp(1.1rem, calc(var(--pw) * .064), 2rem); font-variant-numeric: lining-nums; }
+.momento__texto h3 { margin: .18em 0 0; font: inherit; font-size: clamp(.8rem, calc(var(--pw) * .052), 1.8rem); letter-spacing: .035em; text-transform: uppercase; }
+.momento__icono { position: relative; padding-left: clamp(14px, calc(var(--pw) * .05), 32px); }
+.momento__icono svg { display: block; width: calc(var(--pw) * .32); height: auto; fill: none; stroke: var(--crema); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.momento__icono .lleno { fill: var(--crema); }
+.momento::before { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px; border: 1.5px solid var(--crema); border-radius: 50%; background: var(--vino); }
+
+/* Antes de llegar la línea, cada momento ya se lee tenue: nadie se queda sin la información */
+.js .momento__texto, .js .momento__icono { opacity: .45; transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.js .momento__texto { transform: translateX(-14px); }
+.js .momento__icono { transform: translateX(14px); }
+.js .momento__icono svg * { stroke-dasharray: 1; stroke-dashoffset: .35; transition: stroke-dashoffset 1.5s cubic-bezier(.4, 0, .2, 1); }
+.js .momento::before { transition: background .5s ease, box-shadow .5s ease; }
+.js .momento.vivo :is(.momento__texto, .momento__icono) { opacity: 1; transform: none; }
+.js .momento.vivo .momento__icono svg * { stroke-dashoffset: 0; }
+.momento.vivo::before { background: var(--crema); box-shadow: 0 0 0 5px rgba(246, 234, 211, .16); }
+
+.flor { position: absolute; max-width: none; height: auto; pointer-events: none; }
+.flor--arriba { left: calc(var(--pw) * -.045); top: calc(var(--pw) * -.05); width: calc(var(--pw) * .54); transform-origin: 25% 45%; }
+.flor--abajo { right: calc(var(--pw) * -.05); bottom: calc(var(--pw) * -.01); width: calc(var(--pw) * .6); transform-origin: 75% 65%; }
+.flor--der { right: calc(var(--pw) * -.06); bottom: 0; width: calc(var(--pw) * .34); translate: 0 50%; scale: -1 1; transform-origin: 25% 45%; }
+.flor--izq { left: calc(var(--pw) * -.06); bottom: 0; width: calc(var(--pw) * .36); translate: 0 50%; scale: -1 1; transform-origin: 75% 65%; }
+.js .flor { opacity: 0; transform: rotate(-9deg) scale(.86); transition: opacity 1.1s ease, transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+.js .flor.abierta { opacity: 1; transform: none; }
+
+/* Destellos: pocos, pequeños y a baja opacidad (la opacidad máxima la pone el script) */
+.chispa { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px; opacity: 0; pointer-events: none; background: #FFE3B0; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .itin :is(.momento__texto, .momento__icono, .flor, svg *) { transition: none; }
+}
