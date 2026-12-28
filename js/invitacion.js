@@ -75,13 +75,15 @@
     datos.id = envio.id;
     var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, 25000);
     botones.forEach(function (b) { b.disabled = true; });
+    estado.classList.remove("listo");
     estado.textContent = "Enviando…";
     // text/plain: Apps Script no responde a la consulta previa (preflight) que exigiría application/json
     fetch(B.hoja, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos), signal: corte.signal })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r.ok) throw new Error("sin guardar");
-        estado.textContent = /^No/.test(datos.asiste) ? "Gracias por avisarnos. Los vamos a extrañar." : "¡Gracias! Tu confirmación quedó registrada.";
+        estado.textContent = /^No/.test(datos.asiste) ? "Gracias por avisarnos. Los vamos a extrañar." : "Hemos guardado tu lugar";
+        estado.classList.add("listo");
       })
       .catch(function () { estado.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo otra vez."; })
       .then(function () { clearTimeout(reloj); botones.forEach(function (b) { b.disabled = false; }); });
