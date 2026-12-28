@@ -1,0 +1,12 @@
+/* Confirmación con enlace personal (js/invitado.js): nombre y lugares fijos, solo se toca Confirmar */
+.rsvp [hidden] { display: none; }
+.invitado { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.invitado__para { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--tinta-suave); }
+.invitado__nombre { margin: 0; font-family: var(--f-display); font-size: clamp(1.5rem, 6.4vw, 2.1rem); line-height: 1.2; color: #2D3832; overflow-wrap: anywhere; text-wrap: balance; }
+.invitado__lugares { margin: 0; padding-top: 10px; border-top: 1px solid #B6975E; font-size: 1.08rem; color: #A8502E; white-space: pre-line; }
+.rsvp__mensaje summary { width: fit-content; margin: 0 auto; padding: 8px 4px; text-align: center; font-style: italic; cursor: pointer; }
+.rsvp__mensaje[open] summary { margin-bottom: 8px; }
+.rsvp__acciones { display: grid; justify-items: center; gap: 6px; }
+.rsvp__no { min-height: 44px; padding: 8px 14px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.rsvp__no:focus-visible, .rsvp__mensaje summary:focus-visible { outline: 2px solid #A8502E; outline-offset: 2px; }
+.rsvp__estado:empty { display: none; }

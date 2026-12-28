@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="../../../css/dia.css">
   <link rel="stylesheet" href="../../../css/itinerario.css">
   <link rel="stylesheet" href="../../../css/itinerario-lino.css">
+  <link rel="stylesheet" href="../../../css/invitado.css">
   <script src="../../../js/config.js"></script>
   <script>
     // Datos propios de esta versión; WhatsApp o correo para confirmar se toman de js/config.js
@@ -428,27 +429,30 @@
       <p class="nota prensa" data-boda="confirmar-antes" hidden></p>
     </header>
 
-    <form class="tarjeta rsvp prensa" id="rsvp" novalidate>
-      <label class="campo">
+    <!-- Con enlace personal (#para=Familia-Perez+3) el nombre y los lugares llegan fijos: js/invitado.js -->
+    <form class="tarjeta rsvp prensa" id="rsvp" novalidate autocomplete="off">
+      <input type="hidden" name="asiste" value="Sí, ahí estaré">
+      <input type="hidden" name="personas" value="por confirmar">
+      <div class="invitado" data-invitado hidden>
+        <p class="invitado__para">Invitación para</p>
+        <p class="invitado__nombre" data-invitado-nombre></p>
+        <p class="invitado__lugares" data-invitado-lugares hidden></p>
+      </div>
+      <label class="campo" data-abierto>
         <span>Nombre completo</span>
         <input name="nombre" type="text" autocomplete="name" required>
       </label>
-      <fieldset class="campo campo--opciones">
-        <legend>¿Nos acompañas?</legend>
-        <label><input type="radio" name="asiste" value="Sí, ahí estaré" checked> <span>Sí, ahí estaré</span></label>
-        <label><input type="radio" name="asiste" value="No podré asistir"> <span>No podré asistir</span></label>
-      </fieldset>
-      <label class="campo">
-        <span>Número de personas</span>
-        <select name="personas">
-          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-        </select>
-      </label>
-      <label class="campo">
-        <span>Mensaje para los novios <em>(opcional)</em></span>
-        <textarea name="mensaje" rows="3"></textarea>
-      </label>
-      <button class="boton" type="submit">Enviar confirmación</button>
+      <details class="rsvp__mensaje">
+        <summary>Dejar un mensaje (opcional)</summary>
+        <label class="campo">
+          <span>Mensaje para los novios</span>
+          <textarea name="mensaje" rows="3"></textarea>
+        </label>
+      </details>
+      <div class="rsvp__acciones">
+        <button class="boton" type="submit" data-asiste="Sí, ahí estaré">Confirmar</button>
+        <button class="rsvp__no" type="submit" data-asiste="No podré asistir">No podré asistir</button>
+      </div>
       <p class="rsvp__estado" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -462,6 +466,7 @@
   </div>
 </main>
 
+<script src="../../../js/invitado.js"></script>
 <script src="../../../js/sello.js"></script>
 <script src="../../../js/dia-scroll.js"></script>
 <script src="../../../js/escenas.js"></script>
