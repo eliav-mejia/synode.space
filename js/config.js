@@ -8,7 +8,7 @@ window.BODA = {
 
   // Hoja de Google donde se guardan las confirmaciones: dirección /exec del Apps Script (nunca la de la hoja).
   // Si está puesta, tiene prioridad sobre WhatsApp y correo.
-  hoja: "",
+  hoja: "https://script.google.com/macros/s/AKfycbzodL6nIHSrvQkQ-SUzMC0jYhS-OVc79Su8iJ-JwvzGDrmd_EKPJlAYTS18GiTYfkIA/exec",
 
   // RSVP: si hay WhatsApp se usa WhatsApp; si no, correo. Ambos vacíos = el formulario avisa que aún no está disponible.
   whatsapp: "",   // solo dígitos con lada, ej. "5215512345678"
