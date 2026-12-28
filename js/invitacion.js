@@ -66,11 +66,34 @@
   // --- RSVP ---
   var form = document.getElementById("rsvp");
   var estado = form.querySelector(".rsvp__estado");
+  // Con B.hoja, cada respuesta se guarda en la hoja de Google de los novios (script en _interno/confirmaciones)
+  var envio = null; // { clave, id }: un reintento lleva el mismo id y no se escribe dos veces
+  function guardar(d, nombre) {
+    var datos = { nombre: nombre, asiste: d.get("asiste"), personas: d.get("personas"), mensaje: (d.get("mensaje") || "").trim() };
+    var clave = JSON.stringify(datos), botones = form.querySelectorAll("button");
+    if (!envio || envio.clave !== clave) envio = { clave: clave, id: Date.now().toString(36) + Math.random().toString(36).slice(2) };
+    datos.id = envio.id;
+    var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, 25000);
+    botones.forEach(function (b) { b.disabled = true; });
+    estado.textContent = "Enviando…";
+    // text/plain: Apps Script no responde a la consulta previa (preflight) que exigiría application/json
+    fetch(B.hoja, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos), signal: corte.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error("sin guardar");
+        estado.textContent = /^No/.test(datos.asiste) ? "Gracias por avisarnos. Los vamos a extrañar." : "¡Gracias! Tu confirmación quedó registrada.";
+      })
+      .catch(function () { estado.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo otra vez."; })
+      .then(function () { clearTimeout(reloj); botones.forEach(function (b) { b.disabled = false; }); });
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var d = new FormData(form);
     var nombre = (d.get("nombre") || "").trim();
     if (!nombre) { estado.textContent = "Escribe tu nombre, por favor."; form.nombre.focus(); return; }
+
+    if (B.hoja) { guardar(d, nombre); return; }
 
     var texto = "Confirmación de asistencia · " + (B.pareja || "Alejandra & Eliav") + "\n\n" +
       "Nombre: " + nombre + "\n" +

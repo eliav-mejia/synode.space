@@ -6,6 +6,10 @@ window.BODA = {
   fecha: "2027-01-31T13:00:00-06:00",
   // Si cambia la fecha, actualiza también el título fijo «31.01.27 CDMX» de «Dónde y cuándo» en index.html
 
+  // Hoja de Google donde se guardan las confirmaciones: dirección /exec del Apps Script (nunca la de la hoja).
+  // Si está puesta, tiene prioridad sobre WhatsApp y correo.
+  hoja: "",
+
   // RSVP: si hay WhatsApp se usa WhatsApp; si no, correo. Ambos vacíos = el formulario avisa que aún no está disponible.
   whatsapp: "",   // solo dígitos con lada, ej. "5215512345678"
   correo: "",     // ej. "rsvp@synode.space"

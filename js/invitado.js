@@ -1,5 +1,5 @@
 /* Enlace personal: el nombre y los acompañantes van al final del enlace y quedan fijos en la confirmación.
-     .../0008-alejandra-y-eliav/#para=Familia-Perez+3   ->  Familia Perez, +3 acompañantes (4 lugares)
+     .../0008-alejandra-y-eliav/#para=Familia-Perez+3   ->  Familia Perez, 4 lugares
    La página solo conoce a quien viene en su propio enlace: aquí no hay lista de invitados.
    No es un candado: quien edite el enlace cambia lo que ve. La respuesta se compara siempre con la lista de los novios. */
 (function () {
@@ -35,8 +35,7 @@
     de("[data-invitado-nombre]").textContent = fijo ? i.nombre : "";
     var t = de("[data-invitado-lugares]");
     t.hidden = !lugares;
-    t.textContent = !lugares ? "" : i.mas === 0 ? "1 lugar reservado" :
-      "+" + i.mas + (i.mas === 1 ? " acompañante" : " acompañantes") + "\n" + lugares + " lugares en total";
+    t.textContent = !lugares ? "" : lugares === 1 ? "1 lugar" : lugares + " lugares"; // +3 -> 4 lugares
     form.personas.value = personas = lugares ? lugares + " (+" + i.mas + ")" : "por confirmar";
   }
 
