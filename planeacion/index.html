@@ -245,6 +245,7 @@
       .inv-tabla .avatar { width: 32px; height: 32px; }
       .inv-tabla .inv-persona input { padding-left: 4px; padding-right: 2px; }
     }
+    .inv-tabla input.inv-enviada { width: 24px; height: 24px; margin: 0; padding: 0; accent-color: var(--terracota); cursor: pointer; vertical-align: middle; }
     /* ---------- Contactos ---------- */
     .inv-persona { display: flex; align-items: center; gap: 8px; }
     .avatar-caja { position: relative; flex: none; }
@@ -330,6 +331,7 @@
       .mesas-layout { grid-template-columns: 1fr; }
       .plano svg { max-height: none; }
       table.datos td input, table.datos td select { border: 0; appearance: none; }
+      .inv-tabla input.inv-enviada { appearance: auto; }
     }
   </style>
 </head>
@@ -428,7 +430,7 @@
   <!-- ===================== INVITADOS ===================== -->
   <section class="panel" id="tab-invitados" role="tabpanel" hidden>
     <h2>Lista de invitados</h2>
-    <p class="bajada">Una fila por invitado; en «Acompañantes» indica cuántas personas más vienen con él o ella (+1, +2…) y se suman a los totales. La columna «Mesa» se llena desde la pestaña Mesas.</p>
+    <p class="bajada">Una fila por invitado; en «Acompañantes» indica cuántas personas más vienen con él o ella (+1, +2…) y se suman a los totales. En «Enlace de invitación» pega el enlace de cada quien y marca «Enviada» cuando se lo mandes. La columna «Mesa» se llena desde la pestaña Mesas.</p>
     <div class="rejilla kpis">
       <label class="tarjeta kpi meta-kpi" for="inv-meta">
         <span class="etq">Meta de invitados</span>
@@ -461,7 +463,7 @@
     </div>
     <div class="tabla-scroll inv-tabla" id="inv-tabla">
       <table class="datos">
-        <thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Grupo</th><th>Confirmación</th><th class="der" title="Personas extra que vienen con este invitado (+1, +2…)">Acompañantes</th><th>Dieta / alergias</th><th>Notas</th><th>Mesa</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Grupo</th><th>Confirmación</th><th class="der" title="Personas extra que vienen con este invitado (+1, +2…)">Acompañantes</th><th>Enlace de invitación</th><th title="Marca la casilla cuando ya le mandaste su invitación">Enviada</th><th>Dieta / alergias</th><th>Notas</th><th>Mesa</th><th></th></tr></thead>
         <tbody id="inv-filas"></tbody>
       </table>
     </div>
@@ -671,7 +673,7 @@
       meta: n0(d.meta) || base.meta,
       presupuesto: { total: n0(d.presupuesto?.total), items: Array.isArray(d.presupuesto?.items) ? d.presupuesto.items : base.presupuesto.items },
       invitados: Array.isArray(d.invitados)
-        ? d.invitados.map(g => Object.assign({ telefono: "", correo: "" }, g, { acompanantes: nAcomp(g.acompanantes), foto: FOTO_VALIDA.test(g.foto || "") ? g.foto : "" }))
+        ? d.invitados.map(g => Object.assign({ telefono: "", correo: "", enlace: "" }, g, { acompanantes: nAcomp(g.acompanantes), enviada: g.enviada === true, foto: FOTO_VALIDA.test(g.foto || "") ? g.foto : "" }))
         : [],
       fechas: Array.isArray(d.fechas) ? d.fechas : base.fechas,
       boda: Object.assign({}, base.boda, d.boda || (() => {
@@ -970,15 +972,17 @@
         <td><select data-f="grupo" aria-label="Grupo" style="min-width:110px">${opciones(GRUPOS, g.grupo)}</select></td>
         <td><select data-f="rsvp" aria-label="Confirmación" style="color:${RSVP_COLOR[g.rsvp]};font-weight:600">${opciones(Object.keys(RSVP), g.rsvp, RSVP)}</select></td>
         <td class="der"><input type="number" data-f="acompanantes" class="num" value="${nAcomp(g.acompanantes) || ""}" min="0" max="20" step="1" inputmode="numeric" placeholder="0" aria-label="Acompañantes de ${esc(g.nombre)}" style="width:5em"></td>
+        <td><input type="url" data-f="enlace" value="${esc(g.enlace)}" aria-label="Enlace de invitación de ${esc(g.nombre)}" placeholder="Pega su enlace" autocomplete="off" style="min-width:200px"></td>
+        <td style="text-align:center"><input type="checkbox" data-f="enviada" class="inv-enviada"${g.enviada ? " checked" : ""} aria-label="Invitación enviada a ${esc(g.nombre)}"></td>
         <td><input type="text" data-f="dieta" value="${esc(g.dieta)}" aria-label="Dieta" placeholder="—" style="min-width:120px"></td>
         <td><input type="text" data-f="notas" value="${esc(g.notas)}" aria-label="Notas" style="min-width:140px"></td>
         <td style="white-space:nowrap;color:var(--tinta-suave)">${m ? esc(m.etiqueta) : "—"}</td>
         <td><button class="quitar" type="button" data-accion="inv-borrar" aria-label="Eliminar invitado">×</button></td></tr>`;
-    }).join("") : `<tr><td colspan="11" class="vacio">${tot ? "Nadie coincide con el filtro." : "Aún no hay invitados. Agrega el primero arriba."}</td></tr>`;
+    }).join("") : `<tr><td colspan="13" class="vacio">${tot ? "Nadie coincide con el filtro." : "Aún no hay invitados. Agrega el primero arriba."}</td></tr>`;
   }
   function agregarInvitado(nombre, grupo, rsvp, acompanantes = 0) {
     nombre = nombre.trim(); if (!nombre) return;
-    S.invitados.push({ id: uid(), nombre, telefono: "", correo: "", foto: "", grupo, rsvp, acompanantes: nAcomp(acompanantes), dieta: "", notas: "" });
+    S.invitados.push({ id: uid(), nombre, telefono: "", correo: "", foto: "", grupo, rsvp, acompanantes: nAcomp(acompanantes), enlace: "", enviada: false, dieta: "", notas: "" });
   }
   $("#inv-form").addEventListener("submit", e => {
     e.preventDefault();
@@ -992,7 +996,7 @@
   $("#inv-filas").addEventListener("input", e => {
     const tr = e.target.closest("tr[data-id]"), f = e.target.dataset.f; if (!tr || !f) return;
     const g = invitado(tr.dataset.id); if (!g) return;
-    g[f] = f === "acompanantes" ? nAcomp(e.target.value) : e.target.value; guardar();
+    g[f] = f === "acompanantes" ? nAcomp(e.target.value) : f === "enviada" ? e.target.checked : e.target.value; guardar();
     if (f === "rsvp") { e.target.style.color = RSVP_COLOR[g.rsvp]; }
     if (f === "rsvp" || f === "grupo" || f === "acompanantes") {
       kpisInvitados();
@@ -1010,8 +1014,8 @@
     // Los nombres pueden venir de un archivo externo: evita que Excel los ejecute como fórmula
     const seguro = v => { const s = String(v ?? ""); return /^[=@\t\r]|^[+-](?!\d)/.test(s) ? "'" + s : s; };
     const c = v => `"${seguro(v).replace(/"/g, '""')}"`;
-    const filas = [["Nombre", "Teléfono", "Correo", "Grupo", "Confirmación", "Acompañantes", "Dieta", "Notas", "Mesa", "Silla"]].concat(
-      S.invitados.map(g => { const m = mesaDe(g.id); return [g.nombre, g.telefono, g.correo, g.grupo, RSVP[g.rsvp], nAcomp(g.acompanantes), g.dieta, g.notas, m ? nombreMesa(m.mesa) : "", m ? m.asiento + 1 : ""]; }));
+    const filas = [["Nombre", "Teléfono", "Correo", "Grupo", "Confirmación", "Acompañantes", "Enlace de invitación", "Enviada", "Dieta", "Notas", "Mesa", "Silla"]].concat(
+      S.invitados.map(g => { const m = mesaDe(g.id); return [g.nombre, g.telefono, g.correo, g.grupo, RSVP[g.rsvp], nAcomp(g.acompanantes), g.enlace, g.enviada ? "Sí" : "No", g.dieta, g.notas, m ? nombreMesa(m.mesa) : "", m ? m.asiento + 1 : ""]; }));
     descargar(`invitados-${(S.boda.nombres.trim() || "boda").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "boda"}.csv`, "﻿" + filas.map(f => f.map(c).join(",")).join("\r\n"), "text/csv;charset=utf-8");
   }
 
@@ -1223,7 +1227,7 @@
         if (foto && !destino.foto) { destino.foto = foto; fotosNuevas.push(destino); }
         if (a !== [destino.telefono, destino.correo, destino.foto].join("|")) completados++;
       } else {
-        const g = { id: uid(), nombre: c.nombre, telefono: c.telefono, correo: c.correo, foto, grupo, rsvp, acompanantes: 0, dieta: "", notas: "" };
+        const g = { id: uid(), nombre: c.nombre, telefono: c.telefono, correo: c.correo, foto, grupo, rsvp, acompanantes: 0, enlace: "", enviada: false, dieta: "", notas: "" };
         S.invitados.push(g); nuevos++; if (foto) fotosNuevas.push(g);
       }
     }
@@ -1378,7 +1382,7 @@
     const previa = nubeInfo.lista;
     if (previa && previa.total > S.invitados.length && !confirm(`La nube tiene ${previa.total} invitados y aquí hay ${S.invitados.length}. Subir reemplazará la lista de la nube. ¿Continuar?`)) return;
     conOcupada(async () => {
-      const datos = S.invitados.map(({ id, nombre, telefono, correo, foto, grupo, rsvp, acompanantes, dieta, notas }) => ({ id, nombre, telefono, correo, foto, grupo, rsvp, acompanantes, dieta, notas }));
+      const datos = S.invitados.map(({ id, nombre, telefono, correo, foto, grupo, rsvp, acompanantes, enlace, enviada, dieta, notas }) => ({ id, nombre, telefono, correo, foto, grupo, rsvp, acompanantes, enlace, enviada, dieta, notas }));
       const cuerpo = JSON.stringify({ user_id: nubeSes.id, datos, total: datos.length });
       if (cuerpo.length > NUBE_MAX) { nubeMsg = "!La lista es demasiado grande para la nube. Quita algunas fotos."; return; }
       await pedirNube("/rest/v1/nube_listas?on_conflict=user_id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: cuerpo });
