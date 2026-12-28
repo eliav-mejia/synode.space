@@ -111,7 +111,7 @@
     .boton.peligro:hover { background: #F5E6DE; }
     .boton.chico { padding: 3px 10px; font-size: .95rem; }
 
-    input[type="text"], input[type="number"], input[type="date"], input[type="search"], select, textarea {
+    input[type="text"], input[type="number"], input[type="date"], input[type="search"], input[type="url"], select, textarea {
       background: var(--papel-claro); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 8px; min-width: 0;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--agave); outline: none; box-shadow: 0 0 0 2px var(--agave-claro); }
@@ -246,6 +246,13 @@
       .inv-tabla .inv-persona input { padding-left: 4px; padding-right: 2px; }
     }
     .inv-tabla input.inv-enviada { width: 24px; height: 24px; margin: 0; padding: 0; accent-color: var(--terracota); cursor: pointer; vertical-align: middle; }
+    .enlaces { margin-bottom: 10px; }
+    .enlaces h3 { margin: 0 0 8px; }
+    .enlaces-info p, .enlaces-aviso { margin: 8px 0 0; overflow-wrap: anywhere; }
+    .enlaces-info p { color: var(--tinta-suave); font-size: .95rem; }
+    .enlaces-info a { color: var(--terracota); }
+    .enlaces-aviso { font-weight: 600; }
+    .enlaces-aviso:empty { display: none; }
     /* ---------- Contactos ---------- */
     .inv-persona { display: flex; align-items: center; gap: 8px; }
     .avatar-caja { position: relative; flex: none; }
@@ -430,7 +437,7 @@
   <!-- ===================== INVITADOS ===================== -->
   <section class="panel" id="tab-invitados" role="tabpanel" hidden>
     <h2>Lista de invitados</h2>
-    <p class="bajada">Una fila por invitado; en «Acompañantes» indica cuántas personas más vienen con él o ella (+1, +2…) y se suman a los totales. En «Enlace de invitación» pega el enlace de cada quien y marca «Enviada» cuando se lo mandes. La columna «Mesa» se llena desde la pestaña Mesas.</p>
+    <p class="bajada">Una fila por invitado; en «Acompañantes» indica cuántas personas más vienen con él o ella (+1, +2…) y se suman a los totales. «Generar enlaces» llena el enlace de cada quien (también puedes escribirlo a mano); marca «Enviada» cuando se lo mandes. La columna «Mesa» se llena desde la pestaña Mesas.</p>
     <div class="rejilla kpis">
       <label class="tarjeta kpi meta-kpi" for="inv-meta">
         <span class="etq">Meta de invitados</span>
@@ -454,6 +461,16 @@
         </div>
       </details>
     </form>
+    <!-- Enlaces personales: se arman aquí mismo, en el navegador, con el nombre y los acompañantes de cada fila -->
+    <div class="tarjeta no-imprimir enlaces" id="enl-caja" role="group" aria-labelledby="enl-titulo">
+      <h3 id="enl-titulo">Enlaces de invitación</h3>
+      <div class="formulario">
+        <label class="campo crece"><span>Enlace genérico de la invitación</span><input type="url" id="enl-base" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://synode.space/bodas/2027/tu-invitacion/" aria-describedby="enl-info"></label>
+        <button class="boton" type="button" data-accion="enl-generar">Generar enlaces</button>
+      </div>
+      <div id="enl-info" class="enlaces-info"></div>
+      <p id="enl-aviso" class="enlaces-aviso" role="status"></p>
+    </div>
     <div class="formulario no-imprimir" style="margin-bottom:10px">
       <label class="campo crece"><span>Buscar</span><input type="search" id="inv-buscar" placeholder="Nombre, teléfono, correo, dieta o nota"></label>
       <label class="campo"><span>Grupo</span><select id="inv-f-grupo"><option value="">Todos</option></select></label>
@@ -654,6 +671,7 @@
       meta: 60,
       presupuesto: { total: 0, items: CATS.map(c => ({ id: uid(), concepto: c, categoria: c, proveedor: "", porPersona: 0, minimo: 0, estimado: 0, real: 0, pagado: 0, vence: "" })) },
       boda: { nombres: "", fecha: "", hora: "", lugar: "" },
+      enlaceBase: "", // invitación sobre la que se hacen los enlaces personales
       invitados: [],
       fechas: [],
       mesas: { n: 4, porLado: 7, cabeceras: true, forma: "anillo", elementos: { fuente: "centro", pista: "", altar: "" }, nombres: [], asientos: {} }
@@ -672,6 +690,7 @@
       version: 1,
       meta: n0(d.meta) || base.meta,
       presupuesto: { total: n0(d.presupuesto?.total), items: Array.isArray(d.presupuesto?.items) ? d.presupuesto.items : base.presupuesto.items },
+      enlaceBase: typeof d.enlaceBase === "string" ? d.enlaceBase : "",
       invitados: Array.isArray(d.invitados)
         ? d.invitados.map(g => Object.assign({ telefono: "", correo: "", enlace: "" }, g, { acompanantes: nAcomp(g.acompanantes), enviada: g.enviada === true, foto: FOTO_VALIDA.test(g.foto || "") ? g.foto : "" }))
         : [],
@@ -952,7 +971,54 @@
     $("#inv-kpis").innerHTML =
       kpi("Invitados", `${tot}`, tot > S.meta ? `${tot - S.meta} por encima de la meta` : `${S.meta - tot} lugares libres`, tot > S.meta ? "mal" : "") +
       kpi("Confirmados", `${c.confirmado}`, "", "bien") + kpi("Pendientes", `${c.pendiente}`) + kpi("No asisten", `${c.declinado}`);
+    infoEnlaces();
   }
+  /* Enlaces personales. El formato lo lee js/invitado.js: <invitación>#para=Familia-Perez+3 (3 acompañantes = 4 lugares) */
+  const ENLACE_MAX = 5; // acompañantes que acepta la invitación (MAXIMO en js/invitado.js)
+  function baseEnlace() {
+    let t = String(S.enlaceBase || "").trim(); if (!t) return "";
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(t)) t = "https://" + t;
+    try {
+      const u = new URL(t); if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) return "";
+      u.hash = ""; u.searchParams.delete("para"); return u.href.replace(/#$/, ""); // si pegan un enlace personal, se queda solo la invitación
+    } catch (e) { return ""; }
+  }
+  function enlaceDe(g, base) {
+    const nombre = String(g.nombre || "").trim().replace(/\s+/g, " "), mas = nAcomp(g.acompanantes);
+    if (!nombre || mas > ENLACE_MAX) return "";
+    // Los espacios van como guion; si el nombre ya trae guion (García-López) se dejan como espacio para no perderlo
+    const texto = nombre.includes("-") ? nombre : nombre.replace(/ /g, "-");
+    return `${base}#para=${encodeURIComponent(texto).replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase())}+${mas}`;
+  }
+  function infoEnlaces() {
+    const base = baseEnlace(), campo = $("#enl-base"), info = $("#enl-info");
+    if (document.activeElement !== campo) campo.value = S.enlaceBase;
+    if (!base) {
+      info.innerHTML = `<p>${S.enlaceBase.trim() ? "Ese enlace no parece válido. Cópialo completo, por ejemplo https://synode.space/bodas/2027/tu-invitacion/" : "Escribe el enlace de tu invitación, sin nombre de invitado. Con él se hace el enlace de cada fila de la lista."}</p>`;
+      return;
+    }
+    let listos = 0, vacios = 0, otros = 0;
+    S.invitados.forEach(g => { const e = String(g.enlace || "").trim(); if (!e) vacios++; else if (e === enlaceDe(g, base)) listos++; else otros++; });
+    info.innerHTML = `<p>Los enlaces se hacen para: <a href="${esc(base)}" target="_blank" rel="noopener">${esc(base)}</a></p>` +
+      (S.invitados.length ? `<p>${listos} al día · ${vacios} sin enlace · ${otros} distintos${otros ? " (cambió el nombre, los acompañantes o la invitación, o se escribieron a mano)" : ""}</p>` : "");
+  }
+  function generarEnlaces() {
+    const aviso = t => { $("#enl-aviso").textContent = t; }, base = baseEnlace();
+    aviso("");
+    if (!base) { aviso("Primero escribe el enlace genérico de la invitación."); $("#enl-base").focus(); return; }
+    if (!S.invitados.length) { aviso("Aún no hay invitados en la lista."); return; }
+    const pares = S.invitados.map(g => ({ g, nuevo: enlaceDe(g, base), actual: String(g.enlace || "").trim() }));
+    const otros = pares.filter(p => p.nuevo && p.actual && p.actual !== p.nuevo), enviados = otros.filter(p => p.g.enviada).length;
+    const cambiar = otros.length > 0 && confirm(`${otros.length} ${otros.length === 1 ? "invitado ya tiene" : "invitados ya tienen"} un enlace distinto${enviados ? ` (${enviados} con la invitación ya enviada)` : ""}.\n\nAceptar: reemplazarlos por los nuevos.\nCancelar: dejarlos igual y llenar solo los que faltan.`);
+    let n = 0;
+    pares.forEach(p => { if (p.nuevo && p.nuevo !== p.actual && (!p.actual || cambiar)) { p.g.enlace = p.nuevo; n++; } });
+    const fuera = pares.filter(p => !p.nuevo).map(p => p.g.nombre.trim() || "(sin nombre)");
+    guardar(); renderInvitados();
+    aviso((n ? `${n} ${n === 1 ? "enlace generado" : "enlaces generados"}.` : "No había enlaces por generar.") +
+      (otros.length && !cambiar ? ` ${otros.length} se ${otros.length === 1 ? "dejó" : "dejaron"} como ${otros.length === 1 ? "estaba" : "estaban"}.` : "") +
+      (fuera.length ? ` Sin generar, por no tener nombre o llevar más de ${ENLACE_MAX} acompañantes: ${fuera.join(", ")}.` : ""));
+  }
+  $("#enl-base").addEventListener("input", e => { S.enlaceBase = e.target.value; $("#enl-aviso").textContent = ""; guardar(); infoEnlaces(); });
   function renderInvitados() {
     const c = conteoRsvp(), tot = S.invitados.length;
     if (document.activeElement !== $("#inv-meta")) $("#inv-meta").value = S.meta;
@@ -1000,7 +1066,7 @@
     if (f === "rsvp") { e.target.style.color = RSVP_COLOR[g.rsvp]; }
     if (f === "rsvp" || f === "grupo" || f === "acompanantes") {
       kpisInvitados();
-    }
+    } else if (f === "nombre" || f === "enlace") infoEnlaces();
   });
   $("#inv-filas").addEventListener("change", e => { if (e.target.dataset.f === "acompanantes") e.target.value = nAcomp(e.target.value) || ""; });
 
@@ -2023,6 +2089,7 @@
         $("#estado").textContent = `${lineas.length} invitados agregados`;
         break;
       }
+      case "enl-generar": generarEnlaces(); break;
       case "inv-csv": csvInvitados(); registrarUso("exportar-csv"); break;
       case "inv-foto": fotoPara = id; $("#inv-foto-archivo").click(); break;
       case "inv-foto-quitar": { const g = invitado(id); if (g) { g.foto = ""; guardar(); renderInvitados(); } break; }
